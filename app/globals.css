@@ -202,3 +202,443 @@ body {
   color: #0b8a4c;
   font-weight: 800;
 }
+
+/* ===================== interactive layers (widgets.tsx) ===================== */
+.wg {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+  font-family: var(--font-board), 'Segoe UI', Arial, sans-serif;
+  font-weight: 700;
+  color: #16191d;
+  line-height: 1.2;
+}
+.wg-hit {
+  pointer-events: auto;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.wg-in {
+  animation: wg-in 0.45s ease-out both;
+}
+@keyframes wg-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.2cqw);
+  }
+}
+.wg-r {
+  color: #d91c1c;
+}
+.wg-g {
+  color: #0b8a4c;
+}
+.wg-b {
+  color: #1554d1;
+}
+
+/* buttons */
+.wg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4em 1.1em;
+  border-radius: 0.5em;
+  border: 0.22cqw solid #16191d;
+  font-weight: 800;
+  box-shadow: 0 0.35cqw 0 #16191d;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.wg-btn:active {
+  transform: translateY(0.3cqw);
+  box-shadow: 0 0.05cqw 0 #16191d;
+}
+.wg-btn-red {
+  background: #ffd6d6;
+  color: #b01212;
+}
+.wg-btn-green {
+  background: #d3f9d8;
+  color: #08703d;
+}
+.wg-btn-dark {
+  background: #0f1729;
+  color: #ffd43b;
+}
+.wg-btn-ghost {
+  background: #fff;
+}
+.wg-row {
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+.wg-count {
+  margin-left: auto;
+  color: #1554d1;
+}
+.wg-line {
+  display: flex;
+  align-items: center;
+  color: #1554d1;
+}
+.wg-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  background: #ffe14d;
+  border-radius: 0.3cqw;
+  text-align: center;
+}
+
+/* stamp */
+.wg-stamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: 72cqw;
+  padding: 0.8cqw 2cqw;
+  border: 0.55cqw solid;
+  border-radius: 0.8cqw;
+  background: rgba(255, 255, 255, 0.94);
+  text-align: center;
+  font-weight: 800;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  animation: wg-stamp 0.42s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  box-shadow: 0 1cqw 3cqw rgba(15, 23, 41, 0.3);
+  z-index: 5;
+}
+@keyframes wg-stamp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6) rotate(-16deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-7deg);
+  }
+}
+
+/* 3D flip */
+.wg-flip {
+  perspective: 120cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.wg-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.wg-flip.flipped .wg-flip-inner {
+  transform: rotateY(180deg);
+}
+.wg-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 0.3cqw solid #16191d;
+  border-radius: 0.6cqw;
+  padding: 1cqw 2cqw;
+}
+.wg-back {
+  transform: rotateY(180deg);
+}
+.wg-face small {
+  display: block;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4em;
+}
+
+/* reality toggle */
+.wg-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+}
+.wg-toggle span {
+  padding: 0.25em 0.6em;
+  border-radius: 0.3em;
+  color: #5f6b7a;
+  transition: background 0.3s, color 0.3s;
+}
+.wg-toggle span.on {
+  background: #ffe14d;
+  color: #16191d;
+}
+.wg-switch {
+  position: relative;
+  width: 9cqw;
+  height: 4.4cqw;
+  border-radius: 99px;
+  background: #0f1729;
+  border: 0.25cqw solid #16191d;
+}
+.wg-switch i {
+  position: absolute;
+  top: 0.35cqw;
+  left: 0.4cqw;
+  width: 3.2cqw;
+  height: 3.2cqw;
+  border-radius: 50%;
+  background: #ffe14d;
+  transition: left 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.wg-switch.right i {
+  left: 5cqw;
+}
+.wg-college {
+  background: #f1f3f5;
+}
+.wg-college small {
+  color: #5f6b7a;
+}
+.wg-work {
+  background: #0f1729;
+  color: #fff;
+}
+.wg-work small {
+  color: #ffd43b;
+}
+
+/* verdict */
+.wg-case {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1cqw 2cqw;
+  border: 0.3cqw solid #16191d;
+  border-radius: 0.6cqw;
+  background: #fff9db;
+}
+.wg-case small {
+  color: #d91c1c;
+  letter-spacing: 0.08em;
+}
+.wg-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  border: 0.35cqw solid;
+  border-radius: 0.8cqw;
+  font-weight: 800;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.wg-card:hover {
+  transform: translateY(-0.3cqw);
+}
+.wg-card.picked {
+  box-shadow: 0 0 0 0.6cqw #ffe14d;
+}
+.wg-guilty {
+  background: #ffe3e3;
+  border-color: #d91c1c;
+  color: #b01212;
+}
+.wg-free {
+  background: #e3fbe8;
+  border-color: #0b8a4c;
+  color: #08703d;
+}
+.wg-why {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+/* 3-way match + flip the desk papers */
+.wg-doc {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.2cqw 2cqw;
+  border: 0.35cqw solid #16191d;
+  border-radius: 0.6cqw;
+}
+.wg-doc.amber,
+.wg-paper.amber,
+.wg-cheat.amber {
+  background: #ffc94a;
+}
+.wg-doc.green {
+  background: #95e8a4;
+}
+.wg-paper.cyan,
+.wg-cheat.cyan {
+  background: #8fdcff;
+}
+.wg-paper {
+  align-items: center;
+  text-align: center;
+  gap: 0.6cqw;
+}
+.wg-paper em {
+  font-style: normal;
+  color: #0f1729;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 0.3em;
+  padding: 0.15em 0.4em;
+}
+.wg-desk-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4cqw;
+  background: #ffc94a;
+  transition: background 0.5s;
+}
+.wg-desk-head.seller {
+  background: #8fdcff;
+}
+
+/* sandbox */
+.wg-sandbox text {
+  font-family: var(--font-board), 'Segoe UI', Arial, sans-serif;
+  font-weight: 800;
+  fill: #16191d;
+}
+.wg-sandbox text.sub {
+  font-weight: 700;
+  fill: #3d4652;
+}
+.wg-sandbox rect.l {
+  fill: #ffc94a;
+  stroke: #16191d;
+  stroke-width: 4;
+}
+.wg-sandbox rect.r {
+  fill: #8fdcff;
+  stroke: #16191d;
+  stroke-width: 4;
+}
+.wg-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wg-pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes wg-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.wg-edge {
+  fill: none;
+  stroke: #1554d1;
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wg-draw 0.6s ease-out 0.15s forwards;
+}
+@keyframes wg-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* cheat sheet */
+.wg-flipcard {
+  display: block;
+}
+.wg-cheat {
+  align-items: center;
+  text-align: center;
+  gap: 1.2cqw;
+}
+.wg-cheat.pink {
+  background: #ffa8c9;
+}
+.wg-cheat i {
+  font-style: normal;
+  opacity: 0.55;
+}
+.wg-cheat.dark {
+  background: #0f1729;
+  color: #ffd43b;
+}
+.wg-cheat.dark small {
+  color: #fff;
+  opacity: 0.7;
+}
+
+/* finale */
+.wg-finale {
+  position: absolute;
+  inset: 0;
+  background: #0b1120;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 5cqw;
+}
+.wg-finale mark {
+  background: #ffd43b;
+  color: #0b1120;
+  padding: 0 0.15em;
+}
+.wg-punch {
+  transition: all 0.6s ease;
+  line-height: 1.15;
+  animation: wg-in 0.6s ease-out both;
+}
+.wg-punch p + p {
+  margin-top: 0.4em;
+}
+.wg-punch.up {
+  opacity: 0.55;
+}
+.wg-callback {
+  margin-top: 3cqw;
+}
+.wg-callback small {
+  color: #ff8787;
+  letter-spacing: 0.15em;
+}
+.wg-callback p {
+  margin-top: 0.4em;
+}
+.wg-callback h2 {
+  margin-top: 1cqw;
+  line-height: 1;
+  font-weight: 800;
+  color: #ffd43b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-in,
+  .wg-stamp,
+  .wg-node,
+  .wg-punch {
+    animation: none;
+  }
+  .wg-edge {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .wg-flip-inner {
+    transition: none;
+  }
+}
+
+.wg b,
+.wg strong {
+  font-weight: 800;
+}

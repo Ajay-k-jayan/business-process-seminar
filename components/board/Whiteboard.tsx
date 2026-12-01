@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Expand, List, RotateCcw, X } from 'lucide-re
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Item, Tip } from './kit';
 import { BOARDS, TOPICS } from './script';
+import { WIDGETS } from './widgets';
 
 const HAND = 'var(--font-board), "Segoe UI", Arial, sans-serif';
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -337,6 +338,15 @@ export default function Whiteboard() {
                 </g>
               </g>
             </svg>
+            {/* interactive layer (buttons, flips, stamps) for boards that have one */}
+            {board.widget && WIDGETS[board.widget] && (() => {
+              const W = WIDGETS[board.widget];
+              return (
+                <div className="wg" key={`${b}-${take}`}>
+                  <W step={s} />
+                </div>
+              );
+            })()}
             {/* the detail card */}
             {hb && (
               <div

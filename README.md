@@ -1,55 +1,25 @@
 # What I Did Not Learn in School or College, but Wish I Had — whiteboard seminar
 
 One story: school taught us subjects, but real life needed two things it never taught — **RULES** (topic 1, the law: *ignorantia juris non excusat*) and **RECORDS** (topic 2, the papers of business in FactsERP).
-Board 1 is the seminar title, board 2 "School vs real life" shows why these two lessons; every topic board shows the seminar title and its lesson at the top; the final board "What I wish I had learned" brings both back to the title.
+Every topic board shows the seminar title and its lesson in a slim line at the top. A bridge slide links the two lessons, and two final slides (a flip-card cheat sheet and a dark "mic-drop" finale) bring both back to the title.
 
-FactsERP Book 2 (*Documents, the building blocks of FactsERP*, pages 3–9) explained on a bright whiteboard.
-The story is one 5 kg bag of rice between **your home** (buyer, orange) and **the grocery** (seller, blue).
-Every click draws the next part with a marker; the subtitle bar at the bottom explains what is being drawn, and pointing the mouse at any drawing shows a short explanation card.
+Topic 2 follows one story across all 12 documents: the **College Tech Fest** (buyer, amber) orders 200 custom hoodies from **ThreadWorks Printing** (seller, cyan).
+Main headlines stay clean; the dry humour lives in the "Reality check" callouts and the CC captions.
 
-## Present it (no internet needed)
+Interactive slides (click on the board; Space / → still moves on):
+- **School vs real life** — Reality Toggle: what college taught ⇄ what work actually asks
+- **Quick check** — Courtroom Verdict: pick Guilty / Not guilty, get a FINED or CASE DISMISSED stamp (one case per step)
+- **Your turn: the 3-way match trap** — PO vs GRN vs PI: Approve Payment or Hold & Flag
+- **Reciprocal papers** — Flip Perspective: every buyer paper turns into its seller paper
+- **Cardinality 1:1, 1:N, N:1, M:N** — live node sandboxes with + Add / Reset buttons
+- **First-Day Survival Cheat Sheet** — three flip cards (each Next flips one; a click flips any)
+- **The mic drop** — two-step dark finale
+**Topic 2 — Business Process** (FactsERP Book 2, pages 3–9; one story: the College Tech Fest buys 200 hoodies from ThreadWorks):
+1 Bridge: road laws → business papers · 2 Start · 3 Mould → Bricks · 4 The magic copy ·
+5–10 **Buying story** (Arjun, the fest coordinator): PR → PQ → PO → GRN → PI → PV · 11 Purchase cycle · 12 Your turn: the 3-way match trap ·
+13–18 **Selling story** (Meera at ThreadWorks): SE → SQ → SO → DO → SI → RV · 19 Sales cycle · 20 Reciprocal papers (flip the desk) · 21 The sales chain (point at any box) ·
+22 Cardinality 1 : 1 · 23 Cardinality 1 : N · 24 Cardinality N : 1 · 25 Cardinality M : N (Cartesian)
 
-Double-click **`Start seminar.cmd`**. The browser opens at http://localhost:3000. Keep the black window open while you present. Press **F** for full screen.
-
-| Key / action | What it does |
-|---|---|
-| Click the board, Space, → or Enter | Draw the next part (if it is still drawing: finish it at once) |
-| ← | Back one step |
-| R | Draw this step again |
-| C | Contents — jump to any board |
-| F | Full screen |
-| Home | Back to the start |
-| Point the mouse at any drawing | It gets an orange frame and a card explains it in plain English |
-
-## Two separate topics
-
-Each topic has its own cover, its own examples, its own numbering and progress bar. The Contents menu (C) lists them side by side.
-
-**Topic 1 — Ignorance of the Law** (*ignorantia juris non excusat*, from the Wikipedia article; everyday examples: a helmet rule, look-alike umbrellas):
-1 Start · 2 What is a law? (plain words) · 3 The rule, word by word · 4 A story on the road · 5 Who is this? (photo, ask the audience) · 6–7 A real case from Kerala · 8 Why we obey the rules ·
-9 The law must be published · 10 Quick check
-
-**Topic 2 — Business Process** (FactsERP Book 2, pages 3–9; one example: a home buys one 5 kg bag of rice for ₹350 from a grocery):
-1 Start · 2 Mould → Bricks · 3 The magic copy ·
-4–9 **Buying story** (Mom at home, one board per paper): PR → PQ → PO → GRN → PI → PV · 10 Purchase cycle (all 6 on one page) ·
-11–16 **Selling story** (Ravi at the grocery): SE → SQ → SO → DO → SI → RV · 17 Sales cycle (all 6 on one page) ·
-18 Reciprocal papers (both books match) · 19 The sales chain (point at any box for a detail card) ·
-20 Cardinality 1 : 1 · 21 Cardinality 1 : N · 22 Cardinality N : 1 · 23 Cardinality M : N (Cartesian)
-
-A board can be opened directly by its overall number: `http://localhost:3000/#5` (board 5) or `#5.3` (board 5, step 3). Boards `#1`–`#2` are the welcome, Topic 1 starts at `#3`, Topic 2 starts at `#13`, and `#36` is the wrap-up. Every topic board shows the seminar title and its lesson in a slim line at the top: "What I Did Not Learn in School · Lesson 1: RULES" (or "Lesson 2: RECORDS").
-
-## Change the content
-
-- `components/board/cycles.ts` — topic 2: the purchase cycle and the sales cycle, step by step
-- `components/board/law.ts` — topic 1 (ignorantia juris non excusat): drawings, subtitles and hover explanations
-- `components/board/script.ts` — every board: what is drawn on each step, its subtitle, and the hover explanations (`tip(...)`)
-- `components/board/kit.ts` — the drawing pieces (boxes, arrows, house, shop, rice bag, tag, lock…) and the colours
-- `components/board/Whiteboard.tsx` — the board, marker animation, subtitle bar and controls
+**Wrap-up:** First-Day Survival Cheat Sheet · The mic drop
 
 
-After editing, rebuild (uses the portable Node in `%LOCALAPPDATA%\Programs\node-v22.11.0-win-x64`):
-
-```
-set PATH=%LOCALAPPDATA%\Programs\node-v22.11.0-win-x64;%PATH%
-npm run build
-```

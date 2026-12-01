@@ -2,6 +2,7 @@
 // Facts follow the Wikipedia article "Ignorantia juris non excusat"; the road story, umbrellas and quiz cases are our own examples.
 // Written in simple, plain English for the seminar audience.
 
+import { CASES } from './widgets';
 import {
   B,
   F,
@@ -404,7 +405,7 @@ const REASONS: [string, string, string, string, string][] = [
   ['Safety', 'rules keep', 'everyone alive', F.green, 'Reason 1, safety: rules like speed limits keep everyone alive.'],
   ['Fairness', 'the same rule', 'for everyone', F.blue, 'Reason 2, fairness: the same rule is for everyone — rich or poor, young or old.'],
   ['Trust', 'we know what', 'others will do', F.orange, 'Reason 3, trust: at a red light everyone stops, so we know what others will do.'],
-  ['Order', 'life runs smoothly,', 'no fights', F.pink, 'Reason 4, order: when everyone follows the rules, life runs smoothly and there are no fights.'],
+  ['AI cameras', 'they never blink,', 'never forget', F.pink, 'Reason 4, honestly: AI cameras. People didn’t suddenly fall in love with road safety. They fell in love with not paying a ₹500 fine.'],
 ];
 /** spiky crash star centred at (cx, cy) */
 function crash(cx: number, cy: number, r = 44): Item[] {
@@ -511,26 +512,24 @@ const publish = board('law-publish', 'The law must be published', SRC, (st) => {
     ),
   );
   st(
-    'So: a law starts only when it is published. A secret law is no law at all.',
-    hl(160, 752, 1280, 84, F.yellow),
-    text(800, 808, 'A law starts when it is published — a secret law is no law', { size: 42, anchor: 'middle' }),
+    'So a law starts only when it is published. Secret rules only work in family group chats — not in courts.',
+    hl(80, 752, 720, 84, F.yellow),
+    text(440, 808, 'A secret law is no law.', { size: 46, anchor: 'middle' }),
+    rect(860, 730, 660, 130, { fill: F.white, w: 4 }),
+    text(885, 764, 'REALITY CHECK', { size: 22, color: R }),
+    text(885, 804, 'Secret rules only work in family group', { size: 30 }),
+    text(885, 842, 'chats — not in courts.', { size: 30 }),
   );
 });
 
-/* =========================================================== 11 · QUICK CHECK */
-const QUIZ: [string, string, string, string, string, string, string, string][] = [
-  ['1. A man burns plastic waste in his yard,', 'says: “I didn’t know that was illegal.”', 'NO excuse ✗', '#ffe3e3', R, 'Mistake of LAW: burning plastic waste is banned. Not knowing the rule does not help.', 'Case 1: a man burns plastic waste in his yard and says “I didn’t know that was illegal.”', 'No! That is a mistake of LAW. Not knowing the rule is no excuse.'],
-  ['2. Someone takes a look-alike umbrella,', 'honestly sure it is theirs.', 'Can be excused ✓', '#e3fbe8', G, 'Mistake of FACT: an honest, wrong belief about what happened can be an excuse.', 'Case 2: someone takes an umbrella that looks just like theirs, honestly sure it is theirs.', 'This can be excused. It is a mistake of FACT — an honest mix-up of umbrellas.'],
-  ['3. A new rule is made, but kept', 'secret and never published.', 'Not a law yet', F.sky, B, 'A law must be published first. A secret law is no law at all.', 'Case 3: a new rule is made, but it is kept secret. Nobody published it.', 'Then it is not a law yet. A law must be published first.'],
-  ['4. A driver talks on the phone while driving,', 'says: “I didn’t know it was banned.”', 'NO excuse ✗', '#ffe3e3', R, 'Mistake of LAW: using a phone while driving is against the traffic rules. Not knowing the rule does not help.', 'Case 4: a driver talks on the phone while driving and says “I didn’t know it was banned.”', 'No! Again a mistake of LAW. Every driver must know the traffic rules.'],
-];
-const quiz = board('law-quiz', 'Quick check', SRC, (st) => {
-  st('Quick check: when does “I didn’t know” help? Let’s test four short cases.', title('Quick check: excuse or not?', SRC));
-  QUIZ.forEach(([q1, q2, ans, fill, col, tx, sayQ, sayA], i) => {
-    const y = 150 + i * 175;
-    st(sayQ, rect(60, y, 1480, 155, { fill: F.white }), text(90, y + 64, q1, { size: 38 }), text(90, y + 116, q2, { size: 34, color: B }));
-    st(sayA, tip(ans.replace(/ [✗✓]$/, ''), tx, rect(1080, y + 22, 430, 112, { fill, color: col }), text(1295, y + 92, ans, { size: 36, color: col, anchor: 'middle' })));
-  });
-});
+/* =========================================================== 11 · QUICK CHECK: YOU BE THE JUDGE (interactive verdict poll) */
+const quiz: Board = {
+  ...board('law-quiz', 'Quick check', SRC, (st) => {
+    CASES.forEach((c, i) =>
+      st(`Case ${i + 1}. ${c.q} Guilty or not guilty? Click your verdict.`, ...(i === 0 ? [title('Quick check: you be the judge', SRC, 70, 92, 900)] : [])),
+    );
+  }),
+  widget: 'verdict',
+};
 
 export const LAW_BOARDS: Board[] = [cover, whatLaw, rule, story, who, kerala, kerala2, obey, publish, quiz].map((x) => ({ ...x, topic: 1 }));

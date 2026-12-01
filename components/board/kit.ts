@@ -34,7 +34,8 @@ export function info(t: Tip, ...groups: Item[][]): Item[] {
   return groups.flat().map((it) => ({ ...it, tip: t }));
 }
 /** hover = true: pointing at a group on this board opens its detail card */
-export type Board = { id: string; label: string; page: string; steps: Step[]; topic?: number; hover?: boolean };
+/** widget = name of an interactive layer (widgets.tsx) drawn on top of the board */
+export type Board = { id: string; label: string; page: string; steps: Step[]; topic?: number; hover?: boolean; widget?: string };
 
 /** marker colours: dark and saturated so they survive a projector */
 export const K = '#16191d'; // black marker
@@ -57,6 +58,8 @@ export const F = {
   brown: '#c98c55',
   sky: '#d6ecff',
   grey: '#e3e7ec',
+  amber: '#ffc94a', // buyer / purchase papers
+  cyan: '#8fdcff', // seller / sales papers
 };
 
 type Opt = { color?: string; w?: number; fill?: string; rough?: number };
