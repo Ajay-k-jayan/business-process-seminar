@@ -70,7 +70,7 @@ const cover = coverBoard(
   1,
   'Ignorantia juris non excusat',
   '',
-  'Topic 1: “Ignorantia juris non excusat”. Say it with me — then on the next board we explain what it means, word by word.',
+  'Topic 1 — lesson one, the RULES: “Ignorantia juris non excusat”. Say it with me — then on the next board we explain what it means, word by word.',
   [
     ['What a law is — and the rule, word by word', 'First: what a law is, in plain words — then what our rule means, word by word.'],
     ['The helmet story — and a real Kerala case', 'Then a simple story, and a real road case from Kerala, show how the rule works in real life.'],
@@ -79,6 +79,7 @@ const cover = coverBoard(
   ],
   'say it: ig-no-RAN-tee-a  YOO-ris  non  ex-KOO-sat',
   'What school never taught us:',
+  'RULES',
 );
 
 /* =========================================================== 1 · THE RULE, WORD BY WORD */
@@ -747,4 +748,43 @@ const life = board('law-life', 'In daily life', 'Takeaway', (st) => {
   );
 });
 
-export const LAW_BOARDS: Board[] = [cover, whatLaw, rule, story, who, kerala, kerala2, obey, means, why, publish, mistake, history, quiz, summary, life].map((x) => ({ ...x, topic: 1 }));
+/* ---------- the bridge to Topic 2: rules are written down — and so is every deal ---------- */
+const bridge = board('law-bridge', 'From RULES to RECORDS', 'Next: Topic 2', (st) => {
+  st(
+    'Lesson one is done: not knowing the law is no excuse — so learn the RULES.',
+    title('Lesson 1 done: RULES ✓', 'Next: Topic 2', 70, 92, 700),
+    rect(100, 150, 1400, 110, { fill: F.pink }),
+    text(800, 222, 'Not knowing the law is no excuse — so learn the RULES.', { size: 40, anchor: 'middle' }),
+  );
+  st(
+    'Notice something: a law only counts when it is WRITTEN and published. Real life works the same way — every deal is written down too.',
+    rect(100, 300, 640, 220, { fill: F.white }),
+    text(420, 362, 'A LAW is written down', { size: 40, color: R, anchor: 'middle' }),
+    text(420, 425, 'published in the Gazette', { size: 32, anchor: 'middle' }),
+    text(420, 470, 'so everyone can read it', { size: 32, anchor: 'middle' }),
+    arrow(
+      [
+        [752, 410],
+        [848, 410],
+      ],
+      { w: 6 },
+    ),
+    rect(860, 300, 640, 220, { fill: F.white }),
+    text(1180, 362, 'A DEAL is written down', { size: 40, color: B, anchor: 'middle' }),
+    text(1180, 425, 'order, bill, receipt —', { size: 32, anchor: 'middle' }),
+    text(1180, 470, 'every step is a paper', { size: 32, anchor: 'middle' }),
+  );
+  st(
+    'Papers are PROOF. In court, and in business. The bill and the receipt prove the home paid ₹350.',
+    rect(100, 560, 1400, 135, { fill: '#fff9db' }),
+    text(800, 618, 'Papers are PROOF — in court and in business.', { size: 42, anchor: 'middle' }),
+    text(800, 672, 'The bill and the receipt prove the home paid ₹350.', { size: 32, color: B, anchor: 'middle' }),
+  );
+  st(
+    'So lesson two is about those papers: the RECORDS of business. School never taught us this either.',
+    hl(230, 740, 1140, 84, F.yellow),
+    text(800, 798, 'Next — Lesson 2: RECORDS (Business Process)', { size: 46, anchor: 'middle' }),
+  );
+});
+
+export const LAW_BOARDS: Board[] = [cover, whatLaw, rule, story, who, kerala, kerala2, obey, means, why, publish, mistake, history, quiz, summary, life, bridge].map((x) => ({ ...x, topic: 1 }));

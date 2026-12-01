@@ -336,14 +336,15 @@ export function book(x: number, y: number, w: number, h: number, label: string, 
 }
 
 /** cover board that opens a topic: big topic name, then "What we will learn" ticked one by one */
-export function coverBoard(id: string, n: number, name: string, sub: string, intro: string, learn: [string, string][], sub2?: string, learnHead = 'What we will learn:'): Board {
+export function coverBoard(id: string, n: number, name: string, sub: string, intro: string, learn: [string, string][], sub2?: string, learnHead = 'What we will learn:', tag?: string): Board {
+  const cw = tag ? 500 : 300;
   const dy = sub2 && sub ? 40 : 0;
   const steps: Step[] = [
     {
       say: intro,
       items: [
-        ...rect(650, 50, 300, 72, { fill: n === 1 ? F.pink : F.blue, color: n === 1 ? R : B }),
-        ...text(800, 102, `TOPIC ${n}`, { size: 46, color: n === 1 ? R : B, anchor: 'middle' }),
+        ...rect(800 - cw / 2, 50, cw, 72, { fill: n === 1 ? F.pink : F.blue, color: n === 1 ? R : B }),
+        ...text(800, 102, tag ? `TOPIC ${n} · ${tag}` : `TOPIC ${n}`, { size: 46, color: n === 1 ? R : B, anchor: 'middle' }),
         ...hl(800 - name.length * 24 - 30, 160, name.length * 48 + 60, 110),
         ...text(800, 245, name, { size: 92, anchor: 'middle' }),
         // with a pronunciation line: say it first, then the meaning

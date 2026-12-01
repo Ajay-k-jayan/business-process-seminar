@@ -55,29 +55,87 @@ const welcome = board('welcome', 'Seminar title', 'Welcome', (st) => {
     text(800, 465, 'but Wish I Had.', { size: 96, anchor: 'middle' }),
   );
   st(
-    'Two lessons that school never taught me. Lesson one: not knowing the law is no excuse.',
-    text(800, 575, 'Two lessons school never taught me:', { size: 40, color: B, anchor: 'middle' }),
+    'School taught us subjects. Real life needed two more things. Lesson one: the RULES — the law everyone must know.',
+    text(800, 575, 'Real life needed two things school never taught:', { size: 40, color: B, anchor: 'middle' }),
     rect(170, 615, 610, 215, { fill: F.pink }),
-    text(475, 672, 'TOPIC 1', { size: 32, color: R, anchor: 'middle' }),
+    text(475, 672, 'TOPIC 1 · RULES', { size: 32, color: R, anchor: 'middle' }),
     text(475, 735, 'Ignorance of the Law', { size: 48, anchor: 'middle' }),
-    text(475, 792, 'not knowing the law is no excuse', { size: 29, anchor: 'middle' }),
+    text(475, 792, 'the rules everyone must know', { size: 29, anchor: 'middle' }),
   );
   st(
-    'Lesson two: how a real business runs — told with one 5 kg bag of rice.',
+    'Lesson two: the RECORDS — how a real business writes down every step. Told with one 5 kg bag of rice.',
     rect(820, 615, 610, 215, { fill: F.blue }),
-    text(1125, 672, 'TOPIC 2', { size: 32, color: B, anchor: 'middle' }),
+    text(1125, 672, 'TOPIC 2 · RECORDS', { size: 32, color: B, anchor: 'middle' }),
     text(1125, 735, 'Business Process', { size: 48, anchor: 'middle' }),
     text(1125, 792, 'how one bag of rice becomes 12 papers', { size: 29, anchor: 'middle' }),
   );
 });
 welcome.topic = 0;
 
+/* =========================================================== WHY THESE TWO: school vs real life */
+const SCHOOL = ['Maths formulas', 'History dates', 'Grammar rules', 'Exams and marks'];
+const schoolLife = board('school-life', 'School vs real life', 'Welcome', (st) => {
+  st(
+    'Think back to school. We learned a lot: formulas, dates, grammar — and we wrote many exams.',
+    title('School vs real life', 'Welcome', 70, 92, 620),
+    panel(80, 150, 680, 560),
+    text(110, 215, 'In school we learned:', { size: 44, color: B }),
+    ...SCHOOL.map((s, i) => [...tick(120, 290 + i * 95, 1), ...text(190, 305 + i * 95, s, { size: 40 })]),
+  );
+  st(
+    'But in real life, two things mattered every single day — and nobody taught them: the LAW we must follow, and how BUSINESS really works.',
+    panel(840, 150, 680, 560),
+    text(870, 215, 'In real life we needed:', { size: 44, color: R }),
+    rect(870, 255, 620, 190, { fill: F.pink }),
+    text(900, 320, '1. RULES — the law', { size: 44 }),
+    text(900, 375, 'what everyone must follow', { size: 32 }),
+    text(900, 420, '→ Topic 1', { size: 30, color: R }),
+    rect(870, 475, 620, 190, { fill: F.blue }),
+    text(900, 540, '2. RECORDS — business', { size: 44 }),
+    text(900, 595, 'how buying and selling is written', { size: 32 }),
+    text(900, 640, '→ Topic 2', { size: 30, color: B }),
+  );
+  st(
+    'Nobody taught us this. So today, let us learn it together.',
+    hl(240, 755, 1120, 84, F.yellow),
+    text(800, 813, 'Nobody taught us this — so let’s learn it today!', { size: 46, anchor: 'middle' }),
+  );
+});
+schoolLife.topic = 0;
+
+/* =========================================================== WRAP-UP: back to the seminar title */
+const closing = board('closing', 'What I wish I had learned', 'Wrap-up', (st) => {
+  st(
+    'Let us come back to our title: what I did not learn in school or college — but wish I had.',
+    title('What I wish I had learned', 'Wrap-up', 70, 92, 800),
+    rect(100, 160, 680, 400, { fill: F.pink }),
+    text(440, 225, 'RULES · Topic 1', { size: 44, color: R, anchor: 'middle' }),
+    ['Not knowing the law is no excuse', 'Laws are published — read, ask, check', 'Rules keep us safe — so we obey'].flatMap((l, i) => [
+      ...tick(130, 300 + i * 90, 0.8),
+      ...text(185, 315 + i * 90, l, { size: 31 }),
+    ]),
+    rect(820, 160, 680, 400, { fill: F.blue }),
+    text(1160, 225, 'RECORDS · Topic 2', { size: 44, color: B, anchor: 'middle' }),
+    ['Every buy and sell leaves papers', 'Papers copy and link to each other', 'Both sides’ books must match'].flatMap((l, i) => [
+      ...tick(850, 300 + i * 90, 0.8),
+      ...text(905, 315 + i * 90, l, { size: 31 }),
+    ]),
+  );
+  st(
+    'Two simple habits school never gave me: know the RULES, and keep the RECORDS. Papers are proof — in court and in business.',
+    hl(260, 600, 1080, 96, F.yellow),
+    text(800, 668, 'Know the RULES. Keep the RECORDS.', { size: 60, anchor: 'middle' }),
+  );
+  st('Thank you! Any questions?', text(800, 800, 'Thank you! Any questions?', { size: 64, color: R, anchor: 'middle' }));
+});
+closing.topic = 3;
+
 const cover = coverBoard(
   'erp-cover',
   2,
   'Business Process',
   'FactsERP · Book 2 · Documents, the building blocks',
-  'Topic 2: Business Process — how FactsERP records every step of buying and selling as papers, called documents.',
+  'Topic 2 — lesson two, the RECORDS. Business Process: how FactsERP records every step of buying and selling as papers, called documents.',
   [
     ['What a document is — one form, many papers', 'First: everything a business does is written down as a document — and papers copy each other.'],
     ['The PURCHASE cycle — the home buys rice', 'Then the purchase cycle: the 6 papers the home writes when it buys one bag of rice.'],
@@ -86,6 +144,7 @@ const cover = coverBoard(
   ],
   undefined,
   'What school never taught us:',
+  'RECORDS',
 );
 
 /* =========================================================== 1 · INTRO */
@@ -918,7 +977,7 @@ const RECAP: [string, string][] = [
 const recap = board('recap', 'Remember', 'Summary', (st) => {
   st('Five things to remember from this topic.', title('Remember', 'Summary', 70, 92, 330));
   RECAP.forEach(([r, where], i) => st(r + '.', tip(r, where, tick(100, 225 + i * 115, 1.1), text(180, 240 + i * 115, `${i + 1}. ${r}`, { size: 46 }))));
-  st('Thank you! Any questions?', bag(1370, 870, 1.2), hl(560, 800, 520, 76, F.yellow), text(820, 860, 'Thank you!', { size: 72, color: R, anchor: 'middle' }));
+  st('Lesson two is done: the RECORDS of business. One last board brings both lessons together.', bag(1370, 870, 1.2), hl(510, 795, 620, 80, F.yellow), text(820, 860, 'Lesson 2 done ✓', { size: 72, color: R, anchor: 'middle' }));
 });
 
 const { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE } = CYCLE_BOARDS;
@@ -929,5 +988,6 @@ export const TOPICS = [
   { n: 0, name: 'Welcome' },
   { n: 1, name: 'Ignorance of the Law' },
   { n: 2, name: 'Business Process' },
+  { n: 3, name: 'Wrap-up' },
 ];
-export const BOARDS: Board[] = [welcome, ...LAW_BOARDS, ...ERP_BOARDS];
+export const BOARDS: Board[] = [welcome, schoolLife, ...LAW_BOARDS, ...ERP_BOARDS, closing];
