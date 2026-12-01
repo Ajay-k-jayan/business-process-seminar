@@ -458,147 +458,6 @@ const chain = board('chain', 'The sales chain', 'Book p.5', (st) => {
 });
 chain.hover = true;
 
-/* =========================================================== RULE CARDS: a drawing + the plain meaning */
-/** the "in simple words" box at the bottom of a rule card */
-const meaning = (x: number, y: number, w: number, lines: string[], size = 30, gap = 44): Item[] => [
-  ...rect(x, y, w, lines.length * gap + 22, { fill: '#fff9db', w: 3 }),
-  ...lines.flatMap((l, i) => text(x + 18, y + 10 + size + i * gap, l, { size })),
-];
-
-/* =========================================================== 6 · RULES 1–4 (p.5) */
-const rules1 = board('rules1', 'Linking rules 1–4', 'Book p.5', (st) => {
-  st('FactsERP links papers as a separate step, so a busy shop never has to stop. Here are the reasons — each card says it in simple words.', title('Why link separately? (1 – 4)', 'Book p.5'));
-  st(
-    'Rule 1 — The bag arrives while you are busy cooking. Save the delivery now, link it to the order later.',
-    panel(60, 140, 720, 350),
-    text(85, 195, '1. Works without a link', { size: 40, color: R }),
-    house(150, 360, 0.5),
-    bag(255, 360, 0.45),
-    chip(340, 220, 410, 64, 'GRN', 'saved ✓', F.green, 34),
-    dashed(
-      [
-        [545, 286],
-        [545, 300],
-      ],
-      { color: O, w: 5, dash: 6, gap: 6 },
-    ),
-    rect(340, 300, 410, 64, { fill: F.white }),
-    text(545, 344, 'PO · link later', { size: 34, color: O, anchor: 'middle' }),
-    meaning(75, 378, 690, ['Busy? Save the delivery (GRN) now,', 'and link it to the order (PO) later.']),
-  );
-  st(
-    'Rule 2 — Linking can wait, but the stock check cannot. You can’t sell rice you don’t have.',
-    panel(820, 140, 720, 350),
-    text(845, 195, '2. Link later, check stock now', { size: 40, color: R }),
-    rect(860, 222, 200, 110, { fill: F.white }),
-    line(860, 259, 1060, 259, { w: 4 }),
-    line(860, 296, 1060, 296, { w: 4 }),
-    text(960, 366, 'shelf: 0 kg', { size: 30, color: R, anchor: 'middle' }),
-    text(1110, 262, 'Sell 5 kg?', { size: 38 }),
-    cross(1150, 322, 26),
-    text(1200, 338, 'BLOCKED', { size: 40, color: R }),
-    meaning(835, 378, 690, ['Linking can wait — the stock check cannot.', 'No rice on the shelf? You can’t sell it.']),
-  );
-  st(
-    'Rule 3 — Two orders and two deliveries can be linked in any mix.',
-    panel(60, 520, 720, 350),
-    text(85, 575, '3. Many-to-many', { size: 40, color: R }),
-    chip(100, 600, 200, 64, 'PO 1', '', F.orange, 36),
-    chip(100, 685, 200, 64, 'PO 2', '', F.orange, 36),
-    chip(520, 600, 220, 64, 'GRN 1', '', F.green, 36),
-    chip(520, 685, 220, 64, 'GRN 2', '', F.green, 36),
-    arrow([
-      [305, 627],
-      [512, 627],
-    ]),
-    arrow([
-      [305, 637],
-      [512, 712],
-    ]),
-    arrow([
-      [305, 712],
-      [512, 637],
-    ]),
-    arrow([
-      [305, 722],
-      [512, 722],
-    ]),
-    meaning(75, 758, 690, ['Any order can link to any delivery —', 'in any mix (Cardinality M : N, later).']),
-  );
-  st(
-    'Rule 4 — Linked the wrong delivery? Just reset the link. The bill itself is never changed.',
-    panel(820, 520, 720, 350),
-    text(845, 575, '4. Reset anytime', { size: 40, color: R }),
-    chip(860, 640, 200, 72, 'PI', 'bill', F.orange, 38),
-    chip(1290, 600, 220, 64, 'GRN', 'Mon', F.green, 34),
-    chip(1290, 685, 220, 64, 'GRN', 'Tue', F.green, 34),
-    line(1065, 690, 1282, 717, { color: R, w: 6 }),
-    cross(1173, 703, 20),
-    arrow(
-      [
-        [1065, 660],
-        [1282, 632],
-      ],
-      { color: G, w: 7 },
-    ),
-    meaning(835, 758, 690, ['Linked the wrong delivery? Reset the link.', 'The bill itself is never changed.']),
-  );
-});
-
-/* =========================================================== 7 · RULES 5–7 (p.5) */
-const rules2 = board('rules2', 'Linking rules 5–7', 'Book p.5', (st) => {
-  st('Three more reasons from page 5 — each card says it in simple words.', title('Why link separately? (5 – 7)', 'Book p.5'));
-  st(
-    'Rule 5 — FactsERP links papers by itself when the party and the item match. You can also lock a link so it never moves.',
-    panel(50, 140, 480, 730),
-    text(70, 195, '5. Auto-link + lock', { size: 40, color: R }),
-    rect(75, 225, 200, 170, { fill: F.green }),
-    text(175, 272, 'GRN', { size: 42, anchor: 'middle' }),
-    text(175, 322, 'FreshMart', { size: 30, anchor: 'middle' }),
-    text(175, 367, '5 kg rice', { size: 30, anchor: 'middle' }),
-    rect(305, 225, 200, 170, { fill: F.orange }),
-    text(405, 272, 'PI', { size: 42, anchor: 'middle' }),
-    text(405, 322, 'FreshMart', { size: 30, anchor: 'middle' }),
-    text(405, 367, '5 kg rice', { size: 30, anchor: 'middle' }),
-    text(290, 450, 'match → auto-link ✓', { size: 34, color: G, anchor: 'middle' }),
-    lock(140, 540, 0.85),
-    text(200, 548, 'locked link =', { size: 32 }),
-    text(200, 592, 'never moved', { size: 32 }),
-    meaning(65, 640, 450, ['Same shop + same item?', 'FactsERP links the papers', 'by itself — no typing.', 'A locked link never moves.']),
-  );
-  st(
-    'Rule 6 — You ordered 5 kg but only 3 kg came. The system warns you at once.',
-    panel(560, 140, 480, 730),
-    text(580, 195, '6. Exceptions flagged', { size: 40, color: R }),
-    text(600, 275, 'Ordered: 5 kg', { size: 40 }),
-    text(600, 335, 'Received: 3 kg', { size: 40 }),
-    poly(
-      [
-        [800, 375],
-        [880, 515],
-        [720, 515],
-      ],
-      { fill: F.yellow, w: 6 },
-    ),
-    text(800, 500, '!', { size: 72, anchor: 'middle' }),
-    text(800, 590, '2 kg short!', { size: 48, color: R, anchor: 'middle' }),
-    meaning(575, 640, 450, ['Ordered 5 kg, got only 3?', 'FactsERP warns you at', 'once — so the mistake is', 'caught before you pay.']),
-  );
-  st(
-    'Rule 7 — The sugar never comes. Force-close the order so it doesn’t stay open forever.',
-    panel(1070, 140, 480, 730),
-    text(1090, 195, '7. Easy force close', { size: 40, color: R }),
-    text(1110, 275, 'Order #12', { size: 40, color: B }),
-    text(1110, 335, '5 kg rice ✓', { size: 38, color: G }),
-    text(1110, 395, '2 kg sugar …', { size: 38 }),
-    line(1100, 383, 1420, 383, { color: R, w: 6 }),
-    rect(1120, 430, 380, 100, { color: R, w: 7, fill: '#ffe3e3' }),
-    text(1310, 500, 'CLOSED', { size: 60, color: R, anchor: 'middle' }),
-    text(1310, 590, 'linked to itself', { size: 32, anchor: 'middle' }),
-    meaning(1085, 640, 450, ['The sugar will never come?', 'Force-close the order.', 'It stops waiting, and the', 'open-order list stays clean.']),
-  );
-});
-
 /* =========================================================== 8 · RECIPROCAL PAPERS (p.6) */
 const TW = 210;
 const twX = (i: number) => 80 + i * 250;
@@ -665,59 +524,6 @@ const twins = board('twins', 'Reciprocal papers', 'Book p.6', (st) => {
     'The same bill is written on BOTH sides: the grocery’s Sales Invoice is the home’s Purchase Invoice — ₹350 on each. Both books match!',
     hl(250, 770, 1100, 70, F.green),
     text(800, 820, 'Same bill: SI ₹350 = PI ₹350 — both books match ✓', { size: 42, anchor: 'middle' }),
-  );
-});
-
-/* =========================================================== 9 · RULES 8–10 (p.6) */
-const rules3 = board('rules3', 'Rules 8–10', 'Book p.6', (st) => {
-  st('Three more rules from page 6 — each card says it in simple words.', title('Rules 8 – 10', 'Book p.6'));
-  st(
-    'Rule 8 — A walk-in customer pays cash and takes the bag at once, so we skip the DO. Allowed — but not recommended.',
-    panel(50, 140, 480, 730),
-    text(70, 195, '8. Skipping a step', { size: 40, color: R }),
-    text(290, 335, 'walk-in, cash', { size: 34, anchor: 'middle' }),
-    arrow(
-      [
-        [135, 432],
-        [290, 290],
-        [445, 432],
-      ],
-      { color: G, w: 7 },
-    ),
-    chip(70, 440, 130, 76, 'SO', '', F.blue, 40),
-    chip(225, 440, 130, 76, 'DO', '', F.grey, 40),
-    chip(380, 440, 130, 76, 'SI', '', F.blue, 40),
-    cross(290, 478, 30),
-    text(290, 590, 'allowed — not recommended', { size: 30, color: R, anchor: 'middle' }),
-    meaning(65, 640, 450, ['Cash customer takes the bag', 'right away? Skip the DO and', 'go straight SO → SI.', 'Allowed, but not the best.']),
-  );
-  st(
-    'Rule 9 — Extra charges, like a ₹20 rickshaw fare, are linked to the bill. Now we know the TRUE cost: ₹370.',
-    panel(560, 140, 480, 730),
-    text(580, 195, '9. True (landed) cost', { size: 40, color: R }),
-    text(600, 275, 'Rice bill', { size: 38 }),
-    text(1010, 275, '₹350', { size: 38, anchor: 'end' }),
-    text(600, 340, '+ rickshaw', { size: 38, color: O }),
-    text(1010, 340, '₹20', { size: 38, color: O, anchor: 'end' }),
-    line(600, 366, 1010, 366, { w: 5 }),
-    hl(590, 386, 430, 66, F.green),
-    text(600, 432, 'true cost', { size: 40 }),
-    text(1010, 432, '₹370', { size: 44, anchor: 'end' }),
-    bag(800, 615, 0.75),
-    meaning(575, 640, 450, ['Extra costs, like the', 'rickshaw fare, are linked', 'to the bill. Now we know', 'the TRUE cost: ₹370.']),
-  );
-  st(
-    'Rule 10 — A cost can still be corrected (like an exchange gain) — but ONLY while the month is still open.',
-    panel(1070, 140, 480, 730),
-    text(1090, 195, '10. Fix cost while open', { size: 40, color: R }),
-    rect(1170, 225, 280, 190, { fill: F.white }),
-    rect(1170, 225, 280, 60, { fill: R }),
-    text(1310, 268, 'NOVEMBER', { size: 34, color: '#ffffff', anchor: 'middle' }),
-    text(1310, 375, 'OPEN', { size: 58, color: G, anchor: 'middle' }),
-    text(1310, 470, '−₹5 adjustment ✓', { size: 34, anchor: 'middle' }),
-    lock(1150, 540, 0.7),
-    text(1200, 582, 'closed = no change', { size: 30 }),
-    meaning(1085, 640, 450, ['A cost can still be fixed', '(like a ₹5 exchange gain)', 'only while the month is', 'OPEN. Closed = locked.']),
   );
 });
 
@@ -898,22 +704,8 @@ const many = board('many', 'Cardinality M : N (Many-to-Many)', 'Book p.8', (st) 
   st('Push or pull — every document needs to be linked!', hl(1200, 640, 340, 140, F.yellow), text(1370, 700, 'Every link', { size: 36, anchor: 'middle' }), text(1370, 750, 'is recorded!', { size: 36, anchor: 'middle' }));
 });
 
-/* =========================================================== 14 · RECAP */
-const RECAP: [string, string][] = [
-  ['One form, many papers — papers copy each other', 'Boards 2–3 · Source Document vs Document (p.4) and inheritance (p.5).'],
-  ['Purchase cycle: PR → PQ → PO → GRN → PI → PV', 'Boards 4–10 · The buying story and the purchase cycle: the 6 papers the home (buyer) writes.'],
-  ['Sales cycle: SE → SQ → SO → DO → SI → RV', 'Boards 11–17 · The selling story and the sales cycle: the 6 papers the grocery (seller) writes.'],
-  ['Every home paper has a reciprocal grocery paper', 'Board 18 · Reciprocal papers: both books match.'],
-  ['Link later, but check stock now', 'Boards 19–26 · The sales chain, the linking rules and cardinality (p.5–8).'],
-];
-const recap = board('recap', 'Remember', 'Summary', (st) => {
-  st('Five things to remember from this topic.', title('Remember', 'Summary', 70, 92, 330));
-  RECAP.forEach(([r, where], i) => st(r + '.', tip(r, where, tick(100, 225 + i * 115, 1.1), text(180, 240 + i * 115, `${i + 1}. ${r}`, { size: 46 }))));
-  st('Lesson two is done: the RECORDS of business. One last board brings both lessons together.', bag(1370, 870, 1.2), hl(510, 795, 620, 80, F.yellow), text(820, 860, 'Lesson 2 done ✓', { size: 72, color: R, anchor: 'middle' }));
-});
-
 const { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE } = CYCLE_BOARDS;
-const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, ...SELL_STORY, SELL_CYCLE, twins, chain, rules1, rules2, rules3, tag, one2many, many2one, many, recap].map((x) => ({ ...x, topic: 2 }));
+const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, ...SELL_STORY, SELL_CYCLE, twins, chain, tag, one2many, many2one, many].map((x) => ({ ...x, topic: 2 }));
 
 /** the two separate topics of the seminar */
 export const TOPICS = [
@@ -922,4 +714,15 @@ export const TOPICS = [
   { n: 2, name: 'Business Process' },
   { n: 3, name: 'Wrap-up' },
 ];
-export const BOARDS: Board[] = [welcome, schoolLife, ...LAW_BOARDS, ...ERP_BOARDS, closing];
+/** a slim line at the very top of every topic board: the seminar title + which lesson this board belongs to */
+const LESSON: Record<number, [string, string]> = {
+  1: ['What I Did Not Learn in School · Lesson 1: RULES', R],
+  2: ['What I Did Not Learn in School · Lesson 2: RECORDS', B],
+};
+const tagLesson = (b: Board): Board => {
+  const l = b.topic !== undefined ? LESSON[b.topic] : undefined;
+  if (!l || !b.steps.length) return b;
+  const [first, ...rest] = b.steps;
+  return { ...b, steps: [{ ...first, items: [...text(1530, 30, l[0], { size: 24, color: l[1], anchor: 'end' }), ...first.items] }, ...rest] };
+};
+export const BOARDS: Board[] = [welcome, schoolLife, ...LAW_BOARDS.map(tagLesson), ...ERP_BOARDS.map(tagLesson), closing];
