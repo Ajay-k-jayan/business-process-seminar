@@ -336,7 +336,7 @@ export function book(x: number, y: number, w: number, h: number, label: string, 
 }
 
 /** cover board that opens a topic: big topic name, then "What we will learn" ticked one by one */
-export function coverBoard(id: string, n: number, name: string, sub: string, intro: string, learn: [string, string][], sub2?: string): Board {
+export function coverBoard(id: string, n: number, name: string, sub: string, intro: string, learn: [string, string][], sub2?: string, learnHead = 'What we will learn:'): Board {
   const dy = sub2 && sub ? 40 : 0;
   const steps: Step[] = [
     {
@@ -356,7 +356,7 @@ export function coverBoard(id: string, n: number, name: string, sub: string, int
     steps.push({
       say,
       items: [
-        ...(i === 0 ? text(260, 410 + dy, 'What we will learn:', { size: 44, color: R }) : []),
+        ...(i === 0 ? text(260, 410 + dy, learnHead, { size: 44, color: R }) : []),
         ...tick(280, 478 + dy + i * 92, 1),
         ...text(350, 492 + dy + i * 92, item, { size: 46 }),
       ],

@@ -72,12 +72,13 @@ const cover = coverBoard(
   '',
   'Topic 1: “Ignorantia juris non excusat”. Say it with me — then on the next board we explain what it means, word by word.',
   [
-    ['What the rule means, word by word', 'First, we learn what the rule means — word by word.'],
+    ['What a law is — and the rule, word by word', 'First: what a law is, in plain words — then what our rule means, word by word.'],
     ['The helmet story — and a real Kerala case', 'Then a simple story, and a real road case from Kerala, show how the rule works in real life.'],
     ['Why we obey — and why the rule exists', 'Next: why we obey the rules, and why this rule exists.'],
     ['Where it comes from — and a quick quiz', 'Finally: where the rule comes from — the Bible — and a quick quiz to check what we learned.'],
   ],
   'say it: ig-no-RAN-tee-a  YOO-ris  non  ex-KOO-sat',
+  'What school never taught us:',
 );
 
 /* =========================================================== 1 · THE RULE, WORD BY WORD */
@@ -87,6 +88,47 @@ const WORDS: [string, string, string, string, string][] = [
   ['non', 'not', '', 'Word 3: “non” means “not”.', '“Non” simply means “not”.'],
   ['excusat', 'excuses', '= lets you off', 'Word 4: “excusat” means “excuses” — it lets you off.', 'To excuse someone means to let them off, so they are not blamed.'],
 ];
+/* =========================================================== WHAT IS A LAW? (right after the Latin cover) */
+const LAWCARDS: [string, string, string[], string][] = [
+  ['Who makes it?', F.blue, ['Parliament or the', 'State Assembly —', 'people we elect'], 'Who makes a law? Parliament or the State Assembly — the people we elect.'],
+  ['Who must follow?', F.green, ['Everyone —', 'rich or poor,', 'young or old'], 'Who must follow it? Everyone. Rich or poor, young or old, the law is the same.'],
+  ['Where is it written?', F.yellow, ['In the Gazette —', 'published so', 'anyone can read it'], 'Where is it written? In the Gazette. It is published, so anyone can read it.'],
+  ['Break it?', F.pink, ['Fine, jail or', 'other punishment,', 'decided by a court'], 'And if you break it? A fine, jail or another punishment — decided by a court.'],
+];
+const whatLaw = board('law-what', 'What is a law?', 'Plain words', (st) => {
+  st(
+    'Before the rule, one simple question: what IS a law? Here it is in plain words.',
+    title('First: what is a law?', 'Plain words', 70, 92, 680),
+    rect(100, 145, 1400, 145, { fill: '#fff9db', w: 4 }),
+    text(800, 205, 'A LAW is a rule made by the government', { size: 48, anchor: 'middle' }),
+    text(800, 263, 'that EVERYONE in the country must follow.', { size: 48, anchor: 'middle' }),
+  );
+  LAWCARDS.forEach(([head, fill, lines, say], i) => {
+    const x = 100 + i * 357;
+    st(
+      say,
+      rect(x, 320, 330, 270, { fill: F.white }),
+      rect(x, 320, 330, 66, { fill }),
+      text(x + 165, 365, head, { size: 32, anchor: 'middle' }),
+      ...lines.map((l, k) => text(x + 165, 445 + k * 50, l, { size: 31, anchor: 'middle' })),
+    );
+  });
+  st(
+    'A house rule is only for your home. A law is for the whole country.',
+    rect(100, 620, 680, 125, { fill: F.white }),
+    text(130, 672, 'House rule: “No shoes inside”', { size: 36 }),
+    text(130, 722, '→ only for your home', { size: 32, color: O }),
+    rect(820, 620, 680, 125, { fill: F.white }),
+    text(850, 672, 'Law: “Wear a helmet”', { size: 36 }),
+    text(850, 722, '→ for the whole country', { size: 32, color: B }),
+  );
+  st(
+    'So the law is for everyone. But what if someone does NOT KNOW the law? That is our rule — next board.',
+    hl(230, 785, 1140, 76, F.yellow),
+    text(800, 838, 'But what if you do NOT KNOW a law?', { size: 46, color: R, anchor: 'middle' }),
+  );
+});
+
 const rule = board('law-rule', 'The rule, word by word', SRC, (st) => {
   st(
     'The words are LATIN — the language of ancient Rome. The rule comes from old Roman law.',
@@ -445,7 +487,7 @@ const MEANS: [string, string, string][] = [
 const NOTMEAN: [string, string, string][] = [
   ['Everyone knows every law', 'nobody can know them all', 'It does NOT mean that everyone really knows every law. Nobody can know them all.'],
   ['A secret law still counts', 'a law must be published first', 'It does not mean a secret law counts. A law must be published first.'],
-  ['Mistakes of FACT never count', 'sometimes they can (board 11)', 'It does not mean honest mistakes about FACTS never count. Sometimes they can.'],
+  ['Mistakes of FACT never count', 'sometimes they can (board 12)', 'It does not mean honest mistakes about FACTS never count. Sometimes they can.'],
   ['Punishment is always the same', 'in special cases it can be lower', 'And the punishment is not always the same. In some cases it can be lower.'],
 ];
 const means = board('law-means', 'Means / does not mean', SRC, (st) => {
@@ -648,11 +690,11 @@ const quiz = board('law-quiz', 'Quick check', SRC, (st) => {
 
 /* =========================================================== 12 · REMEMBER */
 const POINTS: [string, string][] = [
-  ['Not knowing the law is no excuse', 'Boards 2–6 · The helmet story and the real Kerala case.'],
-  ['A law must be published first', 'Board 10 · A secret law is no law at all.'],
-  ['Finding out the rules is your job', 'Boards 8 and 9 · Ask, read and check before you act.'],
-  ['An honest mistake about FACTS can be an excuse', 'Board 11 · Mistake of law vs mistake of fact.'],
-  ['Rules keep us safe — so we obey them', 'Board 7 · A game has a restart button. Real life does not.'],
+  ['Not knowing the law is no excuse', 'Boards 2–8 · What a law is, the helmet story and the real Kerala case.'],
+  ['A law must be published first', 'Board 11 · A secret law is no law at all.'],
+  ['Finding out the rules is your job', 'Boards 9 and 10 · Ask, read and check before you act.'],
+  ['An honest mistake about FACTS can be an excuse', 'Board 12 · Mistake of law vs mistake of fact.'],
+  ['Rules keep us safe — so we obey them', 'Board 8 · A game has a restart button. Real life does not.'],
 ];
 const summary = board('law-summary', 'Remember: 5 points', 'Summary', (st) => {
   st('Let’s remember the five main points of this topic.', title('Remember: 5 points', 'Summary', 70, 92, 620));
@@ -705,4 +747,4 @@ const life = board('law-life', 'In daily life', 'Takeaway', (st) => {
   );
 });
 
-export const LAW_BOARDS: Board[] = [cover, rule, story, who, kerala, kerala2, obey, means, why, publish, mistake, history, quiz, summary, life].map((x) => ({ ...x, topic: 1 }));
+export const LAW_BOARDS: Board[] = [cover, whatLaw, rule, story, who, kerala, kerala2, obey, means, why, publish, mistake, history, quiz, summary, life].map((x) => ({ ...x, topic: 1 }));

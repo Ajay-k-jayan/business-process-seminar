@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const barlow = Barlow({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-board', display: 'block' });
 
 export const metadata: Metadata = {
-  title: 'Business Process',
+  title: 'What I Did Not Learn in School or College, but Wish I Had',
   description: 'FactsERP Book 2 (Documents, the building blocks of FactsERP) explained on a whiteboard with one 5 kg bag of rice.',
 };
 

@@ -44,6 +44,34 @@ function board(id: string, label: string, page: string, build: (st: (say: string
 }
 
 /* =========================================================== 0 · TOPIC 2 COVER */
+/* =========================================================== WELCOME: the seminar title */
+const welcome = board('welcome', 'Seminar title', 'Welcome', (st) => {
+  st(
+    'Welcome! Today’s seminar: What I did not learn in school or college — but wish I had.',
+    text(800, 120, 'SEMINAR', { size: 38, color: R, anchor: 'middle' }),
+    text(800, 240, 'What I Did Not Learn', { size: 96, anchor: 'middle' }),
+    text(800, 350, 'in School or College,', { size: 96, anchor: 'middle' }),
+    hl(410, 385, 780, 105, F.yellow),
+    text(800, 465, 'but Wish I Had.', { size: 96, anchor: 'middle' }),
+  );
+  st(
+    'Two lessons that school never taught me. Lesson one: not knowing the law is no excuse.',
+    text(800, 575, 'Two lessons school never taught me:', { size: 40, color: B, anchor: 'middle' }),
+    rect(170, 615, 610, 215, { fill: F.pink }),
+    text(475, 672, 'TOPIC 1', { size: 32, color: R, anchor: 'middle' }),
+    text(475, 735, 'Ignorance of the Law', { size: 48, anchor: 'middle' }),
+    text(475, 792, 'not knowing the law is no excuse', { size: 29, anchor: 'middle' }),
+  );
+  st(
+    'Lesson two: how a real business runs — told with one 5 kg bag of rice.',
+    rect(820, 615, 610, 215, { fill: F.blue }),
+    text(1125, 672, 'TOPIC 2', { size: 32, color: B, anchor: 'middle' }),
+    text(1125, 735, 'Business Process', { size: 48, anchor: 'middle' }),
+    text(1125, 792, 'how one bag of rice becomes 12 papers', { size: 29, anchor: 'middle' }),
+  );
+});
+welcome.topic = 0;
+
 const cover = coverBoard(
   'erp-cover',
   2,
@@ -56,6 +84,8 @@ const cover = coverBoard(
     ['The SALES cycle — the grocery sells rice', 'Then the sales cycle: the 6 papers the grocery writes when it sells that same bag.'],
     ['Both cycles together — and how papers link', 'Finally: both cycles side by side, and the rules for linking the papers.'],
   ],
+  undefined,
+  'What school never taught us:',
 );
 
 /* =========================================================== 1 · INTRO */
@@ -896,7 +926,8 @@ const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, ...SEL
 
 /** the two separate topics of the seminar */
 export const TOPICS = [
+  { n: 0, name: 'Welcome' },
   { n: 1, name: 'Ignorance of the Law' },
   { n: 2, name: 'Business Process' },
 ];
-export const BOARDS: Board[] = [...LAW_BOARDS, ...ERP_BOARDS];
+export const BOARDS: Board[] = [welcome, ...LAW_BOARDS, ...ERP_BOARDS];

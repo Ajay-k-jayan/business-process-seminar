@@ -1,6 +1,6 @@
-# Business Process — whiteboard seminar
+# What I Did Not Learn in School or College, but Wish I Had — whiteboard seminar
 
-Topic 1 explains the legal rule *ignorantia juris non excusat*; topic 2 explains FactsERP documents.
+Board 1 is the seminar title. Then two lessons school never taught: topic 1 explains the legal rule *ignorantia juris non excusat*; topic 2 explains FactsERP documents.
 
 FactsERP Book 2 (*Documents, the building blocks of FactsERP*, pages 3–9) explained on a bright whiteboard.
 The story is one 5 kg bag of rice between **your home** (buyer, orange) and **the grocery** (seller, blue).
@@ -25,9 +25,9 @@ Double-click **`Start seminar.cmd`**. The browser opens at http://localhost:3000
 Each topic has its own cover, its own examples, its own numbering and progress bar. The Contents menu (C) lists them side by side.
 
 **Topic 1 — Ignorance of the Law** (*ignorantia juris non excusat*, from the Wikipedia article; everyday examples: a helmet rule, look-alike umbrellas):
-1 Start · 2 The rule, word by word · 3 A story on the road · 4 Who is this? (photo, ask the audience) · 5–6 A real case from Kerala · 7 Why we obey the rules ·
-8 What it means / does not mean · 9 Why the rule exists · 10 The law must be published · 11 Mistake of law vs fact ·
-12 Where the rule comes from (the Bible) · 13 Quick check · 14 Remember: 5 points · 15 In daily life
+1 Start · 2 What is a law? (plain words) · 3 The rule, word by word · 4 A story on the road · 5 Who is this? (photo, ask the audience) · 6–7 A real case from Kerala · 8 Why we obey the rules ·
+9 What it means / does not mean · 10 Why the rule exists · 11 The law must be published · 12 Mistake of law vs fact ·
+13 Where the rule comes from (the Bible) · 14 Quick check · 15 Remember: 5 points · 16 In daily life
 
 **Topic 2 — Business Process** (FactsERP Book 2, pages 3–9; one example: a home buys one 5 kg bag of rice for ₹350 from a grocery):
 1 Start · 2 Mould → Bricks · 3 The magic copy ·
@@ -36,7 +36,7 @@ Each topic has its own cover, its own examples, its own numbering and progress b
 18 Reciprocal papers · 19 The full 10-paper cycle · 20 The sales chain (point at any box for a detail card) · 21–22 Why link separately (rules 1–7) · 23 Rules 8–10 ·
 24 Cardinality 1 : 1 · 25 Cardinality 1 : N · 26 Cardinality N : 1 · 27 Cardinality M : N (Cartesian) · 28 Remember
 
-A board can be opened directly by its overall number: `http://localhost:3000/#5` (board 5) or `#5.3` (board 5, step 3). Topic 2 starts at `#16`.
+A board can be opened directly by its overall number: `http://localhost:3000/#5` (board 5) or `#5.3` (board 5, step 3). Board `#1` is the seminar title, Topic 1 starts at `#2`, Topic 2 starts at `#18`.
 
 ## Change the content
 

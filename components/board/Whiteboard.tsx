@@ -385,12 +385,12 @@ export default function Whiteboard() {
           </p>
         )}
         <div className="flex h-[66px] items-center gap-3 px-3 md:px-6">
-          <span className={`hidden shrink-0 rounded-md px-2.5 py-1 text-[14px] font-extrabold uppercase tracking-wide text-[#0f1729] sm:inline ${board.topic === 1 ? 'bg-[#ffa8c9]' : 'bg-[#8cc8ff]'}`}>
-            Topic {board.topic}
+          <span className={`hidden shrink-0 rounded-md px-2.5 py-1 text-[14px] font-extrabold uppercase tracking-wide text-[#0f1729] sm:inline ${board.topic === 0 ? 'bg-[#ffd43b]' : board.topic === 1 ? 'bg-[#ffa8c9]' : 'bg-[#8cc8ff]'}`}>
+            {board.topic ? `Topic ${board.topic}` : 'Welcome'}
           </span>
           <select value={b} onChange={(e) => goBoard(Number(e.target.value))} className="wb-select" aria-label="Choose a board">
             {TOPICS.map((t) => (
-              <optgroup key={t.n} label={`Topic ${t.n} · ${t.name}`}>
+              <optgroup key={t.n} label={t.n ? `Topic ${t.n} · ${t.name}` : t.name}>
                 {BOARDS.map((x, i) => ({ x, i }))
                   .filter(({ x }) => x.topic === t.n)
                   .map(({ x, i }, k) => (
@@ -441,8 +441,8 @@ export default function Whiteboard() {
             <div className="grid gap-6 md:grid-cols-2">
               {TOPICS.map((t) => (
                 <section key={t.n}>
-                  <h3 className={`mb-2 rounded-lg px-3 py-2 text-lg font-extrabold ${t.n === 1 ? 'bg-[#ffa8c9]' : 'bg-[#8cc8ff]'}`}>
-                    Topic {t.n} · {t.name}
+                  <h3 className={`mb-2 rounded-lg px-3 py-2 text-lg font-extrabold ${t.n === 0 ? 'bg-[#ffd43b]' : t.n === 1 ? 'bg-[#ffa8c9]' : 'bg-[#8cc8ff]'}`}>
+                    {t.n ? `Topic ${t.n} · ${t.name}` : t.name}
                   </h3>
                   <ol className="grid gap-1.5">
                     {BOARDS.map((x, i) => ({ x, i }))
