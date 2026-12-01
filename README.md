@@ -27,17 +27,17 @@ Each topic has its own cover, its own examples, its own numbering and progress b
 
 **Topic 1 — Ignorance of the Law** (*ignorantia juris non excusat*, from the Wikipedia article; everyday examples: a helmet rule, look-alike umbrellas):
 1 Start · 2 What is a law? (plain words) · 3 The rule, word by word · 4 A story on the road · 5 Who is this? (photo, ask the audience) · 6–7 A real case from Kerala · 8 Why we obey the rules ·
-9 What it means / does not mean · 10 Why the rule exists · 11 The law must be published · 12 Mistake of law vs fact ·
+9 Why the rule exists · 10 The limits: what it does NOT mean · 11 The law must be published · 12 Mistake of law vs fact ·
 13 Where the rule comes from (the Bible) · 14 Quick check · 15 Remember: 5 points · 16 In daily life · 17 From RULES to RECORDS (bridge)
 
 **Topic 2 — Business Process** (FactsERP Book 2, pages 3–9; one example: a home buys one 5 kg bag of rice for ₹350 from a grocery):
 1 Start · 2 Mould → Bricks · 3 The magic copy ·
 4–9 **Buying story** (Mom at home, one board per paper): PR → PQ → PO → GRN → PI → PV · 10 Purchase cycle (all 6 on one page) ·
 11–16 **Selling story** (Ravi at the grocery): SE → SQ → SO → DO → SI → RV · 17 Sales cycle (all 6 on one page) ·
-18 Reciprocal papers · 19 The full 10-paper cycle · 20 The sales chain (point at any box for a detail card) · 21–22 Why link separately (rules 1–7) · 23 Rules 8–10 ·
-24 Cardinality 1 : 1 · 25 Cardinality 1 : N · 26 Cardinality N : 1 · 27 Cardinality M : N (Cartesian) · 28 Remember
+18 Reciprocal papers (both books match) · 19 The sales chain (point at any box for a detail card) · 20–21 Why link separately (rules 1–7) · 22 Rules 8–10 ·
+23 Cardinality 1 : 1 · 24 Cardinality 1 : N · 25 Cardinality N : 1 · 26 Cardinality M : N (Cartesian) · 27 Remember
 
-A board can be opened directly by its overall number: `http://localhost:3000/#5` (board 5) or `#5.3` (board 5, step 3). Boards `#1`–`#2` are the welcome, Topic 1 starts at `#3`, Topic 2 starts at `#20`, and `#48` is the wrap-up.
+A board can be opened directly by its overall number: `http://localhost:3000/#5` (board 5) or `#5.3` (board 5, step 3). Boards `#1`–`#2` are the welcome, Topic 1 starts at `#3`, Topic 2 starts at `#20`, and `#47` is the wrap-up.
 
 ## Change the content
 

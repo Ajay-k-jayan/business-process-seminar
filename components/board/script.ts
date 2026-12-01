@@ -55,19 +55,9 @@ const welcome = board('welcome', 'Seminar title', 'Welcome', (st) => {
     text(800, 465, 'but Wish I Had.', { size: 96, anchor: 'middle' }),
   );
   st(
-    'School taught us subjects. Real life needed two more things. Lesson one: the RULES — the law everyone must know.',
-    text(800, 575, 'Real life needed two things school never taught:', { size: 40, color: B, anchor: 'middle' }),
-    rect(170, 615, 610, 215, { fill: F.pink }),
-    text(475, 672, 'TOPIC 1 · RULES', { size: 32, color: R, anchor: 'middle' }),
-    text(475, 735, 'Ignorance of the Law', { size: 48, anchor: 'middle' }),
-    text(475, 792, 'the rules everyone must know', { size: 29, anchor: 'middle' }),
-  );
-  st(
-    'Lesson two: the RECORDS — how a real business writes down every step. Told with one 5 kg bag of rice.',
-    rect(820, 615, 610, 215, { fill: F.blue }),
-    text(1125, 672, 'TOPIC 2 · RECORDS', { size: 32, color: B, anchor: 'middle' }),
-    text(1125, 735, 'Business Process', { size: 48, anchor: 'middle' }),
-    text(1125, 792, 'how one bag of rice becomes 12 papers', { size: 29, anchor: 'middle' }),
+    'Think for a moment: what did school or college NOT teach you — something you needed later in life?',
+    text(800, 640, 'What did school NOT teach YOU?', { size: 60, color: B, anchor: 'middle' }),
+    text(800, 720, 'Think about it for a moment…', { size: 36, color: '#5f6b7a', anchor: 'middle' }),
   );
 });
 welcome.topic = 0;
@@ -83,7 +73,7 @@ const schoolLife = board('school-life', 'School vs real life', 'Welcome', (st) =
     ...SCHOOL.map((s, i) => [...tick(120, 290 + i * 95, 1), ...text(190, 305 + i * 95, s, { size: 40 })]),
   );
   st(
-    'But in real life, two things mattered every single day — and nobody taught them: the LAW we must follow, and how BUSINESS really works.',
+    'Here is my answer. In real life, two things mattered every single day — and nobody taught them: the LAW we must follow, and how BUSINESS really works.',
     panel(840, 150, 680, 560),
     text(870, 215, 'In real life we needed:', { size: 44, color: R }),
     rect(870, 255, 620, 190, { fill: F.pink }),
@@ -109,20 +99,20 @@ const closing = board('closing', 'What I wish I had learned', 'Wrap-up', (st) =>
     'Let us come back to our title: what I did not learn in school or college — but wish I had.',
     title('What I wish I had learned', 'Wrap-up', 70, 92, 800),
     rect(100, 160, 680, 400, { fill: F.pink }),
-    text(440, 225, 'RULES · Topic 1', { size: 44, color: R, anchor: 'middle' }),
-    ['Not knowing the law is no excuse', 'Laws are published — read, ask, check', 'Rules keep us safe — so we obey'].flatMap((l, i) => [
-      ...tick(130, 300 + i * 90, 0.8),
-      ...text(185, 315 + i * 90, l, { size: 31 }),
-    ]),
+    text(440, 230, 'RULES · Topic 1', { size: 44, color: R, anchor: 'middle' }),
+    text(440, 300, 'My habit now:', { size: 32, color: '#5f6b7a', anchor: 'middle' }),
+    text(440, 370, 'Before anything new —', { size: 44, anchor: 'middle' }),
+    text(440, 428, 'check the rules first.', { size: 44, anchor: 'middle' }),
+    text(440, 505, 'new job · new vehicle · new business', { size: 28, color: R, anchor: 'middle' }),
     rect(820, 160, 680, 400, { fill: F.blue }),
-    text(1160, 225, 'RECORDS · Topic 2', { size: 44, color: B, anchor: 'middle' }),
-    ['Every buy and sell leaves papers', 'Papers copy and link to each other', 'Both sides’ books must match'].flatMap((l, i) => [
-      ...tick(850, 300 + i * 90, 0.8),
-      ...text(905, 315 + i * 90, l, { size: 31 }),
-    ]),
+    text(1160, 230, 'RECORDS · Topic 2', { size: 44, color: B, anchor: 'middle' }),
+    text(1160, 300, 'My habit now:', { size: 32, color: '#5f6b7a', anchor: 'middle' }),
+    text(1160, 370, 'Every money deal —', { size: 44, anchor: 'middle' }),
+    text(1160, 428, 'keep the paper.', { size: 44, anchor: 'middle' }),
+    text(1160, 505, 'order · bill · receipt', { size: 28, color: B, anchor: 'middle' }),
   );
   st(
-    'Two simple habits school never gave me: know the RULES, and keep the RECORDS. Papers are proof — in court and in business.',
+    'Two simple habits school never gave me: know the RULES, and keep the RECORDS.',
     hl(260, 600, 1080, 96, F.yellow),
     text(800, 668, 'Know the RULES. Keep the RECORDS.', { size: 60, anchor: 'middle' }),
   );
@@ -406,7 +396,7 @@ const DIV = [560, 770, 1190];
 
 const chain = board('chain', 'The sales chain', 'Book p.5', (st) => {
   st(
-    'Now: how the papers LINK to each other. This is the whole sales chain from page 5, in four parts. Point at any box to see what it means.',
+    'We followed one bag of rice. A real shop has more steps — here is the whole sales chain from page 5, in four parts. Point at any box to see what it means.',
     title('The sales chain', 'Book p.5'),
     ...COLS.map(([name, x, t]) => info(t, text(x, 200, name, { size: 40, anchor: 'middle' }))),
     ...DIV.map((x) =>
@@ -672,8 +662,9 @@ const twins = board('twins', 'Reciprocal papers', 'Book p.6', (st) => {
     tip('Reciprocal', 'Each home paper has a matching grocery paper for the same event — e.g. PO (home orders) ↔ SO (shop confirms).', hl(705, 440, 210, 60, F.green), text(810, 482, 'reciprocal', { size: 38, anchor: 'middle' })),
   );
   st(
-    'Real life: the order can change, a step can be skipped, and one order can come in many deliveries.',
-    tip('Real life', 'The sequence can change per company, some steps may be missing (a DO is not needed for an SI), and there can be multiple deliveries.', text(80, 800, 'Order can change · steps can be skipped · many deliveries', { size: 38, color: R })),
+    'The same bill is written on BOTH sides: the grocery’s Sales Invoice is the home’s Purchase Invoice — ₹350 on each. Both books match!',
+    hl(250, 770, 1100, 70, F.green),
+    text(800, 820, 'Same bill: SI ₹350 = PI ₹350 — both books match ✓', { size: 42, anchor: 'middle' }),
   );
 });
 
@@ -907,72 +898,13 @@ const many = board('many', 'Cardinality M : N (Many-to-Many)', 'Book p.8', (st) 
   st('Push or pull — every document needs to be linked!', hl(1200, 640, 340, 140, F.yellow), text(1370, 700, 'Every link', { size: 36, anchor: 'middle' }), text(1370, 750, 'is recorded!', { size: 36, anchor: 'middle' }));
 });
 
-/* =========================================================== 13 · FULL CYCLE (p.9) */
-const S6: [string, string, 'L' | 'R', string, string, string][] = [
-  ['PR', 'Need rice', 'L', 'jar is empty!', 'The rice jar is empty, so the home writes a Purchase Requisition.', 'Purchase Requisition'],
-  ['SE', 'Rice?', 'R', '“do you have rice?”', 'You ask the shop: do you have 5 kg rice? That is the Sales Enquiry.', 'Sales Enquiry'],
-  ['SQ', '5 kg = ₹350', 'R', '“₹350”', 'The shop answers with a Sales Quotation: ₹350.', 'Sales Quotation'],
-  ['PQ', 'Price noted', 'L', 'noted ✓', 'At home you note that price as your Purchase Quotation.', 'Purchase Quotation'],
-  ['PO', 'Send one bag', 'L', '“yes please!”', 'You say yes: the home sends a Purchase Order.', 'Purchase Order'],
-  ['SO', 'Confirmed', 'R', '“OK!”', 'The shop turns it into its Sales Order.', 'Sales Order'],
-  ['DO', 'Bag leaves', 'R', 'on its way', 'The delivery boy leaves with the bag: the Delivery Order.', 'Delivery Order'],
-  ['GRN', 'Bag arrives', 'L', 'arrived ✓', 'The SAME bag arrives at your door: the Goods Receipt Note.', 'Goods Receipt Note'],
-  ['SI', 'Bill ₹350', 'R', '“₹350 please”', 'The shop writes its Sales Invoice for ₹350.', 'Sales Invoice'],
-  ['PI', 'Same bill', 'L', 'paid ✓', 'At home the same bill is your Purchase Invoice. Both books match.', 'Purchase Invoice'],
-];
-const NY = (i: number) => 196 + i * 67;
-const NLX = 430;
-const NRX = 830;
-const NW = 340;
-const cycle = board('cycle', 'The full cycle', 'Book p.9', (st) => {
-  st(
-    'Page 9: let’s follow the bag through all ten papers. Home on the left, the grocery on the right.',
-    title('The full cycle — 10 papers', 'Book p.9'),
-    tip('The green line', 'Left of the line: papers written at home (buying). Right: papers written at the grocery (selling).', line(800, 140, 800, 880, { color: G, w: 8 })),
-    text(600, 170, 'HOME', { size: 42, color: O, anchor: 'middle' }),
-    text(1000, 170, 'GROCERY', { size: 42, color: B, anchor: 'middle' }),
-  );
-  S6.forEach(([code, name, side, note, say, full], i) => {
-    const x = side === 'L' ? NLX : NRX;
-    const y = NY(i);
-    const prev = S6[i - 1];
-    const g: Item[][] = [tip(`${i + 1}. ${code} · ${full}`, say, chip(x, y, NW, 56, `${i + 1}. ${code}`, name, side === 'L' ? F.orange : F.blue, 30))];
-    if (prev) {
-      const py = NY(i - 1) + 28;
-      if (prev[2] !== side) {
-        const a = arrow([prev[2] === 'L' ? [NLX + NW + 2, py] : [NRX - 2, py], side === 'L' ? [NLX + NW + 6, y + 28] : [NRX - 6, y + 28]], { color: code === 'GRN' ? G : K, w: code === 'GRN' ? 7 : 4, dash: code === 'GRN' });
-        g.push(code === 'GRN' ? tip('DO ⇢ GRN · the same bag', 'The bag the grocery sends (Delivery Order) is the bag your home receives (Goods Receipt Note).', a) : a);
-      } else {
-        const ex = side === 'L' ? NLX - 4 : NRX + NW + 4;
-        const bx = side === 'L' ? NLX - 40 : NRX + NW + 40;
-        g.push(
-          arrow(
-            [
-              [ex, py],
-              [bx, (py + y + 28) / 2],
-              [ex, y + 28],
-            ],
-            { w: 4 },
-          ),
-        );
-      }
-    }
-    g.push(text(side === 'L' ? 380 : 1220, y + 40, note, { size: 30, color: side === 'L' ? O : B, anchor: side === 'L' ? 'end' : 'start' }));
-    st(say, ...g);
-  });
-  st(
-    'The grocery records ₹350 sold. The home records ₹350 bought. Same bill, both books match!',
-    tip('Both books match', 'The grocery’s Sales Invoice (₹350) and the home’s Purchase Invoice (₹350) are the same bill seen from two sides.', hl(1196, 806, 364, 62, F.green), text(1540, 852, '₹350 = ₹350 ✓', { size: 46, anchor: 'end' })),
-  );
-});
-
 /* =========================================================== 14 · RECAP */
 const RECAP: [string, string][] = [
   ['One form, many papers — papers copy each other', 'Boards 2–3 · Source Document vs Document (p.4) and inheritance (p.5).'],
   ['Purchase cycle: PR → PQ → PO → GRN → PI → PV', 'Boards 4–10 · The buying story and the purchase cycle: the 6 papers the home (buyer) writes.'],
   ['Sales cycle: SE → SQ → SO → DO → SI → RV', 'Boards 11–17 · The selling story and the sales cycle: the 6 papers the grocery (seller) writes.'],
-  ['Every home paper has a reciprocal grocery paper', 'Boards 18–19 · Reciprocal papers and the full cycle: both books match.'],
-  ['Link later, but check stock now', 'Boards 20–27 · The sales chain, the linking rules and cardinality (p.5–8).'],
+  ['Every home paper has a reciprocal grocery paper', 'Board 18 · Reciprocal papers: both books match.'],
+  ['Link later, but check stock now', 'Boards 19–26 · The sales chain, the linking rules and cardinality (p.5–8).'],
 ];
 const recap = board('recap', 'Remember', 'Summary', (st) => {
   st('Five things to remember from this topic.', title('Remember', 'Summary', 70, 92, 330));
@@ -981,7 +913,7 @@ const recap = board('recap', 'Remember', 'Summary', (st) => {
 });
 
 const { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE } = CYCLE_BOARDS;
-const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, ...SELL_STORY, SELL_CYCLE, twins, cycle, chain, rules1, rules2, rules3, tag, one2many, many2one, many, recap].map((x) => ({ ...x, topic: 2 }));
+const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, ...SELL_STORY, SELL_CYCLE, twins, chain, rules1, rules2, rules3, tag, one2many, many2one, many, recap].map((x) => ({ ...x, topic: 2 }));
 
 /** the two separate topics of the seminar */
 export const TOPICS = [

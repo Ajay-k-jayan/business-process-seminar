@@ -93,7 +93,7 @@ const WORDS: [string, string, string, string, string][] = [
 const LAWCARDS: [string, string, string[], string][] = [
   ['Who makes it?', F.blue, ['Parliament or the', 'State Assembly —', 'people we elect'], 'Who makes a law? Parliament or the State Assembly — the people we elect.'],
   ['Who must follow?', F.green, ['Everyone —', 'rich or poor,', 'young or old'], 'Who must follow it? Everyone. Rich or poor, young or old, the law is the same.'],
-  ['Where is it written?', F.yellow, ['In the Gazette —', 'published so', 'anyone can read it'], 'Where is it written? In the Gazette. It is published, so anyone can read it.'],
+  ['What is it called?', F.yellow, ['An ACT — like the', 'Motor Vehicles Act', 'or the BNS (crimes)'], 'A law is written as an ACT — like the Motor Vehicles Act for the road, or the BNS for crimes. We will meet both in the Kerala case.'],
   ['Break it?', F.pink, ['Fine, jail or', 'other punishment,', 'decided by a court'], 'And if you break it? A fine, jail or another punishment — decided by a court.'],
 ];
 const whatLaw = board('law-what', 'What is a law?', 'Plain words', (st) => {
@@ -479,39 +479,20 @@ const obey = board('law-obey', 'Why we obey the rules', SRC, (st) => {
 });
 
 /* =========================================================== 3 · WHAT IT MEANS — AND WHAT IT DOES NOT */
-const MEANS: [string, string, string][] = [
-  ['Follow every published law', 'big or small, old or new', 'It means: you must follow every published law — big or small, old or new.'],
-  ['“I didn’t know” won’t free you', 'you are still responsible', 'Saying “I didn’t know” will not free you. You are still responsible.'],
-  ['Finding the rules is YOUR job', 'ask, read, check before you act', 'Finding out the rules is your own job. Ask, read and check before you act.'],
-  ['The same rule for everyone', 'nobody gets off with “I didn’t know”', 'The same rule is for everyone. Nobody gets off just by saying “I didn’t know”.'],
+const NOTMEAN: [string, string, string, string][] = [
+  ['Everyone knows every law', 'nobody can know them all — so we check', '', 'It does NOT mean that everyone really knows every law. Nobody can — that is why we check.'],
+  ['A secret law still counts', 'no — a law must be published first', '→ next board', 'It does not mean a secret law counts. A law must be published first — that is the next board.'],
+  ['Every mistake is punished', 'an honest mistake about FACTS can be excused', '→ board 12', 'It does not mean every mistake is punished. An honest mistake about FACTS can be excused — board 12.'],
+  ['The punishment is always the same', 'in special cases it can be lower', '', 'And the punishment is not always the same. In special cases it can be lower.'],
 ];
-const NOTMEAN: [string, string, string][] = [
-  ['Everyone knows every law', 'nobody can know them all', 'It does NOT mean that everyone really knows every law. Nobody can know them all.'],
-  ['A secret law still counts', 'a law must be published first', 'It does not mean a secret law counts. A law must be published first.'],
-  ['Mistakes of FACT never count', 'sometimes they can (board 12)', 'It does not mean honest mistakes about FACTS never count. Sometimes they can.'],
-  ['Punishment is always the same', 'in special cases it can be lower', 'And the punishment is not always the same. In some cases it can be lower.'],
-];
-const means = board('law-means', 'Means / does not mean', SRC, (st) => {
-  st('What does this rule really mean — and what does it NOT mean?', title('What it means — and does not', SRC, 70, 92, 900));
-  MEANS.forEach(([a, b, say], i) => {
-    const y = 300 + i * 135;
-    st(
-      say,
-      ...(i === 0 ? [panel(60, 140, 720, 720), text(90, 210, 'It MEANS…', { size: 50, color: G })] : []),
-      tip(a, b.charAt(0).toUpperCase() + b.slice(1) + '.', tick(92, y - 12, 1), text(160, y, a, { size: 38 }), text(160, y + 44, b, { size: 30, color: B })),
-    );
-  });
-  NOTMEAN.forEach(([a, b, say], i) => {
-    const y = 300 + i * 135;
-    st(
-      say,
-      ...(i === 0 ? [panel(820, 140, 720, 720), text(850, 210, 'It does NOT mean…', { size: 50, color: R })] : []),
-      tip(a, b.charAt(0).toUpperCase() + b.slice(1) + '.', cross(880, y - 12, 18, R, 7), text(920, y, a, { size: 38 }), text(920, y + 44, b, { size: 30, color: B })),
-    );
+const means = board('law-means', 'The limits: what it does NOT mean', SRC, (st) => {
+  st('The rule is strict — but it has limits. Here is what it does NOT mean.', title('The limits: what it does NOT mean', SRC), panel(60, 140, 1480, 720));
+  NOTMEAN.forEach(([a, b, link, say], i) => {
+    const y = 255 + i * 165;
+    st(say, cross(115, y - 12, 18, R, 7), text(165, y, a, { size: 42 }), text(165, y + 52, b, { size: 34, color: B }), ...(link ? [text(1500, y + 20, link, { size: 34, color: G, anchor: 'end' })] : []));
   });
 });
 
-/* =========================================================== 5 · WHY THE RULE EXISTS */
 const why = board('law-why', 'Why the rule exists', SRC, (st) => {
   st('Why does such a strict rule exist? There are simple reasons.', title('Why does this rule exist?', SRC));
   st(
@@ -551,12 +532,12 @@ const why = board('law-why', 'Why the rule exists', SRC, (st) => {
     ),
   );
   st(
-    'Doing something new — like driving in another country? Learn the rules for it first.',
+    'So the rule is fair: everyone is treated the same. But it also has limits — that is the next board.',
     tip(
-      'Something new? Learn first',
-      'If you start an activity that is not part of normal daily life, you must learn its rules first. Otherwise you cannot complain about what happens.',
+      'Fair — with limits',
+      'The rule is fair because it treats everyone the same. The next board shows its limits.',
       hl(70, 790, 1460, 70, F.yellow),
-      text(800, 840, 'Doing something new? Learn its rules first!', { size: 46, anchor: 'middle' }),
+      text(800, 840, 'A fair rule — but it has LIMITS. Next board →', { size: 46, anchor: 'middle' }),
     ),
   );
 });
@@ -675,7 +656,7 @@ const history = board('law-history', 'Where the rule comes from', SRC, (st) => {
 
 /* =========================================================== 11 · QUICK CHECK */
 const QUIZ: [string, string, string, string, string, string, string, string][] = [
-  ['1. A driver goes far over the limit, says:', '“I didn’t know the speed limit.”', 'NO excuse ✗', '#ffe3e3', R, 'Mistake of LAW: speed limits are published and on road signs. Not knowing them never excuses you (see the Kerala case).', 'Case 1, like the Kerala case: a driver goes far over the limit and says “I didn’t know the speed limit.”', 'No! That is a mistake of LAW. Speed limits are published — not knowing them is no excuse.'],
+  ['1. A man burns plastic waste in his yard,', 'says: “I didn’t know that was illegal.”', 'NO excuse ✗', '#ffe3e3', R, 'Mistake of LAW: burning plastic waste is banned. Not knowing the rule does not help.', 'Case 1: a man burns plastic waste in his yard and says “I didn’t know that was illegal.”', 'No! That is a mistake of LAW. Not knowing the rule is no excuse.'],
   ['2. Someone takes a look-alike umbrella,', 'honestly sure it is theirs.', 'Can be excused ✓', '#e3fbe8', G, 'Mistake of FACT: an honest, wrong belief about what happened can be an excuse.', 'Case 2: someone takes an umbrella that looks just like theirs, honestly sure it is theirs.', 'This can be excused. It is a mistake of FACT — an honest mix-up of umbrellas.'],
   ['3. A new rule is made, but kept', 'secret and never published.', 'Not a law yet', F.sky, B, 'A law must be published first. A secret law is no law at all.', 'Case 3: a new rule is made, but it is kept secret. Nobody published it.', 'Then it is not a law yet. A law must be published first.'],
   ['4. A driver talks on the phone while driving,', 'says: “I didn’t know it was banned.”', 'NO excuse ✗', '#ffe3e3', R, 'Mistake of LAW: using a phone while driving is against the traffic rules. Not knowing the rule does not help.', 'Case 4: a driver talks on the phone while driving and says “I didn’t know it was banned.”', 'No! Again a mistake of LAW. Every driver must know the traffic rules.'],
@@ -691,9 +672,9 @@ const quiz = board('law-quiz', 'Quick check', SRC, (st) => {
 
 /* =========================================================== 12 · REMEMBER */
 const POINTS: [string, string][] = [
-  ['Not knowing the law is no excuse', 'Boards 2–8 · What a law is, the helmet story and the real Kerala case.'],
+  ['Not knowing the law is no excuse', 'Boards 2–7 · What a law is, the helmet story and the real Kerala case.'],
   ['A law must be published first', 'Board 11 · A secret law is no law at all.'],
-  ['Finding out the rules is your job', 'Boards 9 and 10 · Ask, read and check before you act.'],
+  ['Finding out the rules is your job', 'Boards 9 and 16 · Ask, read and check before you act.'],
   ['An honest mistake about FACTS can be an excuse', 'Board 12 · Mistake of law vs mistake of fact.'],
   ['Rules keep us safe — so we obey them', 'Board 8 · A game has a restart button. Real life does not.'],
 ];
@@ -751,40 +732,38 @@ const life = board('law-life', 'In daily life', 'Takeaway', (st) => {
 /* ---------- the bridge to Topic 2: rules are written down — and so is every deal ---------- */
 const bridge = board('law-bridge', 'From RULES to RECORDS', 'Next: Topic 2', (st) => {
   st(
-    'Lesson one is done: not knowing the law is no excuse — so learn the RULES.',
-    title('Lesson 1 done: RULES ✓', 'Next: Topic 2', 70, 92, 700),
-    rect(100, 150, 1400, 110, { fill: F.pink }),
-    text(800, 222, 'Not knowing the law is no excuse — so learn the RULES.', { size: 40, anchor: 'middle' }),
+    'One thing to notice before we move on: a law only counts when it is WRITTEN down and published.',
+    title('From RULES to RECORDS', 'Next: Topic 2', 70, 92, 750),
+    rect(100, 180, 640, 230, { fill: F.pink }),
+    text(420, 245, 'RULES are written down', { size: 40, color: R, anchor: 'middle' }),
+    text(420, 310, 'a law counts only', { size: 32, anchor: 'middle' }),
+    text(420, 355, 'when it is published', { size: 32, anchor: 'middle' }),
   );
   st(
-    'Notice something: a law only counts when it is WRITTEN and published. Real life works the same way — every deal is written down too.',
-    rect(100, 300, 640, 220, { fill: F.white }),
-    text(420, 362, 'A LAW is written down', { size: 40, color: R, anchor: 'middle' }),
-    text(420, 425, 'published in the Gazette', { size: 32, anchor: 'middle' }),
-    text(420, 470, 'so everyone can read it', { size: 32, anchor: 'middle' }),
+    'Real life works the same way: every deal is written down too — the order, the bill, the receipt.',
     arrow(
       [
-        [752, 410],
-        [848, 410],
+        [752, 295],
+        [848, 295],
       ],
       { w: 6 },
     ),
-    rect(860, 300, 640, 220, { fill: F.white }),
-    text(1180, 362, 'A DEAL is written down', { size: 40, color: B, anchor: 'middle' }),
-    text(1180, 425, 'order, bill, receipt —', { size: 32, anchor: 'middle' }),
-    text(1180, 470, 'every step is a paper', { size: 32, anchor: 'middle' }),
+    rect(860, 180, 640, 230, { fill: F.blue }),
+    text(1180, 245, 'DEALS are written down', { size: 40, color: B, anchor: 'middle' }),
+    text(1180, 310, 'order, bill, receipt —', { size: 32, anchor: 'middle' }),
+    text(1180, 355, 'every step is a paper', { size: 32, anchor: 'middle' }),
   );
   st(
-    'Papers are PROOF. In court, and in business. The bill and the receipt prove the home paid ₹350.',
-    rect(100, 560, 1400, 135, { fill: '#fff9db' }),
-    text(800, 618, 'Papers are PROOF — in court and in business.', { size: 42, anchor: 'middle' }),
-    text(800, 672, 'The bill and the receipt prove the home paid ₹350.', { size: 32, color: B, anchor: 'middle' }),
+    'Papers are PROOF — in court and in business. The bill and the receipt prove the home paid ₹350.',
+    rect(100, 460, 1400, 135, { fill: '#fff9db' }),
+    text(800, 518, 'Papers are PROOF — in court and in business.', { size: 42, anchor: 'middle' }),
+    text(800, 572, 'The bill and the receipt prove the home paid ₹350.', { size: 32, color: B, anchor: 'middle' }),
   );
   st(
     'So lesson two is about those papers: the RECORDS of business. School never taught us this either.',
-    hl(230, 740, 1140, 84, F.yellow),
-    text(800, 798, 'Next — Lesson 2: RECORDS (Business Process)', { size: 46, anchor: 'middle' }),
+    hl(230, 660, 1140, 84, F.yellow),
+    text(800, 718, 'Next — Lesson 2: RECORDS (Business Process)', { size: 46, anchor: 'middle' }),
   );
 });
 
-export const LAW_BOARDS: Board[] = [cover, whatLaw, rule, story, who, kerala, kerala2, obey, means, why, publish, mistake, history, quiz, summary, life, bridge].map((x) => ({ ...x, topic: 1 }));
+export const LAW_BOARDS: Board[] = [cover, whatLaw, rule, story, who, kerala, kerala2, obey, why, means, publish, mistake, history, quiz, summary, life, bridge].map((x) => ({ ...x, topic: 1 }));

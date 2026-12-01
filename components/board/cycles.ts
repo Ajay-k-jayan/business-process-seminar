@@ -363,7 +363,7 @@ const BUY_CYCLE = cycleBoard(
     ['PI', 'Purchase Invoice'],
     ['PV', 'Payment Voucher'],
   ],
-  'The whole PURCHASE cycle on one page: need, price, order, receive, bill, pay — PR, PQ, PO, GRN, PI, PV. When the jar is empty again, it starts again.',
+  'The whole PURCHASE cycle on one page: need, price, order, receive, bill, pay — PR, PQ, PO, GRN, PI, PV. Now — the same bag, seen from the grocery’s side.',
 );
 const SELL_CYCLE = cycleBoard(
   'sell-cycle',
@@ -377,7 +377,7 @@ const SELL_CYCLE = cycleBoard(
     ['SI', 'Sales Invoice'],
     ['RV', 'Receipt Voucher'],
   ],
-  'The whole SALES cycle on one page: question, price, order, deliver, bill, collect — SE, SQ, SO, DO, SI, RV. The next customer starts it again.',
+  'The whole SALES cycle on one page: question, price, order, deliver, bill, collect — SE, SQ, SO, DO, SI, RV. Now let us put both sides together.',
 );
 
 export const CYCLE_BOARDS = { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE };
