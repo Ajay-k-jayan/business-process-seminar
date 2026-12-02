@@ -362,53 +362,6 @@ body {
   margin-bottom: 0.4em;
 }
 
-/* verdict */
-.wg-case {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 1cqw 2cqw;
-  border: 0.3cqw solid #16191d;
-  border-radius: 0.6cqw;
-  background: #fff9db;
-}
-.wg-case small {
-  color: #d91c1c;
-  letter-spacing: 0.08em;
-}
-.wg-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.2em;
-  border: 0.35cqw solid;
-  border-radius: 0.8cqw;
-  font-weight: 800;
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-.wg-card:hover {
-  transform: translateY(-0.3cqw);
-}
-.wg-card.picked {
-  box-shadow: 0 0 0 0.6cqw #ffe14d;
-}
-.wg-guilty {
-  background: #ffe3e3;
-  border-color: #d91c1c;
-  color: #b01212;
-}
-.wg-free {
-  background: #e3fbe8;
-  border-color: #0b8a4c;
-  color: #08703d;
-}
-.wg-why {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-}
-
 /* 3-way match + flip the desk papers */
 .wg-doc {
   display: flex;

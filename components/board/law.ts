@@ -1,8 +1,7 @@
 // First topic: "Ignorantia juris non excusat" — not knowing the law is no excuse.
-// Facts follow the Wikipedia article "Ignorantia juris non excusat"; the road story, umbrellas and quiz cases are our own examples.
+// Facts follow the Wikipedia article "Ignorantia juris non excusat"; the road story and umbrellas are our own examples.
 // Written in simple, plain English for the seminar audience.
 
-import { CASES } from './widgets';
 import {
   B,
   F,
@@ -80,9 +79,9 @@ const LAWCARDS: [string, string, string[], string][] = [
   ['Break it?', F.pink, ['Fine, jail or', 'other punishment,', 'decided by a court'], 'And if you break it? A fine, jail or another punishment — decided by a court.'],
 ];
 const whatLaw = board('law-what', 'What is a law?', 'Plain words', (st) => {
+  st('Our rule keeps saying “the law”. So, one simple question: what IS a law?', title('So, what is a law?', 'Plain words', 70, 92, 620));
   st(
-    'Our rule keeps saying “the law”. So, one simple question: what IS a law? Here it is in plain words.',
-    title('So, what is a law?', 'Plain words', 70, 92, 620),
+    'In plain words: a law is a rule made by the government that everyone in the country must follow.',
     rect(100, 145, 1400, 145, { fill: '#fff9db', w: 4 }),
     text(800, 205, 'A LAW is a rule made by the government', { size: 48, anchor: 'middle' }),
     text(800, 263, 'that EVERYONE in the country must follow.', { size: 48, anchor: 'middle' }),
@@ -98,18 +97,9 @@ const whatLaw = board('law-what', 'What is a law?', 'Plain words', (st) => {
     );
   });
   st(
-    'A house rule is only for your home. A law is for the whole country.',
-    rect(100, 620, 680, 125, { fill: F.white }),
-    text(130, 672, 'House rule: “No shoes inside”', { size: 36 }),
-    text(130, 722, '→ only for your home', { size: 32, color: O }),
-    rect(820, 620, 680, 125, { fill: F.white }),
-    text(850, 672, 'Law: “Wear a helmet”', { size: 36 }),
-    text(850, 722, '→ for the whole country', { size: 32, color: B }),
-  );
-  st(
     'So the law is for everyone — and, as our rule says, known or not. Let us see that in a story on the road.',
-    hl(230, 785, 1140, 76, F.yellow),
-    text(800, 838, 'Known or not — everyone must follow it.', { size: 46, color: R, anchor: 'middle' }),
+    hl(230, 650, 1140, 76, F.yellow),
+    text(800, 703, 'Known or not — everyone must follow it.', { size: 46, color: R, anchor: 'middle' }),
   );
 });
 
@@ -504,14 +494,4 @@ const publish = board('law-publish', 'The law must be published', SRC, (st) => {
   );
 });
 
-/* =========================================================== 11 · QUICK CHECK: YOU BE THE JUDGE (interactive verdict poll) */
-const quiz: Board = {
-  ...board('law-quiz', 'Quick check', SRC, (st) => {
-    CASES.forEach((c, i) =>
-      st(`Case ${i + 1}. ${c.q} Guilty or not guilty? Click your verdict.`, ...(i === 0 ? [title('Quick check: you be the judge', SRC, 70, 92, 900)] : [])),
-    );
-  }),
-  widget: 'verdict',
-};
-
-export const LAW_BOARDS: Board[] = [rule, whatLaw, story, who, kerala, kerala2, obey, publish, quiz].map((x) => ({ ...x, topic: 1 }));
+export const LAW_BOARDS: Board[] = [rule, whatLaw, story, who, kerala, kerala2, obey, publish].map((x) => ({ ...x, topic: 1 }));

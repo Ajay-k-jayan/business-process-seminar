@@ -12,7 +12,6 @@ import {
   arrow,
   bag,
   chip,
-  coverBoard,
   cross,
   dashed,
   doc,
@@ -90,22 +89,16 @@ const finale: Board = {
   topic: 3,
 };
 
-const cover = coverBoard(
-  'erp-cover',
-  2,
-  'Business Process',
-  'FactsERP · Book 2 · Documents, the building blocks',
-  'Topic 2 — lesson two, the RECORDS. Road laws prevent chaos on the street; business documents prevent chaos when money and goods move. Business Process: how FactsERP records every step of buying and selling as papers, called documents.',
-  [
-    ['What a document is — one form, many papers', 'First: everything a business does is written down as a document — and papers copy each other.'],
-    ['The PURCHASE cycle — the home buys rice', 'Then the purchase cycle: the 6 papers the home writes when it buys one bag of rice.'],
-    ['The SALES cycle — the grocery sells rice', 'Then the sales cycle: the 6 papers the grocery writes when it sells that same bag.'],
-    ['Both cycles together — and how papers link', 'Finally: both cycles side by side, and the rules for linking the papers.'],
-  ],
-  undefined,
-  'What school never taught us:',
-  'RECORDS',
-);
+const cover = board('erp-cover', 'Topic 2: Business Process', 'Topic 2', (st) => {
+  st(
+    'Topic 2 — lesson two, the RECORDS. Road laws prevent chaos on the street; business documents prevent chaos when money and goods move. Business Process: how FactsERP records every step of buying and selling as papers, called documents.',
+    rect(550, 250, 500, 76, { fill: F.blue, color: B }),
+    text(800, 305, 'TOPIC 2 · RECORDS', { size: 46, color: B, anchor: 'middle' }),
+    hl(800 - 16 * 29 - 36, 380, 16 * 58 + 72, 128),
+    text(800, 478, 'Business Process', { size: 110, anchor: 'middle' }),
+    text(800, 580, 'FactsERP · Book 2 · Documents, the building blocks', { size: 38, color: B, anchor: 'middle' }),
+  );
+});
 
 /* =========================================================== 1 · INTRO */
 

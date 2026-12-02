@@ -44,46 +44,6 @@ function Stamp({ text, color, sub }: { text: string; color: string; sub?: string
   );
 }
 
-/* =========================================================== 2 · COURTROOM VERDICT (Quick check) */
-export const CASES: { q: string; guilty: boolean; stamp: string; why: string }[] = [
-  { q: 'An AI camera catches you at 70 km/h in a 50 zone. Your defence: “I didn’t see the sign.”', guilty: true, stamp: 'FINED', why: 'The sign was there. Your attention wasn’t. Not knowing is not a defence.' },
-  { q: 'Your manager cuts ₹2,000 from your pay for leaving at 6 PM — under a “rule” that was never written down or shared.', guilty: false, stamp: 'CASE DISMISSED', why: 'An unpublished rule isn’t a rule. It’s a mood.' },
-  { q: 'Riding pillion without a helmet: “I’m only going to the shop next door.”', guilty: true, stamp: 'FINED', why: 'The helmet law has no “short trip” discount.' },
-  { q: 'A no-parking zone was notified last month and the board is up. You park there anyway: “It was fine last year.”', guilty: true, stamp: 'FINED', why: 'Rules change. A published change counts from day one.' },
-];
-function Verdict({ step }: { step: number }) {
-  const c = CASES[Math.min(step, CASES.length - 1)];
-  const [pick, setPick] = useState<boolean | null>(null);
-  useEffect(() => setPick(null), [step]);
-  const right = pick !== null && pick === c.guilty;
-  return (
-    <>
-      <div className="wg-case wg-in" key={step} style={{ ...at(80, 150, 1440, 250), fontSize: fz(44) }}>
-        <small style={{ fontSize: fz(24) }}>CASE {step + 1} OF {CASES.length}</small>
-        {c.q}
-      </div>
-      <Hit onClick={() => setPick(true)} className={`wg-card wg-guilty ${pick === true ? 'picked' : ''}`} style={{ ...at(80, 440, 700, 230), fontSize: fz(52) }}>
-        Enforceable
-        <span style={{ fontSize: fz(30) }}>GUILTY</span>
-      </Hit>
-      <Hit onClick={() => setPick(false)} className={`wg-card wg-free ${pick === false ? 'picked' : ''}`} style={{ ...at(820, 440, 700, 230), fontSize: fz(52) }}>
-        Invalid
-        <span style={{ fontSize: fz(30) }}>NOT GUILTY</span>
-      </Hit>
-      {pick !== null && (
-        <>
-          <div key={`s${step}${String(pick)}`} style={{ ...at(800, 555, 0, 0) }}>
-            <Stamp text={c.stamp} color={c.guilty ? '#d91c1c' : '#0b8a4c'} />
-          </div>
-          <div className="wg-in wg-why" style={{ ...at(80, 705, 1440, 150), fontSize: fz(36) }}>
-            <b className={right ? 'wg-g' : 'wg-r'}>{right ? 'Correct.' : 'Overruled.'}</b> {c.why}
-          </div>
-        </>
-      )}
-    </>
-  );
-}
-
 /* =========================================================== 3 · THE 3-WAY MATCH TRAP */
 function MatchTrap() {
   const [res, setRes] = useState<'pay' | 'hold' | null>(null);
@@ -313,7 +273,6 @@ function Finale({ step }: { step: number }) {
 }
 
 export const WIDGETS: Record<string, (p: { step: number }) => ReactNode> = {
-  verdict: Verdict,
   match: () => <MatchTrap />,
   desk: () => <FlipDesk />,
   'card-11': () => <Sandbox kind="11" />,
