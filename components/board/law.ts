@@ -73,7 +73,7 @@ const cover = coverBoard(
   '',
   'Topic 1 — lesson one, the RULES: “Ignorantia juris non excusat”. Say it with me — then on the next board we explain what it means, word by word.',
   [
-    ['What a law is — and the rule, word by word', 'First: what a law is, in plain words — then what our rule means, word by word.'],
+    ['The rule, word by word — and what a law is', 'First: what our rule means, word by word — then what a law is, in plain words.'],
     ['The helmet story — and a real Kerala case', 'Then a simple story, and a real road case from Kerala, show how the rule works in real life.'],
     ['Why we obey the rules', 'Next: why we obey the rules at all.'],
     ['Laws must be published — and a quick quiz', 'Finally: why a law must be published first, and a quick quiz to check what we learned.'],
@@ -90,7 +90,7 @@ const WORDS: [string, string, string, string, string][] = [
   ['non', 'not', '', 'Word 3: “non” means “not”.', '“Non” simply means “not”.'],
   ['excusat', 'excuses', '= lets you off', 'Word 4: “excusat” means “excuses” — it lets you off.', 'To excuse someone means to let them off, so they are not blamed.'],
 ];
-/* =========================================================== WHAT IS A LAW? (right after the Latin cover) */
+/* =========================================================== WHAT IS A LAW? (right after the rule, word by word) */
 const LAWCARDS: [string, string, string[], string][] = [
   ['Who makes it?', F.blue, ['Parliament or the', 'State Assembly —', 'people we elect'], 'Who makes a law? Parliament or the State Assembly — the people we elect.'],
   ['Who must follow?', F.green, ['Everyone —', 'rich or poor,', 'young or old'], 'Who must follow it? Everyone. Rich or poor, young or old, the law is the same.'],
@@ -99,8 +99,8 @@ const LAWCARDS: [string, string, string[], string][] = [
 ];
 const whatLaw = board('law-what', 'What is a law?', 'Plain words', (st) => {
   st(
-    'Before the rule, one simple question: what IS a law? Here it is in plain words.',
-    title('First: what is a law?', 'Plain words', 70, 92, 680),
+    'Our rule keeps saying “the law”. So, one simple question: what IS a law? Here it is in plain words.',
+    title('So, what is a law?', 'Plain words', 70, 92, 620),
     rect(100, 145, 1400, 145, { fill: '#fff9db', w: 4 }),
     text(800, 205, 'A LAW is a rule made by the government', { size: 48, anchor: 'middle' }),
     text(800, 263, 'that EVERYONE in the country must follow.', { size: 48, anchor: 'middle' }),
@@ -125,9 +125,9 @@ const whatLaw = board('law-what', 'What is a law?', 'Plain words', (st) => {
     text(850, 722, '→ for the whole country', { size: 32, color: B }),
   );
   st(
-    'So the law is for everyone. But what if someone does NOT KNOW the law? That is our rule — next board.',
+    'So the law is for everyone — and, as our rule says, known or not. Let us see that in a story on the road.',
     hl(230, 785, 1140, 76, F.yellow),
-    text(800, 838, 'But what if you do NOT KNOW a law?', { size: 46, color: R, anchor: 'middle' }),
+    text(800, 838, 'Known or not — everyone must follow it.', { size: 46, color: R, anchor: 'middle' }),
   );
 });
 
@@ -170,7 +170,7 @@ const rule = board('law-rule', 'The rule, word by word', SRC, (st) => {
     ),
   );
   st(
-    'So you must follow the law — even a law you did not know about.',
+    'So you must follow the law — even a law you did not know about. But what exactly counts as a law? Next board.',
     hl(200, 760, 1200, 84, F.green),
     text(800, 816, 'Follow the law — even if you did not know it', { size: 46, anchor: 'middle' }),
   );
@@ -532,4 +532,4 @@ const quiz: Board = {
   widget: 'verdict',
 };
 
-export const LAW_BOARDS: Board[] = [cover, whatLaw, rule, story, who, kerala, kerala2, obey, publish, quiz].map((x) => ({ ...x, topic: 1 }));
+export const LAW_BOARDS: Board[] = [cover, rule, whatLaw, story, who, kerala, kerala2, obey, publish, quiz].map((x) => ({ ...x, topic: 1 }));

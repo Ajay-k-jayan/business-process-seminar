@@ -7,7 +7,6 @@ Topic 2 follows one story across all 12 documents: the **College Tech Fest** (bu
 Main headlines stay clean; the dry humour lives in the "Reality check" callouts and the CC captions.
 
 Interactive slides (click on the board; Space / → still moves on):
-- **School vs real life** — Reality Toggle: what college taught ⇄ what work actually asks
 - **Quick check** — Courtroom Verdict: pick Guilty / Not guilty, get a FINED or CASE DISMISSED stamp (one case per step)
 - **Your turn: the 3-way match trap** — PO vs GRN vs PI: Approve Payment or Hold & Flag
 - **Reciprocal papers** — Flip Perspective: every buyer paper turns into its seller paper

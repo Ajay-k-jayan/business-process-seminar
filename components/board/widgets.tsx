@@ -44,47 +44,6 @@ function Stamp({ text, color, sub }: { text: string; color: string; sub?: string
   );
 }
 
-/* =========================================================== 1 · REALITY TOGGLE (School vs real life) */
-const REALITY: [string, string][] = [
-  ['Find the value of x', 'Find why the invoice is ₹15,000 higher than the PO.'],
-  ['Mitochondria is the powerhouse of the cell', 'Great — now try paying a supplier with that.'],
-  ['Memorize 10 pages for a 3-hour exam', 'Read 1 line of a contract before signing.'],
-  ['Show your working for partial marks', 'No paper trail? No payment.'],
-];
-function RealityToggle({ step }: { step: number }) {
-  const [work, setWork] = useState(false);
-  return (
-    <>
-      <div style={{ ...at(250, 140, 1100, 96), fontSize: fz(36) }} className="wg-toggle">
-        <span className={work ? '' : 'on'}>What College Taught</span>
-        <Hit onClick={() => setWork((v) => !v)} className={`wg-switch ${work ? 'right' : ''}`} label="Toggle: college or work">
-          <i />
-        </Hit>
-        <span className={work ? 'on' : ''}>What Work Actually Asks</span>
-      </div>
-      {REALITY.map(([a, b], i) => (
-        <div key={a} className={`wg-flip ${work ? 'flipped' : ''}`} style={{ ...at(i % 2 ? 820 : 80, i < 2 ? 270 : 515, 700, 215), transitionDelay: `${i * 90}ms` }}>
-          <div className="wg-flip-inner" style={{ transitionDelay: `${i * 90}ms` }}>
-            <div className="wg-face wg-college" style={{ fontSize: fz(40) }}>
-              <small style={{ fontSize: fz(22) }}>COLLEGE</small>
-              {a}
-            </div>
-            <div className="wg-face wg-back wg-work" style={{ fontSize: fz(38) }}>
-              <small style={{ fontSize: fz(22) }}>WORK</small>
-              {b}
-            </div>
-          </div>
-        </div>
-      ))}
-      {step >= 1 && (
-        <div className="wg-in wg-banner" style={{ ...at(140, 765, 1320, 90), fontSize: fz(36) }}>
-          Nobody taught us this. Today: <b className="wg-r">Lesson 1 · RULES</b>&nbsp;and&nbsp;<b className="wg-b">Lesson 2 · RECORDS</b>
-        </div>
-      )}
-    </>
-  );
-}
-
 /* =========================================================== 2 · COURTROOM VERDICT (Quick check) */
 export const CASES: { q: string; guilty: boolean; stamp: string; why: string }[] = [
   { q: 'An AI camera catches you at 70 km/h in a 50 zone. Your defence: “I didn’t see the sign.”', guilty: true, stamp: 'FINED', why: 'The sign was there. Your attention wasn’t. Not knowing is not a defence.' },
@@ -356,7 +315,6 @@ function Finale({ step }: { step: number }) {
 }
 
 export const WIDGETS: Record<string, (p: { step: number }) => ReactNode> = {
-  reality: RealityToggle,
   verdict: Verdict,
   match: () => <MatchTrap />,
   desk: () => <FlipDesk />,

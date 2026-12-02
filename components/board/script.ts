@@ -59,21 +59,14 @@ const welcome = board('welcome', 'Seminar title', 'Welcome', (st) => {
     text(800, 640, 'What did school NOT teach YOU?', { size: 60, color: B, anchor: 'middle' }),
     text(800, 720, 'Think about it for a moment…', { size: 36, color: '#5f6b7a', anchor: 'middle' }),
   );
+  st(
+    'Here are my two: nobody taught me the RULES we must follow, or the RECORDS that move money and goods. That is today: Lesson 1, RULES. Lesson 2, RECORDS.',
+    text(770, 830, 'Lesson 1 · RULES', { size: 52, color: R, anchor: 'end' }),
+    text(800, 830, '+', { size: 52, anchor: 'middle' }),
+    text(830, 830, 'Lesson 2 · RECORDS', { size: 52, color: B }),
+  );
 });
 welcome.topic = 0;
-
-/* =========================================================== WHY THESE TWO: school vs real life (interactive Reality Toggle) */
-const schoolLife: Board = {
-  ...board('school-life', 'School vs real life', 'Welcome', (st) => {
-    st(
-      'Flip the switch: what college taught us, versus what work actually asks. Mitochondria is the powerhouse of the cell. Great — now try paying a vendor with that.',
-      title('School vs real life', 'Welcome', 70, 92, 620),
-    );
-    st('Nobody taught us two things: the RULES we must follow, and the RECORDS that move money and goods. That is today.');
-  }),
-  widget: 'reality',
-};
-schoolLife.topic = 0;
 
 /* =========================================================== ENDING 1: first-day survival cheat sheet (flip cards) */
 const cheat: Board = {
@@ -545,4 +538,4 @@ const tagLesson = (b: Board): Board => {
   const [first, ...rest] = b.steps;
   return { ...b, steps: [{ ...first, items: [...text(1530, 30, l[0], { size: 24, color: l[1], anchor: 'end' }), ...first.items] }, ...rest] };
 };
-export const BOARDS: Board[] = [welcome, schoolLife, ...LAW_BOARDS.map(tagLesson), ...ERP_BOARDS.map(tagLesson), cheat, finale];
+export const BOARDS: Board[] = [welcome, ...LAW_BOARDS.map(tagLesson), ...ERP_BOARDS.map(tagLesson), cheat, finale];
