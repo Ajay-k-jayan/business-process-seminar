@@ -363,7 +363,7 @@ const BUY_CYCLE = cycleBoard(
     ['PI', 'Purchase Invoice'],
     ['PV', 'Payment Voucher'],
   ],
-  'The whole PURCHASE cycle on one page: need, price, order, receive, bill, pay — PR, PQ, PO, GRN, PI, PV. Before we switch to the grocery’s side — your turn.',
+  'The whole PURCHASE cycle on one page: need, price, order, receive, bill, pay — PR, PQ, PO, GRN, PI, PV. Now — the same bag, seen from the grocery’s side.',
 );
 const SELL_CYCLE = cycleBoard(
   'sell-cycle',
@@ -380,15 +380,4 @@ const SELL_CYCLE = cycleBoard(
   'The whole SALES cycle on one page: question, price, order, deliver, bill, collect — SE, SQ, SO, DO, SI, RV. Now let us put both sides together.',
 );
 
-/* =========================================================== YOUR TURN: THE 3-WAY MATCH TRAP (interactive) */
-const MATCH: Board = {
-  ...board('match-trap', 'Your turn: the 3-way match trap', 'Book p.6', (st) => {
-    st(
-      'Your turn. For a family wedding, the home orders 100 boxes of sweets from the grocery. Someone wants to pay the bill right now. Look at the three papers. Approve — or hold? Then: the same bag of rice, seen from the grocery’s side.',
-      title('Your turn: the 3-way match trap', 'Book p.6', 70, 92, 940),
-    );
-  }),
-  widget: 'match',
-};
-
-export const CYCLE_BOARDS = { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE, MATCH };
+export const CYCLE_BOARDS = { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE };

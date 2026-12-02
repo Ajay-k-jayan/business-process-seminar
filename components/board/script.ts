@@ -67,23 +67,10 @@ const welcome = board('welcome', 'Seminar title', 'Welcome', (st) => {
 });
 welcome.topic = 0;
 
-/* =========================================================== ENDING 1: first-day survival cheat sheet (flip cards) */
-const cheat: Board = {
-  ...board('cheat', 'First-day survival cheat sheet', 'Wrap-up', (st) => {
-    st('Your first-day survival cheat sheet. Three cards — each one worth more than a semester of trigonometry.', title('First-Day Survival Cheat Sheet', 'Wrap-up', 70, 92, 950));
-    st('Card one: know the written rule. If it’s not written down, it doesn’t exist.');
-    st('Card two: never skip the paper trail. Verbal promises disappear the moment money is involved.');
-    st('Card three: count before you pay. The GRN is your shield — never pay on blind trust.');
-  }),
-  widget: 'cheat',
-  topic: 3,
-};
-
-/* =========================================================== ENDING 2: the mic-drop finale */
+/* =========================================================== THE END: any questions? */
 const finale: Board = {
-  ...board('finale', 'The mic drop', 'Wrap-up', (st) => {
-    st('Nobody gets fired for forgetting trigonometry. People get fired for paying without a GRN.');
-    st('That is what I did not learn in school or college — but wish I had. Know the rules. Keep the records. Questions?');
+  ...board('finale', 'Any questions?', 'Wrap-up', (st) => {
+    st('That is what I did not learn in school or college — but wish I had. Any questions?');
   }),
   widget: 'finale',
   topic: 3,
@@ -421,56 +408,254 @@ const chain = board('chain', 'The sales chain', 'Book p.5', (st) => {
 });
 chain.hover = true;
 
-/* =========================================================== RECIPROCAL PAPERS: flip the desk (interactive) */
-const twins: Board = {
-  ...board('twins', 'Reciprocal papers', 'Book p.6', (st) => {
-    st(
-      'Same deal, two desks. Press Flip and watch each buyer paper turn into its reciprocal seller paper: PO becomes SO, GRN becomes DO, PI becomes SI, PV becomes RV.',
-      title('Two sides — reciprocal papers', 'Book p.6'),
-    );
-  }),
-  widget: 'desk',
-};
-
-/* =========================================================== CARDINALITY: live node sandboxes (interactive) */
-const cardBoard = (id: string, label: string, head: string, widget: string, say: string, w?: number): Board => ({
-  ...board(id, label, 'Book p.6–8', (st) => {
-    st(say, title(head, w ? undefined : 'Book p.6–8', 70, 92, w));
-  }),
-  widget,
+/* =========================================================== 8 · RECIPROCAL PAPERS (p.6) */
+const TW = 210;
+const twX = (i: number) => 80 + i * 250;
+const BUY: [string, string, string, string][] = [
+  ['PR', 'need', 'Purchase Requisition', 'Home notes: we need 5 kg rice.'],
+  ['PQ', 'price', 'Purchase Quotation', 'Home notes the price the shop gave.'],
+  ['PO', 'order', 'Purchase Order', 'Home orders the bag.'],
+  ['GRN', 'receive', 'Goods Receipt Note', 'Home records the bag arriving.'],
+  ['PI', 'bill', 'Purchase Invoice', 'Home records the shop’s bill.'],
+  ['PV', 'pay', 'Payment Voucher', 'Home records paying ₹350.'],
+];
+const SELL: [string, string, string, string][] = [
+  ['SE', 'ask', 'Sales Enquiry', 'The customer asks: do you have rice?'],
+  ['SQ', 'quote', 'Sales Quotation', 'The shop gives a price: ₹350.'],
+  ['SO', 'order', 'Sales Order', 'The shop confirms the order.'],
+  ['DO', 'deliver', 'Delivery Order', 'The bag leaves the shop.'],
+  ['SI', 'bill', 'Sales Invoice', 'The shop’s bill: ₹350.'],
+  ['RV', 'collect', 'Receipt Voucher', 'The shop records the money received.'],
+];
+const twins = board('twins', 'Reciprocal papers', 'Book p.6', (st) => {
+  st('Now put both cycles side by side. When the home BUYS, the grocery SELLS — every paper has a reciprocal paper.', title('Two sides — reciprocal papers', 'Book p.6'));
+  st(
+    'At HOME we write: Requisition, Quotation, Order, Goods Receipt, Invoice, Payment.',
+    tip('The purchase cycle', 'The six papers the buyer (your home) writes, in order.', text(80, 205, 'HOME buys:', { size: 46, color: O })),
+    ...BUY.map(([c, n, full, why], i) => tip(`${c} · ${full}`, why, doc(twX(i), 235, TW, 120, c, n, F.orange))),
+    ...[0, 1, 2, 3, 4].map((i) =>
+      arrow(
+        [
+          [twX(i) + TW + 4, 295],
+          [twX(i + 1) - 4, 295],
+        ],
+        { w: 4 },
+      ),
+    ),
+  );
+  st(
+    'At the GROCERY they write the reciprocal of each: Enquiry, Quotation, Order, Delivery, Invoice, Receipt.',
+    tip('The sales cycle', 'The six papers the seller (the grocery) writes, in order.', text(80, 575, 'GROCERY sells:', { size: 46, color: B })),
+    ...SELL.map(([c, n, full, why], i) => tip(`${c} · ${full}`, why, doc(twX(i), 605, TW, 120, c, n, F.blue))),
+    ...[0, 1, 2, 3, 4].map((i) =>
+      arrow(
+        [
+          [twX(i) + TW + 4, 665],
+          [twX(i + 1) - 4, 665],
+        ],
+        { w: 4 },
+      ),
+    ),
+  );
+  st(
+    'Every paper at home has a RECIPROCAL paper at the shop: the same event, seen from the other side. PO ↔ SO, GRN ↔ DO, PI ↔ SI, PV ↔ RV.',
+    ...[0, 1, 2, 3, 4, 5].map((i) =>
+      dashed(
+        [
+          [twX(i) + TW / 2, 362],
+          [twX(i) + TW / 2, 528],
+        ],
+        { color: G, w: 5, dash: 12, gap: 10 },
+      ),
+    ),
+    tip('Reciprocal', 'Each home paper has a matching grocery paper for the same event — e.g. PO (home orders) ↔ SO (shop confirms).', hl(705, 440, 210, 60, F.green), text(810, 482, 'reciprocal', { size: 38, anchor: 'middle' })),
+  );
+  st(
+    'The same bill is written on BOTH sides: the grocery’s Sales Invoice is the home’s Purchase Invoice — ₹350 on each. Both books match!',
+    hl(250, 770, 1100, 70, F.green),
+    text(800, 820, 'Same bill: SI ₹350 = PI ₹350 — both books match ✓', { size: 42, anchor: 'middle' }),
+  );
 });
-const tag = cardBoard(
-  'tag',
-  'Cardinality 1 : 1 (One-to-One)',
-  'Cardinality 1 : 1 — One-to-One',
-  'card-11',
-  'Cardinality means: how many papers on one side link to how many on the other. First, one-to-one: one PO, one exact delivery. Add orders and watch — each one gets exactly one partner.',
-);
-const one2many = cardBoard(
-  'one2many',
-  'Cardinality 1 : N (One-to-Many)',
-  'Cardinality 1 : N — One-to-Many',
-  'card-1n',
-  'One-to-many: the home orders 10 bags of rice, but the grocery delivers them in several trips. Every trip links back to the same order.',
-);
-const many2one = cardBoard(
-  'many2one',
-  'Cardinality N : 1 (Many-to-One)',
-  'Cardinality N : 1 — Many-to-One',
-  'card-n1',
-  'Many-to-one: the home buys on credit at the grocery every day — milk, bread, eggs — and pays one painful bill on salary day. Keep adding slips and watch the bill grow.',
-);
-const many = cardBoard(
-  'many',
-  'Cardinality M : N (Many-to-Many)',
-  'Cardinality M : N — Many-to-Many (Cartesian)',
-  'card-mn',
-  'Many-to-many: many rice deliveries and many bills, all linked to each other. Every pair needs its own link — that is why it is called Cartesian.',
-  1290,
-);
 
-const { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE, MATCH } = CYCLE_BOARDS;
-const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, MATCH, ...SELL_STORY, SELL_CYCLE, twins, chain, tag, one2many, many2one, many].map((x) => ({ ...x, topic: 2 }));
+/* =========================================================== 10 · ONE-TO-ONE TAG (p.6) */
+const tag = board('tag', 'Cardinality 1 : 1 (One-to-One)', 'Book p.6', (st) => {
+  st('CARDINALITY means: how many papers on one side link to how many on the other. There are 4 kinds: 1 : 1, 1 : N, N : 1 and M : N. First, One-to-One (1 : 1): one delivery becomes exactly one bill. But how does the bill remember its delivery?', title('Cardinality 1 : 1 — One-to-One', 'Book p.6'), text(1530, 170, 'Cardinality = how many papers link to how many papers', { size: 30, color: B, anchor: 'end' }));
+  st(
+    'One delivery arrives: Goods Receipt Note number 1.',
+    tip('GRN 1 · Goods Receipt Note', 'Records one delivery: 1 bag of 5 kg rice arrived.', rect(90, 200, 420, 230, { fill: F.green }), text(120, 275, 'GRN 1', { size: 56 }), text(120, 345, 'delivery', { size: 38 }), text(120, 400, '1 bag · 5 kg rice', { size: 36 })),
+  );
+  st(
+    'One bill matches it: Purchase Invoice number 1. One to one.',
+    tip('PI 1 · Purchase Invoice', 'The bill for that delivery: ₹350.', rect(1090, 200, 420, 230, { fill: F.orange }), text(1120, 275, 'PI 1', { size: 56 }), text(1120, 345, 'bill', { size: 38 }), text(1120, 400, '5 kg rice · ₹350', { size: 36 })),
+    tip(
+      'One-to-one',
+      'One GRN becomes exactly one PI.',
+      arrow(
+        [
+          [520, 315],
+          [1080, 315],
+        ],
+        { color: G, w: 8 },
+      ),
+      hl(735, 245, 130, 56, F.green),
+      text(800, 288, '1 : 1', { size: 46, anchor: 'middle' }),
+    ),
+  );
+  st(
+    'The bill carries a little TAG in the PURCHASE_DETAILS table: the year, type, number and line of its delivery.',
+    tip(
+      'PURCHASE_DETAILS',
+      'The table that stores each bill line. Its four PURDET_PREVIOUS_ fields point to the delivery line: financial year, document type, number and line number.',
+      line(1300, 432, 1240, 500, { w: 4 }),
+      luggage(840, 500, 700, 360),
+      text(900, 560, 'PURCHASE_DETAILS', { size: 40, color: R }),
+      text(900, 625, 'PURDET_PREVIOUS_FYCODE → 2026', { size: 32 }),
+      text(900, 685, 'PURDET_PREVIOUS_DOCTYPE → GRN', { size: 32 }),
+      text(900, 745, 'PURDET_PREVIOUS_DOCNO → 001', { size: 32 }),
+      text(900, 805, 'PURDET_PREVIOUS_DOCSRNO → 01', { size: 32 }),
+    ),
+  );
+  st(
+    'So from any bill you can always find the exact delivery it belongs to.',
+    tip(
+      'Points back',
+      'Because of the tag, every bill line can be traced back to its delivery line.',
+      arrow(
+        [
+          [830, 690],
+          [520, 640],
+          [300, 440],
+        ],
+        { color: R, w: 7 },
+      ),
+      text(90, 640, 'points back', { size: 42, color: R }),
+      text(90, 695, 'to GRN 1', { size: 42, color: R }),
+    ),
+  );
+});
+
+/* =========================================================== 11a · ONE-TO-MANY (p.7) */
+const one2many = board('one2many', 'Cardinality 1 : N (One-to-Many)', 'Book p.7', (st) => {
+  st('Cardinality One-to-Many (1 : N): ONE delivery is split into MANY bills.', title('Cardinality 1 : N — One-to-Many', 'Book p.7'));
+  st(
+    'One box arrives with rice AND sugar. That is one delivery: GRN 1.',
+    rect(70, 250, 300, 220, { fill: F.green }),
+    text(220, 325, 'GRN 1', { size: 52, anchor: 'middle' }),
+    text(220, 380, '1 box:', { size: 32, anchor: 'middle' }),
+    text(220, 425, 'rice + sugar', { size: 32, anchor: 'middle' }),
+  );
+  st(
+    'But the shop sends TWO bills: one for the rice, one for the sugar.',
+    rect(520, 180, 300, 150, { fill: F.orange }),
+    text(670, 245, 'PI 1', { size: 46, anchor: 'middle' }),
+    text(670, 295, 'rice ₹400', { size: 32, anchor: 'middle' }),
+    rect(520, 400, 300, 150, { fill: F.orange }),
+    text(670, 465, 'PI 2', { size: 46, anchor: 'middle' }),
+    text(670, 515, 'sugar ₹50', { size: 32, anchor: 'middle' }),
+    arrow([[375, 330], [512, 260]], { w: 6 }),
+    arrow([[375, 400], [512, 470]], { w: 6 }),
+  );
+  st(
+    'How is it linked? Each bill line carries a tag pointing back to the SAME delivery, GRN 1.',
+    rect(900, 180, 640, 400, { fill: F.paper }),
+    text(930, 240, 'How it is linked:', { size: 36, color: B }),
+    text(930, 310, '• PI 1, rice line →', { size: 32 }),
+    text(980, 355, 'tag: GRN 1, line 1', { size: 32, color: G }),
+    text(930, 425, '• PI 2, sugar line →', { size: 32 }),
+    text(980, 470, 'tag: GRN 1, line 2', { size: 32, color: G }),
+    text(930, 540, '• Both bills → the same GRN', { size: 32 }),
+  );
+  st(
+    'Remember: ONE delivery can be billed in MANY parts. Every part still points back to it.',
+    hl(300, 650, 1000, 80, F.yellow),
+    text(800, 706, 'ONE delivery → MANY bills', { size: 46, anchor: 'middle' }),
+  );
+});
+
+/* =========================================================== 11b · MANY-TO-ONE (p.7) */
+const many2one = board('many2one', 'Cardinality N : 1 (Many-to-One)', 'Book p.7', (st) => {
+  st('Cardinality Many-to-One (N : 1): MANY deliveries are put into ONE bill.', title('Cardinality N : 1 — Many-to-One', 'Book p.7'));
+  st(
+    'The shop delivers rice twice: on Monday (GRN 1) and on Thursday (GRN 2).',
+    rect(70, 180, 300, 150, { fill: F.green }),
+    text(220, 245, 'GRN 1', { size: 46, anchor: 'middle' }),
+    text(220, 295, 'Monday · ₹350', { size: 30, anchor: 'middle' }),
+    rect(70, 400, 300, 150, { fill: F.green }),
+    text(220, 465, 'GRN 2', { size: 46, anchor: 'middle' }),
+    text(220, 515, 'Thursday · ₹350', { size: 30, anchor: 'middle' }),
+  );
+  st(
+    'On Sunday it sends ONE weekly bill for both: ₹700.',
+    rect(520, 250, 300, 220, { fill: F.orange }),
+    text(670, 325, 'PI', { size: 52, anchor: 'middle' }),
+    text(670, 380, 'Sunday', { size: 32, anchor: 'middle' }),
+    text(670, 425, 'weekly ₹700', { size: 32, anchor: 'middle' }),
+    arrow([[375, 260], [512, 330]], { w: 6 }),
+    arrow([[375, 470], [512, 400]], { w: 6 }),
+  );
+  st(
+    'How is it linked? The weekly bill has one line per delivery, and each line has its own tag.',
+    rect(900, 180, 640, 400, { fill: F.paper }),
+    text(930, 240, 'How it is linked:', { size: 36, color: B }),
+    text(930, 310, '• Bill line 1 (Monday) →', { size: 32 }),
+    text(980, 355, 'tag: GRN 1', { size: 32, color: G }),
+    text(930, 425, '• Bill line 2 (Thursday) →', { size: 32 }),
+    text(980, 470, 'tag: GRN 2', { size: 32, color: G }),
+    text(930, 540, '• One bill, two tags', { size: 32 }),
+  );
+  st(
+    'Remember: MANY deliveries can go into ONE bill. Each line still points to its own delivery.',
+    hl(300, 650, 1000, 80, F.yellow),
+    text(800, 706, 'MANY deliveries → ONE bill', { size: 46, anchor: 'middle' }),
+  );
+});
+
+/* =========================================================== 12 · MANY-TO-MANY (p.8) */
+const many = board('many', 'Cardinality M : N (Many-to-Many)', 'Book p.8', (st) => {
+  st('Cardinality Many-to-Many (M : N), also called Cartesian: many deliveries and many bills, all linked to each other.', title('Cardinality M : N — Many-to-Many (Cartesian)', undefined, 70, 92, 1290));
+  st(
+    'Two deliveries of 10 bags each on the left. Two bills of 10 bags each on the right.',
+    chip(120, 170, 380, 100, 'GRN 1 · 10 bags', '', F.green, 40),
+    chip(120, 390, 380, 100, 'GRN 2 · 10 bags', '', F.green, 40),
+    chip(1100, 170, 380, 100, 'PI 1 · 10 bags', '', F.orange, 40),
+    chip(1100, 390, 380, 100, 'PI 2 · 10 bags', '', F.orange, 40),
+  );
+  st(
+    'Each bill takes 5 bags from EACH delivery — so the links criss-cross.',
+    arrow([[505, 220], [1092, 220]], { color: B }),
+    arrow([[505, 235], [1092, 425]], { color: B }),
+    arrow([[505, 425], [1092, 235]], { color: B }),
+    arrow([[505, 440], [1092, 440]], { color: B }),
+  );
+  st(
+    'Why “Cartesian”? Every delivery is paired with every bill: 2 deliveries × 2 bills = 4 links.',
+    text(800, 572, 'Cartesian: 2 deliveries × 2 bills = 4 links', { size: 40, color: P, anchor: 'middle' }),
+  );
+  const CX = [420, 670, 920];
+  st(
+    'The grid shows all 4 links: each cell is one link, with how many bags it carries.',
+    rect(420, 600, 250, 60, { fill: F.white, w: 3 }),
+    rect(670, 600, 250, 60, { fill: F.orange, w: 3 }),
+    rect(920, 600, 250, 60, { fill: F.orange, w: 3 }),
+    text(795, 642, 'PI 1', { size: 32, anchor: 'middle' }),
+    text(1045, 642, 'PI 2', { size: 32, anchor: 'middle' }),
+    [0, 1].flatMap((r) => {
+      const y = 660 + r * 60;
+      return [
+        ...rect(CX[0], y, 250, 60, { fill: F.green, w: 3 }),
+        ...text(CX[0] + 125, y + 42, `GRN ${r + 1}`, { size: 32, anchor: 'middle' }),
+        ...rect(CX[1], y, 250, 60, { fill: F.white, w: 3 }),
+        ...text(CX[1] + 125, y + 42, '5 bags', { size: 32, anchor: 'middle' }),
+        ...rect(CX[2], y, 250, 60, { fill: F.white, w: 3 }),
+        ...text(CX[2] + 125, y + 42, '5 bags', { size: 32, anchor: 'middle' }),
+      ];
+    }),
+  );
+  st('Push or pull — every document needs to be linked!', hl(1200, 640, 340, 140, F.yellow), text(1370, 700, 'Every link', { size: 36, anchor: 'middle' }), text(1370, 750, 'is recorded!', { size: 36, anchor: 'middle' }));
+});
+
+const { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE } = CYCLE_BOARDS;
+const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, ...SELL_STORY, SELL_CYCLE, twins, chain, tag, one2many, many2one, many].map((x) => ({ ...x, topic: 2 }));
 
 /** the two separate topics of the seminar */
 export const TOPICS = [
@@ -490,4 +675,4 @@ const tagLesson = (b: Board): Board => {
   const [first, ...rest] = b.steps;
   return { ...b, steps: [{ ...first, items: [...text(1530, 30, l[0], { size: 24, color: l[1], anchor: 'end' }), ...first.items] }, ...rest] };
 };
-export const BOARDS: Board[] = [welcome, ...LAW_BOARDS.map(tagLesson), ...ERP_BOARDS.map(tagLesson), cheat, finale];
+export const BOARDS: Board[] = [welcome, ...LAW_BOARDS.map(tagLesson), ...ERP_BOARDS.map(tagLesson), finale];
