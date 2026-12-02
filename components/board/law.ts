@@ -13,7 +13,6 @@ import {
   arrow,
   book,
   bubble,
-  coverBoard,
   cross,
   ellipse,
   gazette,
@@ -66,23 +65,6 @@ function umbrella(cx: number, by: number, s = 1, fill: string = F.purple): Item[
 }
 
 /* =========================================================== 0 · TOPIC 1 COVER */
-const cover = coverBoard(
-  'law-cover',
-  1,
-  'Ignorantia juris non excusat',
-  '',
-  'Topic 1 — lesson one, the RULES: “Ignorantia juris non excusat”. Say it with me — then on the next board we explain what it means, word by word.',
-  [
-    ['The rule, word by word — and what a law is', 'First: what our rule means, word by word — then what a law is, in plain words.'],
-    ['The helmet story — and a real Kerala case', 'Then a simple story, and a real road case from Kerala, show how the rule works in real life.'],
-    ['Why we obey the rules', 'Next: why we obey the rules at all.'],
-    ['Laws must be published — and a quick quiz', 'Finally: why a law must be published first, and a quick quiz to check what we learned.'],
-  ],
-  'say it: ig-no-RAN-tee-a  YOO-ris  non  ex-KOO-sat',
-  'What school never taught us:',
-  'RULES',
-);
-
 /* =========================================================== 1 · THE RULE, WORD BY WORD */
 const WORDS: [string, string, string, string, string][] = [
   ['Ignorantia', 'ignorance', '= not knowing', 'Word 1: “Ignorantia” means ignorance — simply, not knowing something.', 'Ignorance means not knowing. Here: not knowing a law.'],
@@ -133,7 +115,7 @@ const whatLaw = board('law-what', 'What is a law?', 'Plain words', (st) => {
 
 const rule = board('law-rule', 'The rule, word by word', SRC, (st) => {
   st(
-    'The words are LATIN — the language of ancient Rome. The rule comes from old Roman law.',
+    'Topic 1 — lesson one, the RULES. Say it with me: Ignorantia juris non excusat. The words are LATIN — the language of ancient Rome. The rule comes from old Roman law.',
     tip(
       'Ignorantia juris non excusat',
       'A very old rule of law, written in Latin, the language of ancient Rome. It comes from old Roman law.',
@@ -532,4 +514,4 @@ const quiz: Board = {
   widget: 'verdict',
 };
 
-export const LAW_BOARDS: Board[] = [cover, rule, whatLaw, story, who, kerala, kerala2, obey, publish, quiz].map((x) => ({ ...x, topic: 1 }));
+export const LAW_BOARDS: Board[] = [rule, whatLaw, story, who, kerala, kerala2, obey, publish, quiz].map((x) => ({ ...x, topic: 1 }));
