@@ -90,53 +90,12 @@ const finale: Board = {
   topic: 3,
 };
 
-/* =========================================================== BRIDGE: from the road to the office */
-const bridge = board('bridge', 'Bridge: road laws → business papers', 'From Lesson 1 to 2', (st) => {
-  st(
-    'Here is the link between our two lessons. Road laws exist for one reason: to prevent chaos on the street.',
-    title('Same idea, different street', 'From Lesson 1 to 2', 70, 92, 820),
-    rect(80, 160, 680, 470, { fill: F.white }),
-    text(420, 225, 'ON THE ROAD', { size: 40, color: R, anchor: 'middle' }),
-    rect(150, 260, 70, 170, { fill: '#343a40' }),
-    ...['#ff6b6b', '#ffd43b', '#51cf66'].map((c, i) => [...rect(165, 272 + i * 52, 40, 40, { fill: c, w: 3 })]),
-    rect(300, 360, 180, 64, { fill: F.blue }),
-    rect(520, 360, 180, 64, { fill: F.green }),
-    line(120, 430, 720, 430, { w: 4, color: '#5f6b7a' }),
-    text(420, 520, 'Road laws prevent chaos', { size: 38, anchor: 'middle' }),
-    text(420, 572, 'on the street.', { size: 38, anchor: 'middle' }),
-  );
-  st(
-    'Business documents do the same job at work: they prevent chaos when money and goods move.',
-    rect(840, 160, 680, 470, { fill: F.white }),
-    text(1180, 225, 'AT WORK', { size: 40, color: B, anchor: 'middle' }),
-    ...[0, 1, 2].map((i) => rect(900 + i * 110, 330, 96, 80, { fill: '#e8c08f', w: 3 })),
-    arrow(
-      [
-        [1240, 370],
-        [1300, 370],
-      ],
-      { w: 6 },
-    ),
-    rect(1320, 260, 150, 170, { fill: F.amber }),
-    text(1395, 320, 'PO', { size: 36, anchor: 'middle' }),
-    text(1395, 370, 'GRN', { size: 30, anchor: 'middle' }),
-    text(1395, 410, 'PI', { size: 30, anchor: 'middle' }),
-    text(1180, 520, 'Business documents prevent chaos', { size: 36, anchor: 'middle' }),
-    text(1180, 572, 'when money and goods move.', { size: 36, anchor: 'middle' }),
-  );
-  st(
-    'Skip the rules and you crash. Skip the papers and you pay twice — or not at all.',
-    hl(160, 680, 1280, 92, F.yellow),
-    text(800, 742, 'No rules → crashes.   No papers → losses.', { size: 50, anchor: 'middle' }),
-  );
-});
-
 const cover = coverBoard(
   'erp-cover',
   2,
   'Business Process',
   'FactsERP · Book 2 · Documents, the building blocks',
-  'Topic 2 — lesson two, the RECORDS. One story all the way: the College Tech Fest orders 200 custom hoodies from a printing vendor.',
+  'Topic 2 — lesson two, the RECORDS. Road laws prevent chaos on the street; business documents prevent chaos when money and goods move. One story all the way: the College Tech Fest orders 200 custom hoodies from a printing vendor.',
   [
     ['What a document is — one form, many papers', 'First: everything a business does is written down as a document — and papers copy each other.'],
     ['The PURCHASE cycle — the college buys hoodies', 'Then the purchase cycle: the 6 papers the college writes when it buys 200 hoodies.'],
@@ -518,7 +477,7 @@ const many = cardBoard(
 );
 
 const { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE, MATCH } = CYCLE_BOARDS;
-const ERP_BOARDS: Board[] = [bridge, cover, mould, copy, ...BUY_STORY, BUY_CYCLE, MATCH, ...SELL_STORY, SELL_CYCLE, twins, chain, tag, one2many, many2one, many].map((x) => ({ ...x, topic: 2 }));
+const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, MATCH, ...SELL_STORY, SELL_CYCLE, twins, chain, tag, one2many, many2one, many].map((x) => ({ ...x, topic: 2 }));
 
 /** the two separate topics of the seminar */
 export const TOPICS = [
