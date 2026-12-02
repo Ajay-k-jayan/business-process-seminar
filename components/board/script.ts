@@ -95,12 +95,12 @@ const cover = coverBoard(
   2,
   'Business Process',
   'FactsERP · Book 2 · Documents, the building blocks',
-  'Topic 2 — lesson two, the RECORDS. Road laws prevent chaos on the street; business documents prevent chaos when money and goods move. One story all the way: the College Tech Fest orders 200 custom hoodies from a printing vendor.',
+  'Topic 2 — lesson two, the RECORDS. Road laws prevent chaos on the street; business documents prevent chaos when money and goods move. Business Process: how FactsERP records every step of buying and selling as papers, called documents.',
   [
     ['What a document is — one form, many papers', 'First: everything a business does is written down as a document — and papers copy each other.'],
-    ['The PURCHASE cycle — the college buys hoodies', 'Then the purchase cycle: the 6 papers the college writes when it buys 200 hoodies.'],
-    ['The SALES cycle — the vendor sells them', 'Then the sales cycle: the 6 papers the vendor writes for the very same deal.'],
-    ['Both desks together — and how papers link', 'Finally: both desks side by side, and how papers link to each other.'],
+    ['The PURCHASE cycle — the home buys rice', 'Then the purchase cycle: the 6 papers the home writes when it buys one bag of rice.'],
+    ['The SALES cycle — the grocery sells rice', 'Then the sales cycle: the 6 papers the grocery writes when it sells that same bag.'],
+    ['Both cycles together — and how papers link', 'Finally: both cycles side by side, and the rules for linking the papers.'],
   ],
   undefined,
   'What school never taught us:',
@@ -156,9 +156,9 @@ const mould = board('mould', 'Mould → Bricks', 'Book p.4', (st) => {
   );
   st(
     'One SAL mould stamps out three real papers: the Quotation, the Sales Order and the Sales Invoice.',
-    tip('SQ · Sales Quotation', 'The price offer to the customer: 200 hoodies at ₹450.', chip(800, 452, 480, 72, 'SQ', 'Quotation', F.yellow, 38)),
+    tip('SQ · Sales Quotation', 'The price offer to the customer: 5 kg rice for ₹350.', chip(800, 452, 480, 72, 'SQ', 'Quotation', F.yellow, 38)),
     tip('SO · Sales Order', 'The customer said yes — the confirmed order.', chip(800, 534, 480, 72, 'SO', 'Sales Order', F.yellow, 38)),
-    tip('SI · Sales Invoice', 'The bill: ₹90,000.', chip(800, 616, 480, 72, 'SI', 'Sales Invoice', F.yellow, 38)),
+    tip('SI · Sales Invoice', 'The bill for ₹350.', chip(800, 616, 480, 72, 'SI', 'Sales Invoice', F.yellow, 38)),
     arrow([
       [495, 520],
       [790, 488],
@@ -177,7 +177,7 @@ const mould = board('mould', 'Mould → Bricks', 'Book p.4', (st) => {
     tip('DO mould', 'Delivery Order source document (screen frmSales02) — the blank form for deliveries.', rect(90, 650, 400, 80, { fill: F.sky }), text(115, 703, 'DO mould', { size: 40, color: B })),
     tip('RW mould', 'Payment / Receipt with Allocation (screen frmPaymentWithAllocation) — the blank form for money in and out.', rect(90, 760, 400, 80, { fill: F.sky }), text(115, 813, 'RW mould', { size: 40, color: B })),
     tip('DO · Delivery Order', 'The paper that goes with the bag when it leaves the shop.', chip(800, 698, 480, 72, 'DO', 'Delivery Order', F.green, 38)),
-    tip('BRV · Bank Receipt Voucher', 'Records the ₹85,500 arriving in the vendor’s bank account.', chip(800, 780, 480, 72, 'BRV', 'Bank Receipt', F.green, 38)),
+    tip('BRV · Bank Receipt Voucher', 'Records the ₹350 arriving in the shop’s bank account.', chip(800, 780, 480, 72, 'BRV', 'Bank Receipt', F.green, 38)),
     arrow([
       [495, 690],
       [790, 734],
@@ -203,20 +203,20 @@ const mould = board('mould', 'Mould → Bricks', 'Book p.4', (st) => {
 const copy = board('copy', 'The magic copy', 'Book p.5', (st) => {
   st('A child inherits traits from its parents. In FactsERP, papers inherit too.', title('The magic copy (inheritance)', 'Book p.5'));
   st(
-    'ThreadWorks writes a quotation: customer, item and price.',
+    'The grocery writes a quotation: customer, item and price.',
     tip(
       'Parent: the Quotation',
       'The first paper. It already holds the customer, the item and the price.',
       rect(90, 190, 560, 330, { fill: F.yellow }),
       text(120, 260, 'SQ · Quotation', { size: 48, color: B }),
-      text(120, 335, 'Customer: Tech Fest', { size: 38 }),
-      text(120, 400, 'Item: Logo hoodie', { size: 38 }),
-      text(120, 465, 'Price: ₹450', { size: 38 }),
+      text(120, 335, 'Customer: Home', { size: 38 }),
+      text(120, 400, 'Item: 5 kg rice', { size: 38 }),
+      text(120, 465, 'Price: ₹350', { size: 38 }),
       text(370, 580, 'PARENT', { size: 44, color: R, anchor: 'middle' }),
     ),
   );
   st(
-    'The college says YES. Now ThreadWorks needs a Sales Order — the child.',
+    'You say YES. Now the shop needs a Sales Order — the child.',
     tip(
       'Child: the Sales Order',
       'The next paper, created from the quotation (its “previous document”).',
@@ -242,12 +242,12 @@ const copy = board('copy', 'The magic copy', 'Book p.5', (st) => {
         { color: G, w: 7 },
       ),
       text(800, 235, 'copies!', { size: 44, color: G, anchor: 'middle' }),
-      text(1170, 335, 'Tech Fest', { size: 38, color: G }),
-      text(1095, 400, 'Logo hoodie', { size: 38, color: G }),
-      text(1110, 465, '₹450', { size: 38, color: G }),
+      text(1170, 335, 'Home', { size: 38, color: G }),
+      text(1095, 400, '5 kg rice', { size: 38, color: G }),
+      text(1110, 465, '₹350', { size: 38, color: G }),
     ),
   );
-  st('The child only adds its OWN new detail — the delivery time.', tip('Its own new detail', 'A new document only adds what is new — here the delivery time.', hl(970, 505, 400, 62, F.green), text(980, 550, '+ Delivery: 15 Mar', { size: 40, color: K })));
+  st('The child only adds its OWN new detail — the delivery time.', tip('Its own new detail', 'A new document only adds what is new — here the delivery time.', hl(970, 505, 400, 62, F.green), text(980, 550, '+ Delivery: 6 PM', { size: 40, color: K })));
   st('Typed once, copied everywhere. That is inheritance.', hl(380, 735, 840, 74, F.yellow), text(800, 790, 'Typed once → copied everywhere', { size: 52, anchor: 'middle' }));
 });
 
@@ -273,25 +273,25 @@ const CTIP: Record<string, Tip> = {
   contact: {
     title: 'Contact',
     text: 'The first touch with a customer — before they ask for anything.',
-    ex: 'The fest committee finds ThreadWorks on Instagram and sends a message.',
+    ex: 'A new family moves in nearby and walks into the grocery.',
     cases: ['A walk-in visit', 'A phone call or WhatsApp message', 'A visit by the shop’s salesman'],
   },
   inquiry: {
     title: 'Inquiry (Sales Enquiry · SE)',
     text: 'The customer asks a question about an item. The shop writes it down so no customer is forgotten.',
-    ex: '“Can you print 200 logo hoodies by 15 March?”',
+    ex: '“Do you have 5 kg rice?”',
     cases: ['Is the item in stock?', 'What is the price?', 'When can you deliver?'],
   },
   quotation: {
     title: 'Quotation (Sales Quotation · SQ)',
     text: 'The shop offers a price in writing. The customer can say yes or no.',
-    ex: '“₹450 per hoodie, valid for 7 days.”',
+    ex: '“5 kg rice = ₹350, valid this week.”',
     cases: ['Price for each item', 'Any discount offered', 'Valid until a date'],
   },
   contract: {
     title: 'Contract',
     text: 'A long-term deal agreed BEFORE the orders come. Each later order follows its price and terms.',
-    ex: 'The college agrees to buy all its event merchandise from ThreadWorks at fixed rates for a year.',
+    ex: 'A hotel agrees to buy rice at ₹340 a bag for one full year.',
     cases: ['Fixed price for a period', 'Total quantity agreed', 'Orders are made under the contract'],
   },
   sched: {
@@ -303,13 +303,13 @@ const CTIP: Record<string, Tip> = {
   so: {
     title: 'Sales Order (SO)',
     text: 'The confirmed order: what is sold, to whom, at what price. Everything before feeds it; everything after follows it.',
-    ex: 'Tech Fest: 200 hoodies, ₹450 each, deliver 15 March.',
+    ex: 'Home: 1 bag rice, ₹350, deliver today.',
     cases: ['Made from a quotation', 'Or made under a contract', 'Or made from a schedule'],
   },
   delivery: {
     title: 'Delivery (Delivery Order · DO)',
     text: 'The paper that says: these goods go out to this customer.',
-    ex: '20 boxes leave for the college gate.',
+    ex: '1 bag of rice goes out to the home.',
     cases: ['Full delivery', 'Part delivery — the rest comes later', 'Many deliveries for one order'],
   },
   goods: {
@@ -327,13 +327,13 @@ const CTIP: Record<string, Tip> = {
   ship: {
     title: 'Shipment',
     text: 'The goods are carried to the customer.',
-    ex: 'The delivery van takes the boxes to the college.',
+    ex: 'The delivery boy takes the bag to the home on the scooter.',
     cases: ['Own delivery (scooter, van)', 'A courier or transporter', 'The customer picks it up'],
   },
   invoice: {
     title: 'Invoice (Sales Invoice · SI)',
     text: 'The bill the shop gives the customer: how much to pay.',
-    ex: 'Bill TW-101: 200 hoodies = ₹90,000.',
+    ex: 'Bill no. 101: rice 5 kg = ₹350.',
     cases: ['One bill for one delivery', 'One bill for many deliveries', 'Tax added on the bill'],
   },
   stock: {
@@ -345,7 +345,7 @@ const CTIP: Record<string, Tip> = {
   ar: {
     title: 'Receivable (Accounts receivable)',
     text: 'Money the customer still owes the shop.',
-    ex: 'The college owes ₹90,000 until it pays.',
+    ex: 'The home owes ₹350 until it pays.',
     cases: ['Goes UP when the bill is made', 'Goes DOWN when the money comes in (RV)', 'Old dues are followed up'],
   },
 };
@@ -366,7 +366,7 @@ const DIV = [560, 770, 1190];
 
 const chain = board('chain', 'The sales chain', 'Book p.5', (st) => {
   st(
-    'We followed one batch of hoodies. A real business has more steps — here is the whole sales chain from page 5, in four parts. Point at any box to see what it means.',
+    'We followed one bag of rice. A real shop has more steps — here is the whole sales chain from page 5, in four parts. Point at any box to see what it means.',
     title('The sales chain', 'Book p.5'),
     ...COLS.map(([name, x, t]) => info(t, text(x, 200, name, { size: 40, anchor: 'middle' }))),
     ...DIV.map((x) =>
@@ -458,21 +458,21 @@ const one2many = cardBoard(
   'Cardinality 1 : N (One-to-Many)',
   'Cardinality 1 : N — One-to-Many',
   'card-1n',
-  'One-to-many: one event order, but the hoodies come in several trucks. Every truck links back to the same order.',
+  'One-to-many: the home orders 10 bags of rice, but the grocery delivers them in several trips. Every trip links back to the same order.',
 );
 const many2one = cardBoard(
   'many2one',
   'Cardinality N : 1 (Many-to-One)',
   'Cardinality N : 1 — Many-to-One',
   'card-n1',
-  'Many-to-one: thirty daily tea-shop credit slips, and one painful payment on salary day. Keep adding slips and watch the bill grow.',
+  'Many-to-one: the home buys on credit at the grocery every day — milk, bread, eggs — and pays one painful bill on salary day. Keep adding slips and watch the bill grow.',
 );
 const many = cardBoard(
   'many',
   'Cardinality M : N (Many-to-Many)',
   'Cardinality M : N — Many-to-Many (Cartesian)',
   'card-mn',
-  'Many-to-many: several fest teams, several vendors, several bills. Every pair needs its own link — that is why it is called Cartesian.',
+  'Many-to-many: many rice deliveries and many bills, all linked to each other. Every pair needs its own link — that is why it is called Cartesian.',
   1290,
 );
 

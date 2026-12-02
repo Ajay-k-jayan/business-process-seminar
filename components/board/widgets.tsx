@@ -122,19 +122,19 @@ function MatchTrap() {
 
 /* =========================================================== 4 · FLIP THE DESK (reciprocal papers) */
 const DESK: [string, string, string, string, string, string][] = [
-  ['PR', 'Purchase Requisition', 'We need 200 hoodies', 'SE', 'Sales Enquiry', 'They ask for 200'],
-  ['PQ', 'Purchase Quotation', 'Their price: ₹450', 'SQ', 'Sales Quotation', 'Our price: ₹450'],
-  ['PO', 'Purchase Order', 'We order 200', 'SO', 'Sales Order', 'We confirm 200'],
-  ['GRN', 'Goods Receipt Note', '190 good arrived', 'DO', 'Delivery Order', '200 sent out'],
-  ['PI', 'Purchase Invoice', 'We owe ₹90,000', 'SI', 'Sales Invoice', 'We bill ₹90,000'],
-  ['PV', 'Payment Voucher', 'We pay ₹85,500', 'RV', 'Receipt Voucher', 'We get ₹85,500'],
+  ['PR', 'Purchase Requisition', 'We need 5 kg rice', 'SE', 'Sales Enquiry', 'They ask for rice'],
+  ['PQ', 'Purchase Quotation', 'Their price: ₹350', 'SQ', 'Sales Quotation', 'Our price: ₹350'],
+  ['PO', 'Purchase Order', 'We order 1 bag', 'SO', 'Sales Order', 'We confirm 1 bag'],
+  ['GRN', 'Goods Receipt Note', '1 bag arrived', 'DO', 'Delivery Order', '1 bag sent out'],
+  ['PI', 'Purchase Invoice', 'We owe ₹350', 'SI', 'Sales Invoice', 'We bill ₹350'],
+  ['PV', 'Payment Voucher', 'We pay ₹350', 'RV', 'Receipt Voucher', 'We get ₹350'],
 ];
 function FlipDesk() {
   const [seller, setSeller] = useState(false);
   return (
     <>
       <div className={`wg-desk-head ${seller ? 'seller' : ''}`} style={{ ...at(80, 150, 1440, 90), fontSize: fz(44) }}>
-        {seller ? 'SELLER’s desk · ThreadWorks Printing' : 'BUYER’s desk · College Tech Fest'}
+        {seller ? 'SELLER’s desk · The Grocery' : 'BUYER’s desk · The Home'}
       </div>
       {DESK.map(([c1, n1, l1, c2, n2, l2], i) => (
         <div key={c1} className={`wg-flip ${seller ? 'flipped' : ''}`} style={{ ...at(80 + i * 245, 270, 225, 300) }}>
@@ -156,7 +156,7 @@ function FlipDesk() {
         Flip Perspective: Buyer ⇄ Seller
       </Hit>
       <div className="wg-banner" style={{ ...at(140, 760, 1320, 90), fontSize: fz(36) }}>
-        Same deal, two desks: <b>PI ₹90,000 = SI ₹90,000</b> — both books match ✓
+        Same deal, two desks: <b>PI ₹350 = SI ₹350</b> — both books match ✓
       </div>
     </>
   );
@@ -164,13 +164,11 @@ function FlipDesk() {
 
 /* =========================================================== 5 · CARDINALITY SANDBOX */
 type Kind = '11' | '1n' | 'n1' | 'mn';
-const TEAMS = ['Robotics', 'Dance', 'Music', 'Drama', 'Coding', 'Sports'];
-const VENDORS = ['ThreadWorks', 'PrintKart', 'InkHouse', 'SoundPro', 'StageCraft', 'SnackBox'];
 const SANDBOX: Record<Kind, { line: string; start: [number, number]; add: [string, number, number][]; max: [number, number] }> = {
   '11': { line: 'One PO → one exact delivery. Every bill line keeps a tag back to its own delivery line.', start: [1, 1], add: [['+ Add Order', 1, 1]], max: [6, 6] },
-  '1n': { line: 'One event order → many delivery trucks. One order, split across deliveries.', start: [1, 2], add: [['+ Add Delivery', 0, 1]], max: [1, 7] },
-  n1: { line: '30 daily tea-shop credit slips → 1 painful payment on salary day.', start: [4, 1], add: [['+ Add Slip', 1, 0], ['+ Add 5 Slips', 5, 0]], max: [30, 1] },
-  mn: { line: 'Many fest teams × many vendors × many bills: every pair needs its own link.', start: [2, 2], add: [['+ Add Delivery', 1, 0], ['+ Add Bill', 0, 1]], max: [6, 6] },
+  '1n': { line: 'One order of 10 bags → many delivery trips. One order, split across deliveries.', start: [1, 2], add: [['+ Add Delivery', 0, 1]], max: [1, 7] },
+  n1: { line: '30 daily grocery credit slips → 1 painful payment on salary day.', start: [4, 1], add: [['+ Add Slip', 1, 0], ['+ Add 5 Slips', 5, 0]], max: [30, 1] },
+  mn: { line: 'Many deliveries × many bills: every pair needs its own link.', start: [2, 2], add: [['+ Add Delivery', 1, 0], ['+ Add Bill', 0, 1]], max: [6, 6] },
 };
 function Sandbox({ kind }: { kind: Kind }) {
   const cfg = SANDBOX[kind];
@@ -187,10 +185,10 @@ function Sandbox({ kind }: { kind: Kind }) {
   const Rr = ys(n[1]);
   const label = (side: 0 | 1, i: number, total: number): [string, string] => {
     if (side === 0 && kind === 'n1' && total > 7 && i === 6) return [`+ ${total - 6} more slips`, `Days 7–${total}`];
-    if (kind === '11') return side ? [`Delivery ${i + 1}`, `matches PO ${i + 1}`] : [`PO ${i + 1}`, `${(i + 1) * 50} hoodies`];
-    if (kind === '1n') return side ? [`Truck ${i + 1}`, 'part delivery'] : ['Event Order', '200 hoodies'];
-    if (kind === 'n1') return side ? ['Salary day', `pay ${inr(n[0] * 60)}`] : [`Tea slip · Day ${i + 1}`, '₹60 on credit'];
-    return side ? [`Bill ${i + 1}`, VENDORS[i % VENDORS.length]] : [`Delivery ${i + 1}`, `${TEAMS[i % TEAMS.length]} team`];
+    if (kind === '11') return side ? [`Delivery ${i + 1}`, `matches PO ${i + 1}`] : [`PO ${i + 1}`, '1 bag rice'];
+    if (kind === '1n') return side ? [`Trip ${i + 1}`, 'part delivery'] : ['Order', '10 bags rice'];
+    if (kind === 'n1') return side ? ['Salary day', `pay ${inr(n[0] * 60)}`] : [`Credit slip · Day ${i + 1}`, '₹60 on credit'];
+    return side ? [`PI ${i + 1}`, 'grocery bill'] : [`GRN ${i + 1}`, '5 bags rice'];
   };
   const edges: [number, number][] = [];
   L.forEach((_, i) =>

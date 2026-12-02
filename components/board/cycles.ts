@@ -1,8 +1,8 @@
-// Topic 2: one continuous story across all 12 documents.
-// The College Tech Fest orders 200 custom hoodies from a local printing vendor, ThreadWorks.
-// Buyer (purchase papers) = amber · Seller (sales papers) = cyan.
+// Topic 2: the PURCHASE cycle (the home buys) and the SALES cycle (the grocery sells),
+// told as a story: one board per paper — the scene, what is written on the paper, and who writes it.
+// One example all the way: one 5 kg bag of rice for ₹350.
 
-import { B, F, G, K, O, R, arrow, bubble, ellipse, line, person, poly, rect, shop, text, title, type Board, type Item, type Step } from './kit';
+import { B, F, G, O, R, arrow, bag, bubble, hl, house, line, person, rect, scooter, shop, text, title, type Board, type Item, type Step } from './kit';
 
 function board(id: string, label: string, page: string, build: (st: (say: string, ...g: Item[][]) => void) => void): Board {
   const steps: Step[] = [];
@@ -10,116 +10,38 @@ function board(id: string, label: string, page: string, build: (st: (say: string
   return { id, label, page, steps };
 }
 
-/** split a sentence into lines of at most n characters */
-function wrap(s: string, n: number): string[] {
-  const out: string[] = [];
-  let cur = '';
-  for (const w of s.split(' ')) {
-    if (cur && (cur + ' ' + w).length > n) {
-      out.push(cur);
-      cur = w;
-    } else cur = cur ? cur + ' ' + w : w;
-  }
-  if (cur) out.push(cur);
-  return out;
-}
-
 /* ---------- small drawings ---------- */
-function hoodie(cx: number, by: number, s = 1, fill: string = F.amber): Item[] {
-  const X = (v: number) => cx + v * s;
-  const Y = (v: number) => by + v * s;
+function jar(cx: number, by: number): Item[] {
   return [
-    ...poly(
-      [
-        [X(-62), Y(-150)],
-        [X(-112), Y(-58)],
-        [X(-86), Y(-42)],
-        [X(-58), Y(-92)],
-      ],
-      { fill },
-    ),
-    ...poly(
-      [
-        [X(62), Y(-150)],
-        [X(112), Y(-58)],
-        [X(86), Y(-42)],
-        [X(58), Y(-92)],
-      ],
-      { fill },
-    ),
-    ...poly(
-      [
-        [X(-62), Y(-150)],
-        [X(62), Y(-150)],
-        [X(70), Y(0)],
-        [X(-70), Y(0)],
-      ],
-      { fill },
-    ),
-    ...ellipse(cx, Y(-158), 96 * s, 46 * s, { fill }),
-    ...rect(X(-40), Y(-58), 80 * s, 38 * s, { fill: F.white, w: 3 }),
-    ...text(cx, Y(-90), 'FEST', { size: 24 * s, anchor: 'middle' }),
+    ...rect(cx - 60, by - 170, 120, 170, { fill: F.sky }),
+    ...rect(cx - 72, by - 196, 144, 28, { fill: F.brown }),
+    ...text(cx, by - 74, 'RICE', { size: 32, anchor: 'middle' }),
   ];
 }
-function box(x: number, y: number, w: number, h: number, crushed = false): Item[] {
+function bill(cx: number, by: number): Item[] {
   return [
-    ...rect(x, y, w, h, { fill: crushed ? '#ffb3b3' : '#e8c08f', w: 3 }),
-    ...line(x + w / 2, y, x + w / 2, y + h * 0.4, { w: 3, color: '#8a5a2b' }),
-    ...(crushed ? [...line(x + 12, y + 10, x + w - 12, y + h - 10, { color: R, w: 6 }), ...line(x + w - 12, y + 10, x + 12, y + h - 10, { color: R, w: 6 })] : []),
+    ...rect(cx - 80, by - 200, 160, 200, { fill: F.white }),
+    ...text(cx, by - 158, 'BILL', { size: 34, color: R, anchor: 'middle' }),
+    ...[0, 1].map((k) => line(cx - 54, by - 122 + k * 30, cx + 54, by - 122 + k * 30, { w: 3, color: '#7a8594' })).flat(),
+    ...text(cx, by - 26, '₹350', { size: 36, anchor: 'middle' }),
   ];
 }
-function college(cx: number, by: number, s = 1): Item[] {
-  const X = (v: number) => cx + v * s;
-  const Y = (v: number) => by + v * s;
+function cash(cx: number, cy: number): Item[] {
   return [
-    ...rect(X(-140), Y(-170), 280 * s, 170 * s, { fill: '#f1f3f5' }),
-    ...poly(
-      [
-        [X(-160), Y(-168)],
-        [cx, Y(-250)],
-        [X(160), Y(-168)],
-      ],
-      { fill: F.amber },
-    ),
-    ...[-90, -30, 30, 90].flatMap((v) => line(X(v), Y(-150), X(v), Y(-10), { w: 6 })),
-    ...rect(X(-110), Y(-215), 220 * s, 40 * s, { fill: F.white, w: 3 }),
-    ...text(cx, Y(-186), 'TECH FEST', { size: 24 * s, color: R, anchor: 'middle' }),
-  ];
-}
-function bill(cx: number, by: number, amount: string, sub: string): Item[] {
-  return [
-    ...rect(cx - 130, by - 330, 260, 330, { fill: F.white }),
-    ...text(cx, by - 280, 'BILL', { size: 38, color: R, anchor: 'middle' }),
-    ...text(cx, by - 238, 'No. TW-101', { size: 24, anchor: 'middle' }),
-    ...[0, 1].flatMap((k) => line(cx - 95, by - 205 + k * 30, cx + 95, by - 205 + k * 30, { w: 3, color: '#7a8594' })),
-    ...text(cx, by - 110, sub, { size: 28, anchor: 'middle' }),
-    ...text(cx, by - 50, amount, { size: 42, anchor: 'middle' }),
-  ];
-}
-function laptop(cx: number, by: number, l1: string, amount: string, l3: string, l3color = K): Item[] {
-  return [
-    ...rect(cx - 200, by - 360, 400, 260, { fill: F.sky }),
-    ...text(cx, by - 300, l1, { size: 28, color: G, anchor: 'middle' }),
-    ...text(cx, by - 220, amount, { size: 58, anchor: 'middle' }),
-    ...text(cx, by - 160, l3, { size: 24, color: l3color, anchor: 'middle' }),
-    ...poly(
-      [
-        [cx - 230, by - 100],
-        [cx + 230, by - 100],
-        [cx + 260, by - 60],
-        [cx - 260, by - 60],
-      ],
-      { fill: F.grey },
-    ),
+    ...rect(cx - 120, cy - 56, 240, 112, { fill: F.green }),
+    ...rect(cx - 98, cy - 36, 196, 72, { fill: '#d3f9d8', w: 3 }),
+    ...text(cx, cy + 16, '₹350', { size: 46, anchor: 'middle' }),
   ];
 }
 
 /* =========================================================== THE STORIES (one board per paper) */
-// Left: the scene. Right: the paper that gets written. Then the lesson, and a reality check.
+// Buying story = the home's side (Mom). Selling story = the grocery's side (Ravi).
+// Left: the scene. Right: the paper that gets written.
 
 const GROUND = 740;
-const arjun = (cx: number) => person(cx, GROUND, 0.95, F.amber); // fest coordinator (buyer)
-const meera = (cx: number) => [...person(cx, GROUND, 0.95, F.cyan), ...rect(cx - 130, 650, 260, 92, { fill: F.brown })]; // ThreadWorks (seller)
+const mom = (cx: number) => person(cx, GROUND, 0.95, F.pink);
+const boy = (cx: number) => person(cx, GROUND, 0.95, F.green);
+const ravi = (cx: number) => [...person(cx, GROUND, 0.95, F.blue), ...rect(cx - 130, 650, 260, 92, { fill: F.brown })];
 const say = (x: number, y: number, w: number, tx: number, str: string, size = 32): Item[] => [
   ...bubble(x, y, w, 96, tx, 500),
   ...text(x + w / 2, y + 62, str, { size, anchor: 'middle' }),
@@ -136,275 +58,264 @@ type Story = {
   paperSay: string;
   lesson: string;
   lessonSay: string;
-  quip: string;
 };
 
-function storyBoards(prefix: string, page: string, side: 'buyer' | 'seller', list: Story[]): Board[] {
-  const fill = side === 'buyer' ? F.amber : F.cyan;
-  const ink = side === 'buyer' ? O : B;
-  const who = side === 'buyer' ? 'Written by: Arjun (College Tech Fest)' : 'Written by: Meera (ThreadWorks)';
+function storyBoards(prefix: string, page: string, side: 'home' | 'shop', list: Story[]): Board[] {
+  const fill = side === 'home' ? F.orange : F.blue;
+  const ink = side === 'home' ? O : B;
+  const who = side === 'home' ? 'Written by: Mom (at home)' : 'Written by: Ravi (at the grocery)';
   return list.map((s, k) =>
     board(`${prefix}-${s.code.toLowerCase()}`, `${page} ${k + 1}: ${s.code}`, page, (st) => {
-      st(s.intro, title(`${k + 1}. ${s.code} — ${s.full}`, page), text(70, 190, s.time, { size: 32, color: ink }), line(60, GROUND + 2, 920, GROUND + 2, { w: 4, color: '#5f6b7a' }));
+      st(
+        s.intro,
+        title(`${k + 1}. ${s.code} — ${s.full}`, page),
+        text(70, 190, s.time, { size: 32, color: ink }),
+        line(60, GROUND + 2, 920, GROUND + 2, { w: 4, color: '#5f6b7a' }),
+      );
       st(s.sceneSay, s.scene);
       st(
         s.paperSay,
         rect(960, 150, 580, 440, { fill: F.paper }),
         rect(960, 150, 580, 84, { fill }),
         text(990, 205, `${s.code} · ${s.full}`, { size: 34 }),
-        ...s.rows.map((r, i) => text(990, 290 + i * 58, r, { size: 31 })),
-        text(990, 560, who, { size: 26, color: ink }),
+        ...s.rows.map((r, i) => text(990, 290 + i * 58, r, { size: 32 })),
+        text(990, 560, who, { size: 28, color: ink }),
       );
-      st(s.lessonSay, rect(960, 618, 580, 82, { fill: F.yellow }), text(1250, 672, s.lesson, { size: 34, anchor: 'middle' }));
-      st(
-        `Reality check: ${s.quip}`,
-        rect(960, 722, 580, 150, { fill: F.white, w: 4 }),
-        text(985, 756, 'REALITY CHECK', { size: 22, color: R }),
-        ...wrap(s.quip, 40).map((l, i) => text(985, 794 + i * 32, l, { size: 26 })),
-      );
+      st(s.lessonSay, hl(960, 626, 580, 76, F.yellow), text(1250, 678, s.lesson, { size: 34, anchor: 'middle' }));
     }),
   );
 }
 
-/* ---------- the buying story: the College Tech Fest ---------- */
-const BUY_STORY = storyBoards('buy', 'Buying story', 'buyer', [
+/* ---------- the buying story: Mom at home ---------- */
+const BUY_STORY = storyBoards('buy', 'Buying story', 'home', [
   {
     code: 'PR',
     full: 'Purchase Requisition',
-    time: 'Week 1 · Fest committee room',
-    intro: 'The buying story, step 1 of 6. The College Tech Fest needs 200 custom hoodies.',
-    sceneSay: 'The committee wants 200 hoodies with the fest logo. Arjun, the coordinator, can’t just buy them. He has to ask first.',
-    scene: [...arjun(200), ...say(90, 220, 600, 230, 'We need 200 fest hoodies!', 34), ...hoodie(600, GROUND, 1.35), ...text(800, 560, '× 200', { size: 60, color: O, anchor: 'middle' })],
-    rows: ['Item: Custom hoodie (logo)', 'Quantity: 200', 'Needed by: 15 March', 'Signed: HOD, Dean, Treasurer'],
-    paperSay: 'Arjun writes a Purchase Requisition: 200 hoodies, needed by 15 March — and collects three signatures.',
+    time: 'Morning · at HOME',
+    intro: 'The buying story, step 1 of 6. It is morning at home.',
+    sceneSay: 'Mom opens the rice jar. It is empty! The home needs rice.',
+    scene: [...mom(230), ...jar(580, GROUND), ...text(700, 600, 'empty!', { size: 40, color: R }), ...say(90, 220, 600, 230, 'Oh no, the rice jar is empty!', 34)],
+    rows: ['Item: Rice 5 kg', 'Qty: 1 bag', 'Why: the jar is empty', 'Need by: today'],
+    paperSay: 'Mom writes down what the home needs: 5 kg rice, 1 bag. This note is the Purchase Requisition (PR).',
     lesson: 'PR = we NEED something',
-    lessonSay: 'A PR only says “we need this”. Nothing has been ordered yet.',
-    quip: 'The corporate version of asking your parents for money, except with three approval signatures.',
+    lessonSay: 'A PR means: we NEED something. Nothing is bought yet.',
   },
   {
     code: 'PQ',
     full: 'Purchase Quotation',
-    time: 'Week 1 · Comparing vendors',
-    intro: 'Step 2 of 6. Before buying anything, the committee asks three printing vendors for a price.',
-    sceneSay: 'Three quotes come back: PrintKart ₹480, ThreadWorks ₹450, InkHouse ₹520 per hoodie.',
+    time: 'Morning · phone call',
+    intro: 'Step 2 of 6. Before buying, Mom wants to know the price.',
+    sceneSay: 'She calls the grocery: “How much is 5 kg rice?” Ravi says: “₹350, valid this week.”',
     scene: [
-      ...(
-        [
-          ['PrintKart', '₹480', F.white],
-          ['ThreadWorks', '₹450', F.green],
-          ['InkHouse', '₹520', F.white],
-        ] as const
-      ).flatMap(([n, p, f], i) => {
-        const x = 80 + i * 285;
-        return [...rect(x, 300, 260, 260, { fill: f }), ...text(x + 130, 362, n, { size: 32, anchor: 'middle' }), ...text(x + 130, 460, p, { size: 60, anchor: 'middle' }), ...text(x + 130, 510, 'per hoodie', { size: 24, anchor: 'middle' })];
-      }),
-      ...text(495, 640, 'ThreadWorks is cheapest ✓', { size: 36, color: G, anchor: 'middle' }),
+      ...mom(200),
+      ...shop(740, GROUND, 0.8),
+      ...arrow([[310, 620], [600, 620]], { color: B, both: true, dash: true }),
+      ...text(455, 600, 'phone call', { size: 30, color: B, anchor: 'middle' }),
+      ...say(80, 220, 420, 200, 'How much is 5 kg rice?'),
+      ...bubble(500, 330, 410, 96, 740, 570),
+      ...text(705, 392, '₹350 — valid this week', { size: 32, anchor: 'middle' }),
     ],
-    rows: ['PrintKart: ₹480 each', 'ThreadWorks: ₹450 each ✓', 'InkHouse: ₹520 each', 'Chosen: ThreadWorks'],
-    paperSay: 'Each price is recorded as a Purchase Quotation, so the choice can be explained later.',
-    lesson: 'PQ = the PRICE we are offered',
-    lessonSay: 'A PQ records a vendor’s price. It is a comparison, not a commitment.',
-    quip: 'Three quotes, because “my cousin knows a guy” is not a procurement policy.',
+    rows: ['From: the grocery', 'Rice 5 kg = ₹350', 'Valid: this week'],
+    paperSay: 'Mom writes down the price she was given. This is the Purchase Quotation (PQ).',
+    lesson: 'PQ = the PRICE we are given',
+    lessonSay: 'A PQ means: the PRICE the seller gives us.',
   },
   {
     code: 'PO',
     full: 'Purchase Order',
-    time: 'Week 2 · Deal locked',
-    intro: 'Step 3 of 6. The committee picks ThreadWorks and locks the rate.',
-    sceneSay: 'Arjun sends the order: 200 hoodies at ₹450 each, delivered to the college gate by 15 March.',
+    time: 'Morning · decision',
+    intro: 'Step 3 of 6. The price is good. Mom decides to buy.',
+    sceneSay: 'Mom says: “Yes! Please send one bag by 6 PM.” The order goes to the grocery.',
     scene: [
-      ...college(220, GROUND, 0.85),
-      ...shop(720, GROUND, 0.85),
-      ...arrow(
-        [
-          [380, 600],
-          [570, 600],
-        ],
-        { color: O, w: 7 },
-      ),
-      ...text(475, 570, '200 @ ₹450', { size: 30, color: O, anchor: 'middle' }),
-      ...text(220, 800, 'College', { size: 32, color: O, anchor: 'middle' }),
-      ...text(720, 800, 'ThreadWorks', { size: 32, color: B, anchor: 'middle' }),
+      ...mom(200),
+      ...shop(740, GROUND, 0.8),
+      ...arrow([[310, 620], [600, 620]], { color: O, w: 7 }),
+      ...text(455, 600, 'ORDER', { size: 32, color: O, anchor: 'middle' }),
+      ...say(80, 220, 520, 200, 'Yes! Please send one bag.', 34),
     ],
-    rows: ['To: ThreadWorks Printing', 'Hoodies × 200 @ ₹450', 'Total: ₹90,000', 'Deliver: college gate, 15 Mar'],
-    paperSay: 'The Purchase Order fixes the item, the quantity, the price and the delivery date.',
+    rows: ['To: the grocery', 'Rice 5 kg × 1 bag', 'Price: ₹350', 'Deliver: today 6 PM'],
+    paperSay: 'The order is written down: what, how many, what price, and when. This is the Purchase Order (PO).',
     lesson: 'PO = our ORDER: please send',
-    lessonSay: 'A PO is a promise to buy at that price. Now it is official.',
-    quip: 'The exact moment “let’s see” becomes “we owe you money”.',
+    lessonSay: 'A PO means: our firm ORDER — please send it.',
   },
   {
     code: 'GRN',
     full: 'Goods Receipt Note',
-    time: '15 March · College gate',
-    intro: 'Step 4 of 6. Delivery day: 20 boxes arrive at the college gate.',
-    sceneSay: 'Arjun counts every box before signing: 19 boxes are fine, 1 box is crushed — 10 hoodies damaged.',
+    time: '6 PM · at HOME',
+    intro: 'Step 4 of 6. It is 6 PM. Someone is at the door.',
+    sceneSay: 'The delivery boy brings the bag. Mom checks it: 5 kg, sealed, good!',
     scene: [
-      ...arjun(190),
-      ...rect(235, 600, 56, 74, { fill: F.white, w: 3 }),
-      ...text(610, 420, '20 boxes — count every one', { size: 32, anchor: 'middle' }),
-      ...Array.from({ length: 20 }, (_, i) => box(380 + (i % 5) * 92, 460 + Math.floor(i / 5) * 70, 84, 62, i === 8)).flat(),
-      ...text(490, 800, '19 good ✓   1 crushed ✗ (10 hoodies)', { size: 32, anchor: 'middle' }),
+      ...mom(170),
+      ...bag(330, GROUND, 0.8),
+      ...boy(520),
+      ...scooter(760, GROUND, 0.9),
+      ...say(60, 210, 480, 170, '5 kg, sealed — all good ✓'),
+      ...say(560, 330, 340, 520, 'Your rice is here!'),
     ],
-    rows: ['Received: 20 boxes (200)', 'Good: 190 hoodies ✓', 'Damaged: 10 hoodies ✗', 'Against: our PO'],
-    paperSay: 'The Goods Receipt Note records what REALLY arrived: 190 good, 10 damaged.',
-    lesson: 'GRN = what we really RECEIVED',
-    lessonSay: 'The GRN is the college’s proof of what came through the gate.',
-    quip: 'Trust everyone. Still count the boxes. “Trust me, all 200 are inside” is not a legal defense.',
+    rows: ['Received: Rice 5 kg × 1', 'Condition: good ✓', 'Date: today, 6 PM', 'Against: our PO'],
+    paperSay: 'Mom notes what arrived, and that it is fine. This is the Goods Receipt Note (GRN).',
+    lesson: 'GRN = goods RECEIVED',
+    lessonSay: 'A GRN means: the goods are RECEIVED and checked.',
   },
   {
     code: 'PI',
     full: 'Purchase Invoice',
-    time: '16 March · Accounts desk',
-    intro: 'Step 5 of 6. The vendor’s bill arrives.',
-    sceneSay: 'ThreadWorks bills for all 200 hoodies: ₹90,000. But the GRN says only 190 were good.',
-    scene: [...bill(260, 720, '₹90,000', '200 × ₹450'), ...arjun(700), ...say(430, 220, 480, 690, 'Billed 200? Only 190 arrived.', 30)],
-    rows: ['From: ThreadWorks Printing', 'Their bill no.: TW-101', 'Hoodies × 200 @ ₹450', 'Total: ₹90,000'],
-    paperSay: 'The Purchase Invoice records the vendor’s bill exactly as it came: ₹90,000.',
-    lesson: 'PI = the BILL we are asked to pay',
-    lessonSay: 'A PI says what the vendor wants. The GRN says what we actually got.',
-    quip: 'The bill says 200. The GRN says 190. Guess which one the vendor hopes you read.',
+    time: '6 PM · at HOME',
+    intro: 'Step 5 of 6. The bill comes with the bag.',
+    sceneSay: 'The delivery boy gives Mom the grocery’s bill: Bill no. 101, ₹350.',
+    scene: [
+      ...mom(170),
+      ...bill(380, 720),
+      ...text(380, 505, 'Bill no. 101', { size: 30, color: R, anchor: 'middle' }),
+      ...boy(640),
+      ...say(440, 220, 470, 640, 'Here is your bill: ₹350'),
+    ],
+    rows: ['From: the grocery', 'Their bill no.: 101', 'Rice 5 kg = ₹350', 'To pay: ₹350'],
+    paperSay: 'Mom records the grocery’s bill. This is the Purchase Invoice (PI).',
+    lesson: 'PI = the BILL we must pay',
+    lessonSay: 'A PI means: the BILL we have to pay.',
   },
   {
     code: 'PV',
     full: 'Payment Voucher',
-    time: '20 March · Bank transfer',
-    intro: 'Step 6 of 6. Time to pay — only for what actually arrived.',
-    sceneSay: 'The college pays ₹85,500 for the 190 good hoodies by bank transfer. The 10 damaged ones go back.',
-    scene: [...laptop(310, 720, 'Transfer successful ✓', '₹85,500', 'to ThreadWorks · UTR saved'), ...arjun(760), ...say(470, 220, 430, 760, 'Paid for 190. Proof saved.', 30)],
-    rows: ['Paid to: ThreadWorks', 'Amount: ₹85,500 (190 × ₹450)', 'Mode: bank transfer', 'For bill no.: TW-101'],
-    paperSay: 'The Payment Voucher records the money going out: how much, to whom, how, and for which bill.',
+    time: '6 PM · at HOME',
+    intro: 'Step 6 of 6. Time to pay.',
+    sceneSay: 'Mom pays ₹350. “Thank you!” Now the bag is fully paid for.',
+    scene: [
+      ...mom(170),
+      ...cash(430, 600),
+      ...arrow([[560, 600], [650, 600]], { color: G, w: 7 }),
+      ...boy(760),
+      ...say(60, 220, 460, 170, 'Here is ₹350. Thank you!'),
+      ...say(580, 340, 330, 760, 'Thank you!'),
+    ],
+    rows: ['Paid to: the grocery', 'Amount: ₹350', 'For bill no.: 101', 'Mode: cash'],
+    paperSay: 'Mom writes down the payment. This is the Payment Voucher (PV). The buying story is complete!',
     lesson: 'PV = proof that we PAID',
-    lessonSay: 'The PV closes the loop: need, price, order, receipt, bill — paid.',
-    quip: 'The only document the vendor actually cares about.',
+    lessonSay: 'A PV means: proof that we PAID.',
   },
 ]);
 
-/* ---------- the selling story: ThreadWorks, the same deal from the other desk ---------- */
-const SELL_STORY = storyBoards('sell', 'Selling story', 'seller', [
+/* ---------- the selling story: Ravi at the grocery ---------- */
+const SELL_STORY = storyBoards('sell', 'Selling story', 'shop', [
   {
     code: 'SE',
     full: 'Sales Enquiry',
-    time: 'Week 1 · ThreadWorks shop',
-    intro: 'The selling story, step 1 of 6. The same deal — now from the vendor’s desk.',
-    sceneSay: 'A message from the college late at night: can you print 200 hoodies with our logo by 15 March?',
+    time: 'Morning · at the GROCERY',
+    intro: 'Now the SAME story from the grocery’s side. Step 1 of 6: morning at the shop.',
+    sceneSay: 'The phone rings. The home asks: “Do you have 5 kg rice?”',
     scene: [
-      ...meera(200),
-      ...say(330, 220, 570, 230, 'Can you print 200 logo hoodies?', 30),
-      ...rect(600, 400, 170, 290, { fill: '#343a40' }),
-      ...rect(615, 420, 140, 230, { fill: F.sky, w: 3 }),
-      ...text(685, 500, '11:47', { size: 40, color: B, anchor: 'middle' }),
-      ...text(685, 545, 'PM', { size: 30, color: B, anchor: 'middle' }),
+      ...ravi(220),
+      ...house(740, GROUND, 0.8),
+      ...arrow([[380, 620], [610, 620]], { color: B, both: true, dash: true }),
+      ...text(495, 600, 'phone call', { size: 30, color: B, anchor: 'middle' }),
+      ...bubble(420, 230, 480, 96, 740, 525),
+      ...text(660, 292, 'Do you have 5 kg rice?', { size: 32, anchor: 'middle' }),
     ],
-    rows: ['Customer: College Tech Fest', 'Asks for: 200 logo hoodies', 'Needed by: 15 March', 'Came in: WhatsApp, 11:47 PM'],
-    paperSay: 'Meera logs a Sales Enquiry: who asked, for what, and by when.',
+    rows: ['Customer: the home', 'Asks for: Rice 5 kg', 'Date: today'],
+    paperSay: 'Ravi notes the question: who asked, and for what. This is the Sales Enquiry (SE).',
     lesson: 'SE = a customer ASKS',
-    lessonSay: 'An enquiry is a lead. Logged, it becomes a sale; forgotten, it becomes a competitor’s sale.',
-    quip: 'A WhatsApp message at 11:47 PM is still a sales enquiry. Log it.',
+    lessonSay: 'An SE means: a customer ASKS.',
   },
   {
     code: 'SQ',
     full: 'Sales Quotation',
-    time: 'Week 1 · Pricing',
-    intro: 'Step 2 of 6. Meera works out her price.',
-    sceneSay: 'Fabric ₹260, printing ₹120, margin ₹70 — so ₹450 per hoodie, ₹90,000 for 200.',
+    time: 'Morning · at the GROCERY',
+    intro: 'Step 2 of 6. Ravi checks his price list.',
+    sceneSay: 'Ravi answers: “Yes! 5 kg rice is ₹350. The price is valid this week.”',
     scene: [
-      ...meera(200),
-      ...rect(420, 290, 460, 380, { fill: F.paper }),
-      ...text(450, 360, 'Fabric  ₹260', { size: 36 }),
-      ...text(450, 420, 'Printing  ₹120', { size: 36 }),
-      ...text(450, 480, 'Margin  ₹70', { size: 36 }),
-      ...line(440, 505, 860, 505, { w: 4 }),
-      ...text(450, 565, '= ₹450 each', { size: 42 }),
-      ...text(450, 625, '× 200 = ₹90,000', { size: 32, color: B }),
+      ...ravi(220),
+      ...house(740, GROUND, 0.8),
+      ...arrow([[380, 620], [610, 620]], { color: B, w: 7 }),
+      ...text(495, 600, 'price', { size: 30, color: B, anchor: 'middle' }),
+      ...say(60, 220, 520, 220, 'Yes! 5 kg rice is ₹350.'),
     ],
-    rows: ['To: College Tech Fest', 'Hoodie × 200 @ ₹450', 'Total: ₹90,000', 'Valid: 7 days'],
-    paperSay: 'The Sales Quotation is ThreadWorks’ written price — the same paper the college files as its PQ.',
+    rows: ['To: the home', 'Rice 5 kg = ₹350', 'Valid: this week'],
+    paperSay: 'He writes down the price he gave. This is the Sales Quotation (SQ).',
     lesson: 'SQ = we GIVE our price',
-    lessonSay: 'A written quote protects both sides from “but you said…”.',
-    quip: 'Write the price down. “I told you on the phone” has never won an argument.',
+    lessonSay: 'An SQ means: we GIVE our price.',
   },
   {
     code: 'SO',
     full: 'Sales Order',
-    time: 'Week 2 · Order confirmed',
-    intro: 'Step 3 of 6. The college’s PO arrives.',
-    sceneSay: 'Meera turns the college’s PO into a Sales Order and books the printing machine for the job.',
+    time: 'Morning · at the GROCERY',
+    intro: 'Step 3 of 6. The home calls back.',
+    sceneSay: 'The home says: “OK, please send one bag!” Ravi keeps one bag aside for them.',
     scene: [
-      ...meera(200),
-      ...rect(450, 430, 380, 250, { fill: F.grey }),
-      ...rect(500, 400, 280, 40, { fill: F.white, w: 3 }),
-      ...text(640, 575, 'PRINTER', { size: 38, anchor: 'middle' }),
-      ...rect(540, 290, 340, 76, { fill: F.yellow }),
-      ...text(710, 340, 'BOOKED: 15 MAR', { size: 32, anchor: 'middle' }),
+      ...ravi(220),
+      ...house(740, GROUND, 0.8),
+      ...bag(470, GROUND, 0.8),
+      ...text(470, 625, 'for HOME', { size: 28, color: B, anchor: 'middle' }),
+      ...bubble(420, 230, 480, 96, 740, 525),
+      ...text(660, 292, 'OK, please send one bag!', { size: 32, anchor: 'middle' }),
     ],
-    rows: ['Customer: College Tech Fest', 'Against: their PO', 'Hoodie × 200 @ ₹450', 'Deliver: 15 March'],
-    paperSay: 'The Sales Order is the vendor’s copy of the deal — linked to the customer’s PO.',
+    rows: ['Customer: the home', 'Rice 5 kg × 1 bag', 'Price: ₹350', 'Deliver: today 6 PM'],
+    paperSay: 'Ravi writes down the confirmed order. This is the Sales Order (SO).',
     lesson: 'SO = the customer CONFIRMS',
-    lessonSay: 'From here, the vendor plans stock, machines and people around this order.',
-    quip: 'The order is confirmed. The panic is now officially scheduled.',
+    lessonSay: 'An SO means: the customer CONFIRMED the order.',
   },
   {
     code: 'DO',
     full: 'Delivery Order',
-    time: '15 March · Dispatch',
-    intro: 'Step 4 of 6. Delivery day, from the vendor’s side.',
-    sceneSay: 'Twenty boxes leave on the delivery van. ThreadWorks’ stock goes down by 200 hoodies.',
+    time: 'Evening · at the GROCERY',
+    intro: 'Step 4 of 6. Evening: time to deliver.',
+    sceneSay: 'The delivery boy takes the bag on the scooter to the home. The shop now has one bag less.',
     scene: [
-      ...person(170, GROUND, 0.95, F.cyan),
-      ...rect(330, 520, 380, 170, { fill: F.cyan }),
-      ...rect(710, 580, 140, 110, { fill: F.cyan }),
-      ...rect(740, 600, 80, 50, { fill: F.sky, w: 3 }),
-      ...ellipse(430, 700, 64, 64, { fill: K }),
-      ...ellipse(770, 700, 64, 64, { fill: K }),
-      ...text(520, 615, 'ThreadWorks', { size: 34, anchor: 'middle' }),
-      ...text(590, 470, '20 boxes → college gate', { size: 32, color: B, anchor: 'middle' }),
+      ...ravi(170),
+      ...boy(420),
+      ...scooter(650, GROUND, 1),
+      ...bag(584, 624, 0.5),
+      ...arrow([[760, 560], [900, 560]], { color: B, w: 7 }),
+      ...text(830, 540, 'to HOME', { size: 30, color: B, anchor: 'middle' }),
+      ...say(60, 220, 420, 170, 'Stock: 1 bag less'),
     ],
-    rows: ['To: College Tech Fest', 'Boxes: 20 (200 hoodies)', 'Against: our SO', 'Stock: −200 hoodies'],
-    paperSay: 'The Delivery Order records goods leaving the shop — the vendor’s side of the college’s GRN.',
+    rows: ['To: the home', 'Rice 5 kg × 1 bag', 'Stock: 1 bag less', 'Against: our SO'],
+    paperSay: 'Ravi writes down what left the shop. This is the Delivery Order (DO).',
     lesson: 'DO = goods LEAVE the shop',
-    lessonSay: 'The DO is the vendor’s proof of what it sent out.',
-    quip: 'Every box that leaves the shop is either on paper or gone forever.',
+    lessonSay: 'A DO means: the goods LEAVE the shop.',
   },
   {
     code: 'SI',
     full: 'Sales Invoice',
-    time: '16 March · Billing',
-    intro: 'Step 5 of 6. ThreadWorks sends its bill.',
-    sceneSay: 'Meera bills the college for all 200 hoodies: ₹90,000.',
+    time: 'Evening · at the GROCERY',
+    intro: 'Step 5 of 6. The bill.',
+    sceneSay: 'Ravi makes the bill — Bill no. 101, ₹350 — and sends it with the bag.',
     scene: [
-      ...bill(260, 720, '₹90,000', '200 × ₹450'),
-      ...arrow(
-        [
-          [420, 560],
-          [560, 560],
-        ],
-        { color: B, w: 7 },
-      ),
-      ...meera(720),
-      ...say(430, 220, 470, 710, 'Bill TW-101 sent: ₹90,000', 30),
+      ...ravi(220),
+      ...bill(520, 720),
+      ...text(520, 505, 'Bill no. 101', { size: 30, color: R, anchor: 'middle' }),
+      ...arrow([[620, 620], [880, 620]], { color: B, w: 7 }),
+      ...text(750, 600, 'with the bag', { size: 28, color: B, anchor: 'middle' }),
+      ...say(60, 220, 500, 220, 'Bill no. 101 — ₹350'),
     ],
-    rows: ['Bill no.: TW-101', 'To: College Tech Fest', 'Hoodie × 200 @ ₹450', 'Total: ₹90,000'],
-    paperSay: 'The Sales Invoice is the very same bill the college records as its Purchase Invoice.',
+    rows: ['Bill no.: 101', 'Customer: the home', 'Rice 5 kg = ₹350', 'Total: ₹350'],
+    paperSay: 'This bill is the Sales Invoice (SI). It tells the home how much to pay.',
     lesson: 'SI = we SEND the bill',
-    lessonSay: 'One bill, two books: SI at the vendor, PI at the college.',
-    quip: 'Sending the bill takes a minute. Getting it paid is a separate sport.',
+    lessonSay: 'An SI means: we SEND the bill.',
   },
   {
     code: 'RV',
     full: 'Receipt Voucher',
-    time: '20 March · Money in',
-    intro: 'Step 6 of 6. The money arrives — mostly.',
-    sceneSay: '₹85,500 arrives: ₹4,500 short. The college paid only for the 190 good hoodies.',
-    scene: [...laptop(310, 720, 'Payment received', '₹85,500', '₹4,500 short — 10 damaged', R), ...meera(760), ...say(480, 220, 420, 760, 'Credit note for 10.', 30)],
-    rows: ['From: College Tech Fest', 'Amount: ₹85,500', 'Short: ₹4,500 (10 damaged)', 'Next: credit note for 10'],
-    paperSay: 'The Receipt Voucher records the money that actually came in — and flags the difference.',
+    time: 'Night · at the GROCERY',
+    intro: 'Step 6 of 6. The money comes back.',
+    sceneSay: 'The delivery boy comes back with ₹350 from the home. Ravi puts it in the cash box.',
+    scene: [
+      ...ravi(220),
+      ...cash(520, 600),
+      ...arrow([[790, 600], [660, 600]], { color: G, w: 7 }),
+      ...boy(840),
+      ...say(60, 240, 380, 220, '₹350 received ✓'),
+      ...say(560, 230, 350, 840, '₹350 from the home', 30),
+    ],
+    rows: ['Received from: the home', 'Amount: ₹350', 'For bill no.: 101', 'Mode: cash'],
+    paperSay: 'Ravi writes down the money received. This is the Receipt Voucher (RV). The selling story is complete!',
     lesson: 'RV = proof we GOT the money',
-    lessonSay: 'RV matches PV: ₹85,500 left the college, ₹85,500 reached the vendor.',
-    quip: '₹4,500 short. The college’s GRN just paid for itself.',
+    lessonSay: 'An RV means: proof that we GOT the money.',
   },
 ]);
 
 /* =========================================================== CYCLE AT A GLANCE (one page, drawn once) */
+// The 6 papers sit around a loop; the last paper leads back to the first (next time we need rice).
 const LOOP: [number, number][] = [
   [800, 195],
   [1290, 350],
@@ -421,29 +332,29 @@ const LINKS: [[number, number], [number, number]][] = [
   [[310, 596], [310, 404]],
   [[420, 295], [630, 215]],
 ];
-function cycleBoard(id: string, label: string, side: 'buyer' | 'seller', papers: [string, string][], say: string): Board {
-  const fill = side === 'buyer' ? F.amber : F.cyan;
-  const ink = side === 'buyer' ? O : B;
+function cycleBoard(id: string, label: string, side: 'home' | 'shop', papers: [string, string][], say: string): Board {
+  const fill = side === 'home' ? F.orange : F.blue;
+  const ink = side === 'home' ? O : B;
   return board(id, label, 'Book p.6', (st) => {
     st(
       say,
-      title(side === 'buyer' ? 'Purchase cycle — the college BUYS' : 'Sales cycle — the vendor SELLS', 'Book p.6', 70, 92, 1060),
+      title(side === 'home' ? 'Purchase cycle — the home BUYS' : 'Sales cycle — the grocery SELLS', 'Book p.6', 70, 92, 1000),
       ...LINKS.map(([a, b], i) => arrow([a, b], { color: i === 5 ? G : ink, w: 6, dash: i === 5 })),
       ...papers.map(([code, full], i) => {
         const [x, y] = LOOP[i];
         return [...rect(x - 165, y - 50, 330, 100, { fill }), ...text(x, y - 4, `${i + 1}. ${code}`, { size: 42, anchor: 'middle' }), ...text(x, y + 34, full, { size: 26, anchor: 'middle' })];
       }),
-      side === 'buyer' ? college(800, 480, 0.8) : shop(800, 480, 0.8),
-      text(800, 552, side === 'buyer' ? 'COLLEGE buys' : 'THREADWORKS sells', { size: 44, color: ink, anchor: 'middle' }),
-      text(800, 602, '200 hoodies · ₹90,000', { size: 34, anchor: 'middle' }),
-      text(470, 232, 'next order', { size: 26, color: G, anchor: 'middle' }),
+      side === 'home' ? house(800, 470, 0.7) : shop(800, 470, 0.7),
+      text(800, 548, side === 'home' ? 'HOME buys' : 'GROCERY sells', { size: 44, color: ink, anchor: 'middle' }),
+      text(800, 598, '1 bag rice · ₹350', { size: 34, anchor: 'middle' }),
+      text(470, 232, 'next time', { size: 26, color: G, anchor: 'middle' }),
     );
   });
 }
 const BUY_CYCLE = cycleBoard(
   'buy-cycle',
   'Purchase cycle (all 6 papers)',
-  'buyer',
+  'home',
   [
     ['PR', 'Purchase Requisition'],
     ['PQ', 'Purchase Quotation'],
@@ -452,12 +363,12 @@ const BUY_CYCLE = cycleBoard(
     ['PI', 'Purchase Invoice'],
     ['PV', 'Payment Voucher'],
   ],
-  'The whole PURCHASE cycle on one page: need, price, order, receive, bill, pay. Six papers for one batch of hoodies — and that is the short version.',
+  'The whole PURCHASE cycle on one page: need, price, order, receive, bill, pay — PR, PQ, PO, GRN, PI, PV. Before we switch to the grocery’s side — your turn.',
 );
 const SELL_CYCLE = cycleBoard(
   'sell-cycle',
   'Sales cycle (all 6 papers)',
-  'seller',
+  'shop',
   [
     ['SE', 'Sales Enquiry'],
     ['SQ', 'Sales Quotation'],
@@ -466,14 +377,14 @@ const SELL_CYCLE = cycleBoard(
     ['SI', 'Sales Invoice'],
     ['RV', 'Receipt Voucher'],
   ],
-  'The whole SALES cycle on one page: question, price, order, deliver, bill, collect. Now let us put both desks side by side.',
+  'The whole SALES cycle on one page: question, price, order, deliver, bill, collect — SE, SQ, SO, DO, SI, RV. Now let us put both sides together.',
 );
 
 /* =========================================================== YOUR TURN: THE 3-WAY MATCH TRAP (interactive) */
 const MATCH: Board = {
   ...board('match-trap', 'Your turn: the 3-way match trap', 'Book p.6', (st) => {
     st(
-      'Your turn. A second fest delivery lands on your desk: 100 boxes of merchandise. Your teammate wants to approve the bill right now. Look at the three papers. Approve — or hold?',
+      'Your turn. For a family wedding, the home orders 100 boxes of sweets from the grocery. Someone wants to pay the bill right now. Look at the three papers. Approve — or hold? Then: the same bag of rice, seen from the grocery’s side.',
       title('Your turn: the 3-way match trap', 'Book p.6', 70, 92, 940),
     );
   }),
