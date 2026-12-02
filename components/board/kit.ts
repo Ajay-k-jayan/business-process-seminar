@@ -22,7 +22,8 @@ export type Txt = {
 export type Tip = { title: string; text: string; ex?: string; cases?: string[] };
 /** a photo, faded in (href is a file in /public) */
 export type Img = { kind: "image"; x: number; y: number; w: number; h: number; href: string; color: string };
-export type Item = (Stroke | Fill | Txt | Img) & { tip?: Tip };
+/** det = a small detail: the marker draws it quickly, so rich drawings do not slow the board down */
+export type Item = (Stroke | Fill | Txt | Img) & { tip?: Tip; det?: boolean };
 export type Step = { say: string; items: Item[] };
 
 /** attach a hover explanation to everything drawn by the given helpers */
@@ -173,12 +174,84 @@ export function arrow(pts: [number, number][], { color = K, w = 6, both = false,
   return out;
 }
 
+/* ---------------- detail helpers ---------------- */
+
+/** mark drawings as small details: the marker draws them quickly */
+export const det = (...g: Item[][]): Item[] => g.flat().map((it) => ({ ...it, det: true }));
+/** colour blob with no outline (shine, cheeks, stripes) */
+export const blob = (d: string, color: string): Item[] => items(gen.path(d, { ...o('none', 0, color, 0.3), stroke: 'none' }));
+export const dot = (cx: number, cy: number, w: number, h: number, color: string): Item[] =>
+  items(gen.ellipse(cx, cy, w, h, { ...o('none', 0, color, 0.2), stroke: 'none' }));
+/** soft shadow under something that stands on the ground */
+export const shadow = (cx: number, by: number, w: number, h = w * 0.11): Item[] => dot(cx, by, w, h, 'rgba(22,25,29,0.13)');
+
+/** fluffy cloud, centre (cx, cy) */
+export function cloud(cx: number, cy: number, s = 1): Item[] {
+  const X = (v: number) => (cx + v * s).toFixed(1);
+  const Y = (v: number) => (cy + v * s).toFixed(1);
+  return path(
+    `M ${X(-60)} ${Y(18)} Q ${X(-78)} ${Y(-6)} ${X(-50)} ${Y(-14)} Q ${X(-44)} ${Y(-42)} ${X(-12)} ${Y(-34)} Q ${X(6)} ${Y(-58)} ${X(32)} ${Y(-34)} Q ${X(66)} ${Y(-36)} ${X(60)} ${Y(-4)} Q ${X(80)} ${Y(12)} ${X(56)} ${Y(18)} Z`,
+    { fill: F.white, w: 4, color: '#8fa1b8' },
+  );
+}
+
+/** the sky for a time of day: a morning sun, an evening sunset, or a night moon with stars */
+export function sky(when: 'morning' | 'evening' | 'night', cx: number, cy: number): Item[] {
+  if (when === 'night')
+    return [
+      ...path(`M ${cx + 6} ${cy - 30} A 30 30 0 1 0 ${cx + 26} ${cy + 18} A 24 24 0 1 1 ${cx + 6} ${cy - 30} Z`, { fill: '#ffe9a8', w: 4 }),
+      ...det(
+        ...[
+          [cx - 70, cy - 18, 9],
+          [cx - 44, cy + 22, 6],
+          [cx + 60, cy - 26, 7],
+          [cx - 100, cy + 14, 5],
+        ].map(([x, y, r]) => path(`M ${x} ${y - r} L ${x + r * 0.3} ${y - r * 0.3} L ${x + r} ${y} L ${x + r * 0.3} ${y + r * 0.3} L ${x} ${y + r} L ${x - r * 0.3} ${y + r * 0.3} L ${x - r} ${y} L ${x - r * 0.3} ${y - r * 0.3} Z`, { fill: F.yellow, w: 2, color: '#c99a00' })),
+      ),
+    ];
+  const evening = when === 'evening';
+  const rays = Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    return line(cx + Math.cos(a) * 40, cy + Math.sin(a) * 40, cx + Math.cos(a) * 54, cy + Math.sin(a) * 54, { w: 4, color: evening ? O : '#e0a800' });
+  });
+  return [
+    ...ellipse(cx, cy, 60, 60, { fill: evening ? '#ffa94d' : F.yellow, w: 4, color: evening ? O : '#e0a800' }),
+    ...det(...rays, ...(evening ? [line(cx - 46, cy + 8, cx + 46, cy + 8, { w: 3, color: '#c2410c' }), line(cx - 36, cy + 18, cx + 36, cy + 18, { w: 3, color: '#c2410c' })] : [cloud(cx - 96, cy + 14, 0.7)])),
+  ];
+}
+
+/** smartphone with ringing waves, centre (cx, cy) */
+export function phone(cx: number, cy: number, s = 1): Item[] {
+  return [
+    ...rect(cx - 13 * s, cy - 22 * s, 26 * s, 44 * s, { fill: '#2d333b', w: 3 }),
+    ...det(
+      rect(cx - 9 * s, cy - 16 * s, 18 * s, 28 * s, { fill: F.sky, w: 2 }),
+      path(`M ${cx + 20 * s} ${cy - 22 * s} Q ${cx + 30 * s} ${cy - 12 * s} ${cx + 20 * s} ${cy - 2 * s}`, { w: 3, color: B }),
+      path(`M ${cx + 28 * s} ${cy - 30 * s} Q ${cx + 44 * s} ${cy - 12 * s} ${cx + 28 * s} ${cy + 6 * s}`, { w: 3, color: B }),
+    ),
+  ];
+}
+
 /* ---------------- composite drawings ---------------- */
 
 export function house(cx: number, by: number, s = 1, label?: string): Item[] {
   const X = (v: number) => cx + v * s;
   const Y = (v: number) => by + v * s;
+  // roof edge: from (±135, -148) up to (0, -262); half-width of the roof at height y
+  const half = (y: number) => (135 * (y + 262)) / 114;
   return [
+    ...det(shadow(cx, by, 330 * s)),
+    ...det(
+      poly(
+        [
+          [X(58), Y(-248)],
+          [X(90), Y(-248)],
+          [X(90), Y(-262 + (114 * 90) / 135)],
+          [X(58), Y(-262 + (114 * 58) / 135)],
+        ],
+        { fill: '#e8735a', w: 4 },
+      ),
+    ),
     ...rect(X(-110), Y(-150), 220 * s, 150 * s, { fill: '#fff3bf' }),
     ...poly(
       [
@@ -190,6 +263,29 @@ export function house(cx: number, by: number, s = 1, label?: string): Item[] {
     ),
     ...rect(X(-80), Y(-120), 66 * s, 56 * s, { fill: F.sky }),
     ...rect(X(22), Y(-98), 58 * s, 98 * s, { fill: F.brown }),
+    ...det(
+      // smoke curls from the chimney
+      path(`M ${X(74)} ${Y(-254)} q ${-14 * s} ${-14 * s} 0 ${-26 * s} q ${14 * s} ${-12 * s} 0 ${-26 * s}`, { w: 4, color: '#9aa4b2' }),
+      // roof tiles
+      ...[-224, -190].map((y) => line(X(-half(y) + 10), Y(y), X(half(y) - 10), Y(y), { w: 3, color: '#c4561a' })),
+      // window panes and curtains
+      line(X(-47), Y(-120), X(-47), Y(-64), { w: 3 }),
+      line(X(-80), Y(-92), X(-14), Y(-92), { w: 3 }),
+      blob(`M ${X(-78)} ${Y(-118)} L ${X(-60)} ${Y(-118)} L ${X(-78)} ${Y(-80)} Z`, F.pink),
+      blob(`M ${X(-16)} ${Y(-118)} L ${X(-34)} ${Y(-118)} L ${X(-16)} ${Y(-80)} Z`, F.pink),
+      // door knob, flower pot
+      ellipse(X(68), Y(-48), 9 * s, 9 * s, { fill: F.yellow, w: 3 }),
+      poly(
+        [
+          [X(-142), Y(-26)],
+          [X(-114), Y(-26)],
+          [X(-118), Y(0)],
+          [X(-138), Y(0)],
+        ],
+        { fill: '#c98c55', w: 3 },
+      ),
+      ...[-136, -128, -120].map((x, i) => ellipse(X(x), Y(-38 - (i % 2) * 6), 14 * s, 20 * s, { fill: F.green, w: 3 })),
+    ),
     ...(label ? text(cx, by + 50 * s + 10, label, { size: 50 * Math.max(s, 0.7), color: O, anchor: 'middle' }) : []),
   ];
 }
@@ -197,42 +293,57 @@ export function house(cx: number, by: number, s = 1, label?: string): Item[] {
 export function shop(cx: number, by: number, s = 1, label?: string): Item[] {
   const X = (v: number) => cx + v * s;
   const Y = (v: number) => by + v * s;
+  // striped awning with a scalloped edge
+  let aw = `M ${X(-150)} ${Y(-180)} L ${X(150)} ${Y(-180)} L ${X(150)} ${Y(-152)}`;
+  for (let i = 5; i >= 0; i--) aw += ` Q ${X(-150 + i * 50 + 25)} ${Y(-134)} ${X(-150 + i * 50)} ${Y(-152)}`;
+  aw += ' Z';
+  const stripe = (i: number) => {
+    const x0 = -150 + i * 50;
+    return blob(`M ${X(x0)} ${Y(-178)} L ${X(x0 + 50)} ${Y(-178)} L ${X(x0 + 50)} ${Y(-152)} Q ${X(x0 + 25)} ${Y(-136)} ${X(x0)} ${Y(-152)} Z`, '#ff6b6b');
+  };
+  const JARS = [F.yellow, '#ff8787', F.green, F.orange];
   return [
-    ...rect(X(-130), Y(-170), 260 * s, 170 * s, { fill: F.white }),
-    ...poly(
-      [
-        [X(-150), Y(-170)],
-        [X(150), Y(-170)],
-        [X(126), Y(-214)],
-        [X(-126), Y(-214)],
-      ],
-      { fill: F.blue },
+    ...det(shadow(cx, by, 340 * s)),
+    ...rect(X(-130), Y(-152), 260 * s, 152 * s, { fill: F.white }),
+    ...path(aw, { fill: F.white }),
+    ...rect(X(-104), Y(-128), 108 * s, 78 * s, { fill: F.sky }),
+    ...rect(X(34), Y(-114), 64 * s, 114 * s, { fill: F.brown }),
+    ...det(
+      stripe(1),
+      stripe(3),
+      stripe(5),
+      // signboard
+      rect(X(-120), Y(-216), 240 * s, 36 * s, { fill: F.yellow, w: 4 }),
+      text(cx, Y(-189), 'GROCERY', { size: 26 * s, color: B, anchor: 'middle' }),
+      // shelves with jars and sacks in the window
+      line(X(-104), Y(-96), X(4), Y(-96), { w: 3 }),
+      line(X(-104), Y(-68), X(4), Y(-68), { w: 3 }),
+      ...JARS.map((c, i) => rect(X(-96 + i * 24), Y(-120), 16 * s, 22 * s, { fill: c, w: 2 })),
+      ...[0, 1, 2].map((i) => rect(X(-92 + i * 32), Y(-90), 24 * s, 20 * s, { fill: '#f1d9a8', w: 2 })),
+      // door: OPEN sign and knob
+      rect(X(42), Y(-100), 48 * s, 18 * s, { fill: F.green, w: 3 }),
+      ellipse(X(86), Y(-52), 9 * s, 9 * s, { fill: F.yellow, w: 3 }),
     ),
-    ...rect(X(-100), Y(-130), 104 * s, 76 * s, { fill: F.sky }),
-    ...rect(X(36), Y(-112), 62 * s, 112 * s, { fill: F.brown }),
     ...(label ? text(cx, by + 50 * s + 10, label, { size: 50 * Math.max(s, 0.7), color: B, anchor: 'middle' }) : []),
   ];
 }
 
-/** 5 kg rice bag, bottom centre (cx, by) */
+/** 5 kg rice bag (a tied sack), bottom centre (cx, by) */
 export function bag(cx: number, by: number, s = 1, label = '5 kg'): Item[] {
   const X = (v: number) => (cx + v * s).toFixed(1);
   const Y = (v: number) => (by + v * s).toFixed(1);
   return [
+    ...det(shadow(cx, by, 150 * s)),
     ...path(`M ${X(-58)} ${Y(0)} C ${X(-74)} ${Y(-52)} ${X(-64)} ${Y(-96)} ${X(-44)} ${Y(-118)} L ${X(44)} ${Y(-118)} C ${X(64)} ${Y(-96)} ${X(74)} ${Y(-52)} ${X(58)} ${Y(0)} Z`, {
-      fill: F.paper,
+      fill: '#f6e2b3',
     }),
-    ...poly(
-      [
-        [cx - 44 * s, by - 118 * s],
-        [cx - 34 * s, by - 146 * s],
-        [cx + 34 * s, by - 146 * s],
-        [cx + 44 * s, by - 118 * s],
-      ],
-      { fill: '#f1d9a8' },
+    ...path(`M ${X(-44)} ${Y(-118)} Q ${X(-52)} ${Y(-138)} ${X(-36)} ${Y(-152)} Q ${X(0)} ${Y(-140)} ${X(36)} ${Y(-152)} Q ${X(52)} ${Y(-138)} ${X(44)} ${Y(-118)} Z`, { fill: '#f1d9a8' }),
+    ...det(
+      line(cx - 46 * s, by - 120 * s, cx + 46 * s, by - 120 * s, { w: 6 * Math.max(s, 0.6), color: R }),
+      line(cx - 66 * s, by - 22 * s, cx + 66 * s, by - 22 * s, { w: 6 * Math.max(s, 0.6), color: '#3b8ae6' }),
+      rect(cx - 40 * s, by - 100 * s, 80 * s, 56 * s, { fill: F.white, w: 3 }),
+      s >= 0.6 ? text(cx, by - 62 * s, label, { size: 28 * s, anchor: 'middle' }) : [],
     ),
-    ...rect(cx - 40 * s, by - 96 * s, 80 * s, 56 * s, { fill: F.white, w: 4 }),
-    ...(s >= 0.6 ? text(cx, by - 58 * s, label, { size: 28 * s, anchor: 'middle' }) : []),
   ];
 }
 
@@ -299,15 +410,55 @@ export function title(str: string, page?: string, x = 70, y = 92, w?: number): I
   ];
 }
 
-/** simple person, feet at (cx, by), about 260 tall at s = 1 */
-export function person(cx: number, by: number, s = 1, shirt: string = F.blue): Item[] {
+/** how a person looks: hair style and colour, a cap, an apron */
+export type Look = { hair?: string; style?: 'short' | 'bun' | 'cap' | 'long'; cap?: string; skin?: string; pants?: string; apron?: boolean; legs?: boolean };
+
+/** cartoon person, feet at (cx, by), about 260 tall at s = 1 */
+export function person(cx: number, by: number, s = 1, shirt: string = F.blue, look: Look = {}): Item[] {
+  const { hair = '#2b1d14', style = 'short', cap = F.orange, skin = '#ffd9b3', pants = '#46536b', apron = false, legs = true } = look;
+  const X = (v: number) => (cx + v * s).toFixed(1);
+  const Y = (v: number) => (by + v * s).toFixed(1);
+  const hairTop = `M ${X(-35)} ${Y(-210)} Q ${X(-39)} ${Y(-256)} ${X(0)} ${Y(-254)} Q ${X(39)} ${Y(-256)} ${X(35)} ${Y(-210)} Q ${X(22)} ${Y(-234)} ${X(-2)} ${Y(-231)} Q ${X(-24)} ${Y(-232)} ${X(-35)} ${Y(-210)} Z`;
+  const hairItems: Item[] =
+    style === 'cap'
+      ? [
+          ...path(`M ${X(-37)} ${Y(-222)} Q ${X(-37)} ${Y(-260)} ${X(0)} ${Y(-260)} Q ${X(37)} ${Y(-260)} ${X(37)} ${Y(-222)} Z`, { fill: cap }),
+          ...line(cx + 22 * s, by - 222 * s, cx + 64 * s, by - 216 * s, { w: 8 }),
+        ]
+      : [
+          ...(style === 'bun' ? ellipse(cx, by - 266 * s, 34 * s, 26 * s, { fill: hair }) : []),
+          ...path(hairTop, { fill: hair }),
+          ...(style === 'long'
+            ? det(
+                blob(`M ${X(-35)} ${Y(-212)} Q ${X(-44)} ${Y(-186)} ${X(-36)} ${Y(-168)} L ${X(-28)} ${Y(-196)} Z`, hair),
+                blob(`M ${X(35)} ${Y(-212)} Q ${X(44)} ${Y(-186)} ${X(36)} ${Y(-168)} L ${X(28)} ${Y(-196)} Z`, hair),
+              )
+            : []),
+        ];
   return [
-    ...rect(cx - 34 * s, by - 178 * s, 68 * s, 100 * s, { fill: shirt }),
-    ...ellipse(cx, by - 214 * s, 64 * s, 64 * s, { fill: '#ffd9b3' }),
-    ...line(cx - 34 * s, by - 160 * s, cx - 70 * s, by - 95 * s, { w: 6 }),
-    ...line(cx + 34 * s, by - 160 * s, cx + 70 * s, by - 95 * s, { w: 6 }),
-    ...line(cx - 16 * s, by - 78 * s, cx - 30 * s, by, { w: 7 }),
-    ...line(cx + 16 * s, by - 78 * s, cx + 30 * s, by, { w: 7 }),
+    ...(legs
+      ? [
+          ...det(shadow(cx, by, 150 * s)),
+          ...rect(cx - 30 * s, by - 84 * s, 24 * s, 78 * s, { fill: pants, w: 4 }),
+          ...rect(cx + 6 * s, by - 84 * s, 24 * s, 78 * s, { fill: pants, w: 4 }),
+        ]
+      : []),
+    ...path(`M ${X(-40)} ${Y(-84)} L ${X(-42)} ${Y(-150)} Q ${X(-42)} ${Y(-180)} ${X(-12)} ${Y(-180)} L ${X(12)} ${Y(-180)} Q ${X(42)} ${Y(-180)} ${X(42)} ${Y(-150)} L ${X(40)} ${Y(-84)} Z`, { fill: shirt }),
+    ...line(cx - 40 * s, by - 160 * s, cx - 70 * s, by - 100 * s, { w: 7 }),
+    ...line(cx + 40 * s, by - 160 * s, cx + 70 * s, by - 100 * s, { w: 7 }),
+    ...ellipse(cx, by - 214 * s, 66 * s, 70 * s, { fill: skin }),
+    ...hairItems,
+    ...det(
+      ...(legs ? [ellipse(cx - 20 * s, by - 6 * s, 40 * s, 16 * s, { fill: K, w: 3 }), ellipse(cx + 22 * s, by - 6 * s, 40 * s, 16 * s, { fill: K, w: 3 })] : []),
+      ellipse(cx - 71 * s, by - 97 * s, 18 * s, 18 * s, { fill: skin, w: 3 }),
+      ellipse(cx + 71 * s, by - 97 * s, 18 * s, 18 * s, { fill: skin, w: 3 }),
+      ...(apron ? [rect(cx - 27 * s, by - 150 * s, 54 * s, 66 * s, { fill: F.white, w: 3 }), line(cx - 27 * s, by - 150 * s, cx - 16 * s, by - 178 * s, { w: 3 }), line(cx + 27 * s, by - 150 * s, cx + 16 * s, by - 178 * s, { w: 3 })] : []),
+      dot(cx - 12 * s, by - 212 * s, 7 * s, 9 * s, K),
+      dot(cx + 12 * s, by - 212 * s, 7 * s, 9 * s, K),
+      dot(cx - 21 * s, by - 199 * s, 11 * s, 6 * s, '#ff9e9e'),
+      dot(cx + 21 * s, by - 199 * s, 11 * s, 6 * s, '#ff9e9e'),
+      path(`M ${X(-11)} ${Y(-197)} Q ${X(0)} ${Y(-187)} ${X(11)} ${Y(-197)}`, { w: 3 }),
+    ),
   ];
 }
 
@@ -321,20 +472,67 @@ export function bubble(x: number, y: number, w: number, h: number, tx: number, t
 
 /** official gazette / newspaper */
 export function gazette(x: number, y: number, w: number, h: number, head = 'GAZETTE'): Item[] {
+  const pw = (w - 48) * 0.42;
+  const ph = h - 112;
+  const rows = Math.floor((h - 112) / 26) + 1;
   return [
+    ...det(blob(`M ${x + 12} ${y + 12} h ${w} v ${h} h ${-w} Z`, '#dfe5ec')),
     ...rect(x, y, w, h, { fill: F.white }),
     ...text(x + w / 2, y + 48, head, { size: 34, color: R, anchor: 'middle' }),
     ...line(x + 18, y + 64, x + w - 18, y + 64, { w: 4 }),
-    ...[0, 1, 2, 3].map((i) => line(x + 24, y + 98 + i * 30, x + w - 24 - (i % 2) * 40, y + 98 + i * 30, { w: 3, color: '#7a8594' })).flat(),
+    ...det(
+      line(x + 18, y + 72, x + w - 18, y + 72, { w: 2 }),
+      // a small photo: hills and a sun
+      rect(x + 24, y + 88, pw, ph, { fill: F.sky, w: 3 }),
+      poly(
+        [
+          [x + 26, y + 86 + ph],
+          [x + 24 + pw * 0.35, y + 88 + ph * 0.45],
+          [x + 24 + pw * 0.6, y + 86 + ph * 0.75],
+          [x + 24 + pw * 0.78, y + 88 + ph * 0.55],
+          [x + 22 + pw, y + 86 + ph],
+        ],
+        { fill: F.green, w: 3 },
+      ),
+      dot(x + 24 + pw * 0.78, y + 88 + ph * 0.25, 16, 16, F.yellow),
+      // columns of text
+      ...Array.from({ length: rows }, (_, i) => line(x + 40 + pw, y + 96 + i * 26, x + w - 24 - (i % 3 === 2 ? 30 : 0), y + 96 + i * 26, { w: 3, color: '#7a8594' })),
+    ),
   ];
 }
 
-/** closed book with a spine */
+/** closed book with a spine, page edges and a ribbon */
 export function book(x: number, y: number, w: number, h: number, label: string, fill: string = F.purple): Item[] {
   return [
+    ...det(
+      poly(
+        [
+          [x + w, y + 10],
+          [x + w + 10, y + 10],
+          [x + w + 10, y + h + 10],
+          [x + 10, y + h + 10],
+          [x + 10, y + h],
+          [x + w, y + h],
+        ],
+        { fill: '#f3efe4', w: 3 },
+      ),
+    ),
     ...rect(x, y, w, h, { fill }),
     ...line(x + 24, y, x + 24, y + h, { w: 5 }),
-    ...text(x + w / 2 + 12, y + h / 2 + 14, label, { size: 36, anchor: 'middle' }),
+    ...det(
+      rect(x + 44, y + h / 2 - 34, w - 68, 64, { fill: F.white, w: 3 }),
+      poly(
+        [
+          [x + w - 64, y + h - 6],
+          [x + w - 44, y + h - 6],
+          [x + w - 44, y + h + 34],
+          [x + w - 54, y + h + 24],
+          [x + w - 64, y + h + 34],
+        ],
+        { fill: R, w: 3 },
+      ),
+    ),
+    ...text(x + w / 2 + 12, y + h / 2 + 12, label, { size: 36, anchor: 'middle' }),
   ];
 }
 
@@ -371,14 +569,31 @@ export function coverBoard(id: string, n: number, name: string, sub: string, int
 
 /** scooter, bottom centre (cx, by) */
 export function scooter(cx: number, by: number, s = 1): Item[] {
-  const P = (x: number, y: number): [number, number] => [cx + x * s, by + y * s];
+  const X = (v: number) => (cx + v * s).toFixed(1);
+  const Y = (v: number) => (by + v * s).toFixed(1);
   return [
-    ...poly([P(-112, -40), P(-20, -40), P(-30, -92), P(-102, -102)], { fill: F.blue }),
-    ...rect(cx - 108 * s, by - 116 * s, 84 * s, 16 * s, { fill: '#3a4250', w: 4 }),
-    ...line(cx - 20 * s, by - 40 * s, cx + 44 * s, by - 40 * s, { w: 7 }),
-    ...poly([P(38, -40), P(60, -40), P(50, -142), P(32, -142)], { fill: F.blue }),
-    ...line(cx + 8 * s, by - 146 * s, cx + 78 * s, by - 146 * s, { w: 7 }),
-    ...ellipse(cx - 76 * s, by - 24 * s, 48 * s, 48 * s, { fill: F.grey }),
-    ...ellipse(cx + 66 * s, by - 24 * s, 48 * s, 48 * s, { fill: F.grey }),
+    ...det(shadow(cx - 4 * s, by, 260 * s, 20 * s)),
+    ...path(`M ${X(-120)} ${Y(-40)} Q ${X(-128)} ${Y(-92)} ${X(-96)} ${Y(-104)} L ${X(-28)} ${Y(-104)} Q ${X(-14)} ${Y(-74)} ${X(-20)} ${Y(-40)} Z`, { fill: F.blue }),
+    ...rect(cx - 108 * s, by - 120 * s, 86 * s, 16 * s, { fill: '#3a4250', w: 4 }),
+    ...line(cx - 20 * s, by - 40 * s, cx + 40 * s, by - 40 * s, { w: 7 }),
+    ...path(`M ${X(36)} ${Y(-40)} L ${X(62)} ${Y(-40)} Q ${X(70)} ${Y(-96)} ${X(54)} ${Y(-142)} L ${X(32)} ${Y(-142)} Q ${X(42)} ${Y(-92)} ${X(36)} ${Y(-40)} Z`, { fill: F.blue }),
+    ...line(cx + 8 * s, by - 146 * s, cx + 80 * s, by - 146 * s, { w: 7 }),
+    ...ellipse(cx - 76 * s, by - 24 * s, 50 * s, 50 * s, { fill: '#2d333b' }),
+    ...ellipse(cx + 66 * s, by - 24 * s, 50 * s, 50 * s, { fill: '#2d333b' }),
+    ...det(
+      ellipse(cx - 76 * s, by - 24 * s, 20 * s, 20 * s, { fill: F.grey, w: 3 }),
+      ellipse(cx + 66 * s, by - 24 * s, 20 * s, 20 * s, { fill: F.grey, w: 3 }),
+      path(`M ${X(38)} ${Y(-34)} Q ${X(66)} ${Y(-62)} ${X(94)} ${Y(-34)}`, { w: 5 }),
+      // headlight and its beam
+      ellipse(cx + 64 * s, by - 122 * s, 18 * s, 16 * s, { fill: F.yellow, w: 3 }),
+      line(cx + 78 * s, by - 128 * s, cx + 100 * s, by - 136 * s, { w: 4, color: '#f0b400' }),
+      line(cx + 80 * s, by - 122 * s, cx + 102 * s, by - 122 * s, { w: 4, color: '#f0b400' }),
+      line(cx + 78 * s, by - 116 * s, cx + 100 * s, by - 108 * s, { w: 4, color: '#f0b400' }),
+      // mirror, tail light, a stripe
+      line(cx + 22 * s, by - 146 * s, cx + 18 * s, by - 158 * s, { w: 4 }),
+      ellipse(cx + 18 * s, by - 163 * s, 16 * s, 11 * s, { fill: F.sky, w: 3 }),
+      rect(cx - 128 * s, by - 74 * s, 10 * s, 14 * s, { fill: '#ff6b6b', w: 2 }),
+      line(cx - 112 * s, by - 62 * s, cx - 30 * s, by - 62 * s, { w: 4, color: F.white }),
+    ),
   ];
 }

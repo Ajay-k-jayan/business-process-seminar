@@ -2,7 +2,7 @@
 // told as a story: one board per paper — the scene, what is written on the paper, and who writes it.
 // One example all the way: one 5 kg bag of rice for ₹350.
 
-import { B, F, G, O, R, arrow, bag, bubble, hl, house, line, person, rect, scooter, shop, text, title, type Board, type Item, type Step } from './kit';
+import { B, F, G, O, R, arrow, bag, bubble, det, dot, ellipse, hl, house, line, path, person, phone, poly, rect, scooter, shadow, shop, sky, text, title, type Board, type Item, type Step } from './kit';
 
 function board(id: string, label: string, page: string, build: (st: (say: string, ...g: Item[][]) => void) => void): Board {
   const steps: Step[] = [];
@@ -11,37 +11,87 @@ function board(id: string, label: string, page: string, build: (st: (say: string
 }
 
 /* ---------- small drawings ---------- */
+/** the (empty) glass rice jar — with a cobweb, because it has been empty a while */
 function jar(cx: number, by: number): Item[] {
   return [
-    ...rect(cx - 60, by - 170, 120, 170, { fill: F.sky }),
-    ...rect(cx - 72, by - 196, 144, 28, { fill: F.brown }),
+    ...det(shadow(cx, by, 170)),
+    ...rect(cx - 62, by - 168, 124, 168, { fill: '#e6f3ff' }),
+    ...rect(cx - 72, by - 196, 144, 30, { fill: F.brown }),
+    ...det(
+      ...[-48, -24, 0, 24, 48].map((d) => line(cx + d, by - 192, cx + d, by - 170, { w: 3, color: '#8a5a2b' })),
+      line(cx - 44, by - 150, cx - 44, by - 120, { w: 8, color: F.white }),
+      rect(cx - 46, by - 108, 92, 46, { fill: F.white, w: 3 }),
+      ...[-30, -10, 14, 32].map((d, i) => dot(cx + d, by - 8 - (i % 2) * 4, 10, 6, '#e8d39c')),
+      // cobweb in the top corner
+      path(`M ${cx - 60} ${by - 166} L ${cx - 22} ${by - 166} M ${cx - 60} ${by - 166} L ${cx - 60} ${by - 128} M ${cx - 60} ${by - 166} L ${cx - 32} ${by - 138}`, { w: 2, color: '#8795a6' }),
+      path(`M ${cx - 36} ${by - 166} Q ${cx - 42} ${by - 150} ${cx - 60} ${by - 144} M ${cx - 28} ${by - 166} Q ${cx - 34} ${by - 140} ${cx - 60} ${by - 134}`, { w: 2, color: '#8795a6' }),
+    ),
     ...text(cx, by - 74, 'RICE', { size: 32, anchor: 'middle' }),
   ];
 }
+/** a shop bill with a torn (zig-zag) bottom edge */
 function bill(cx: number, by: number): Item[] {
+  let d = `M ${cx - 80} ${by - 200} L ${cx + 80} ${by - 200} L ${cx + 80} ${by - 12}`;
+  for (let i = 0; i < 8; i++) d += ` L ${cx + 70 - i * 20} ${by} L ${cx + 60 - i * 20} ${by - 12}`;
+  d += ' Z';
   return [
-    ...rect(cx - 80, by - 200, 160, 200, { fill: F.white }),
+    ...det(shadow(cx, by + 2, 180)),
+    ...path(d, { fill: F.white }),
     ...text(cx, by - 158, 'BILL', { size: 34, color: R, anchor: 'middle' }),
-    ...[0, 1].map((k) => line(cx - 54, by - 122 + k * 30, cx + 54, by - 122 + k * 30, { w: 3, color: '#7a8594' })).flat(),
-    ...text(cx, by - 26, '₹350', { size: 36, anchor: 'middle' }),
+    ...det(
+      line(cx - 60, by - 146, cx + 60, by - 146, { w: 3, color: R }),
+      ...[0, 1, 2].map((k) => line(cx - 54, by - 120 + k * 24, cx + 54 - (k === 1 ? 30 : 0), by - 120 + k * 24, { w: 3, color: '#7a8594' })),
+      line(cx - 60, by - 60, cx + 60, by - 60, { w: 2, color: '#7a8594' }),
+    ),
+    ...text(cx, by - 24, '₹350', { size: 36, anchor: 'middle' }),
   ];
 }
+/** banknotes, fanned out, centre (cx, cy) */
 function cash(cx: number, cy: number): Item[] {
+  const note = (deg: number, fill: string) => {
+    const a = (deg * Math.PI) / 180;
+    const pts: [number, number][] = [
+      [-112, -50],
+      [112, -50],
+      [112, 50],
+      [-112, 50],
+    ].map(([x, y]) => [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)]);
+    return poly(pts, { fill, w: 4 });
+  };
   return [
+    ...det(note(-9, '#7fd492'), note(-4, '#95e8a4')),
     ...rect(cx - 120, cy - 56, 240, 112, { fill: F.green }),
-    ...rect(cx - 98, cy - 36, 196, 72, { fill: '#d3f9d8', w: 3 }),
+    ...det(
+      rect(cx - 98, cy - 36, 196, 72, { fill: '#d3f9d8', w: 3 }),
+      ellipse(cx - 84, cy - 22, 22, 22, { fill: F.yellow, w: 2 }),
+      ellipse(cx + 84, cy + 22, 22, 22, { fill: F.yellow, w: 2 }),
+    ),
     ...text(cx, cy + 16, '₹350', { size: 46, anchor: 'middle' }),
   ];
 }
+/** a few grass tufts on the ground line, kept to the edges of the scene */
+const grass = (y: number, xs: number[]): Item[] =>
+  det(...xs.map((x) => path(`M ${x - 8} ${y} Q ${x - 6} ${y - 14} ${x - 12} ${y - 22} M ${x} ${y} L ${x} ${y - 26} M ${x + 8} ${y} Q ${x + 6} ${y - 14} ${x + 12} ${y - 22}`, { w: 3, color: G })));
+/** morning sun, evening sunset or night moon — from the story's time line */
+const skyFor = (time: string): Item[] => sky(/^night/i.test(time) ? 'night' : /^(evening|6 pm)/i.test(time) ? 'evening' : 'morning', 860, 168);
 
 /* =========================================================== THE STORIES (one board per paper) */
 // Buying story = the home's side (Mom). Selling story = the grocery's side (Ravi).
 // Left: the scene. Right: the paper that gets written.
 
 const GROUND = 740;
-const mom = (cx: number) => person(cx, GROUND, 0.95, F.pink);
-const boy = (cx: number) => person(cx, GROUND, 0.95, F.green);
-const ravi = (cx: number) => [...person(cx, GROUND, 0.95, F.blue), ...rect(cx - 130, 650, 260, 92, { fill: F.brown })];
+const mom = (cx: number) => person(cx, GROUND, 0.95, F.pink, { style: 'bun', pants: '#a33b6b' });
+const boy = (cx: number) => person(cx, GROUND, 0.95, F.green, { style: 'cap', cap: F.orange });
+// Ravi stands behind his shop counter (with a weighing scale on it)
+const ravi = (cx: number) => [
+  ...person(cx, GROUND - 4, 0.95, F.blue, { apron: true, legs: false }),
+  ...rect(cx - 130, 650, 260, 92, { fill: F.brown }),
+  ...det(
+    ...[0, 1, 2].map((i) => line(cx - 130 + 65 * (i + 1), 654, cx - 130 + 65 * (i + 1), 738, { w: 3, color: '#8a5a2b' })),
+    rect(cx - 128, 628, 44, 22, { fill: F.grey, w: 3 }),
+    ellipse(cx - 106, 620, 54, 10, { fill: '#c8cfd8', w: 3 }),
+  ),
+];
 const say = (x: number, y: number, w: number, tx: number, str: string, size = 32): Item[] => [
   ...bubble(x, y, w, 96, tx, 500),
   ...text(x + w / 2, y + 62, str, { size, anchor: 'middle' }),
@@ -70,7 +120,9 @@ function storyBoards(prefix: string, page: string, side: 'home' | 'shop', list: 
         s.intro,
         title(`${k + 1}. ${s.code} — ${s.full}`, page),
         text(70, 190, s.time, { size: 32, color: ink }),
+        skyFor(s.time),
         line(60, GROUND + 2, 920, GROUND + 2, { w: 4, color: '#5f6b7a' }),
+        grass(GROUND, side === 'home' ? [74, 102, 904] : [904]),
       );
       st(s.sceneSay, s.scene);
       st(
@@ -108,6 +160,7 @@ const BUY_STORY = storyBoards('buy', 'Buying story', 'home', [
     sceneSay: 'She calls the grocery: “How much is 5 kg rice?” Ravi says: “₹350, valid this week.”',
     scene: [
       ...mom(200),
+      ...phone(274, 616),
       ...shop(740, GROUND, 0.8),
       ...arrow([[310, 620], [600, 620]], { color: B, both: true, dash: true }),
       ...text(455, 600, 'phone call', { size: 30, color: B, anchor: 'middle' }),
@@ -206,6 +259,7 @@ const SELL_STORY = storyBoards('sell', 'Selling story', 'shop', [
     sceneSay: 'The phone rings. The home asks: “Do you have 5 kg rice?”',
     scene: [
       ...ravi(220),
+      ...phone(300, 600),
       ...house(740, GROUND, 0.8),
       ...arrow([[380, 620], [610, 620]], { color: B, both: true, dash: true }),
       ...text(495, 600, 'phone call', { size: 30, color: B, anchor: 'middle' }),

@@ -15,7 +15,10 @@ type HotBox = { x: number; y: number; w: number; h: number; tip: Tip };
 
 function ItemEl({ it, cur, cid, tid }: { it: Item; cur?: number; cid: string; tid?: number }) {
   const live = cur !== undefined;
-  const data = { ...(live ? { 'data-cur': cur, 'data-kind': it.kind, 'data-color': it.color } : {}), ...(tid !== undefined ? { 'data-tip': tid } : {}) };
+  const data = {
+    ...(live ? { 'data-cur': cur, 'data-kind': it.kind, 'data-color': it.color, ...(it.det ? { 'data-det': 1 } : {}) } : {}),
+    ...(tid !== undefined ? { 'data-tip': tid } : {}),
+  };
   const style = live ? { visibility: 'hidden' as const } : undefined;
   if (it.kind === 'path')
     return <path d={it.d} fill="none" stroke={it.color} strokeWidth={it.w} strokeLinecap="round" strokeLinejoin="round" style={style} {...data} />;
@@ -46,7 +49,7 @@ function ItemEl({ it, cur, cid, tid }: { it: Item; cur?: number; cid: string; ti
   );
 }
 
-type Anim = { el: SVGElement; kind: string; L: number; dur: number; color: string };
+type Anim = { el: SVGElement; kind: string; L: number; dur: number; color: string; gap: number };
 
 export default function Whiteboard() {
   const [b, setB] = useState(0);
@@ -80,17 +83,20 @@ export default function Whiteboard() {
     const anims: Anim[] = els.map((el) => {
       const kind = el.dataset.kind ?? 'path';
       const color = el.dataset.color ?? '#000';
+      // small details (data-det) are drawn quickly, with almost no pause between them
+      const det = el.dataset.det === '1';
+      const gap = det ? 0.008 : 0.06;
       if (kind === 'path') {
         const p = el as SVGPathElement;
         const L = p.getTotalLength();
         p.style.strokeDasharray = `${L} ${L}`;
         p.style.strokeDashoffset = `${L}`;
-        return { el, kind, L, dur: clamp(L / 1500, 0.14, 1.1), color };
+        return { el, kind, L, dur: det ? clamp(L / 4000, 0.03, 0.14) : clamp(L / 1500, 0.14, 1.1), color, gap };
       }
-      if (kind === 'fill') return { el, kind, L: 0, dur: 0.22, color };
-      if (kind === 'image') return { el, kind, L: 0, dur: 0.6, color };
+      if (kind === 'fill') return { el, kind, L: 0, dur: det ? 0.05 : 0.22, color, gap };
+      if (kind === 'image') return { el, kind, L: 0, dur: 0.6, color, gap };
       const len = el.querySelector('text')?.textContent?.length ?? 4;
-      return { el, kind, L: 0, dur: clamp(len * 0.045, 0.28, 1.5), color };
+      return { el, kind, L: 0, dur: det ? 0.14 : clamp(len * 0.045, 0.28, 1.5), color, gap };
     });
 
     const setText = (a: Anim, p: number) => {
@@ -159,7 +165,7 @@ export default function Whiteboard() {
       let t = (now - start) / 1000;
       let i = 0;
       for (; i < anims.length; i++) {
-        const span = anims[i].dur + 0.06;
+        const span = anims[i].dur + anims[i].gap;
         if (t < span) break;
         t -= span;
       }

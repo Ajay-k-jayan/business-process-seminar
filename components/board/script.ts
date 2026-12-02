@@ -11,6 +11,12 @@ import {
   R,
   arrow,
   bag,
+  det,
+  ellipse,
+  path,
+  scooter,
+  shop,
+  shadow,
   chip,
   cross,
   dashed,
@@ -43,6 +49,59 @@ function board(id: string, label: string, page: string, build: (st: (say: string
 }
 
 /* =========================================================== 0 · TOPIC 2 COVER */
+/* ---------- two hero doodles for the title: what school gave us, and what work asks for ---------- */
+/** a stack of school books with a graduation cap on top, bottom centre (cx, by) */
+function schoolDoodle(cx: number, by: number): Item[] {
+  return [
+    ...det(shadow(cx, by, 280)),
+    ...rect(cx - 110, by - 40, 220, 40, { fill: F.blue }),
+    ...rect(cx - 96, by - 80, 200, 40, { fill: F.green }),
+    ...rect(cx - 120, by - 120, 210, 40, { fill: '#ff8787' }),
+    ...path(`M ${cx - 66} ${by - 156} L ${cx - 66} ${by - 132} Q ${cx} ${by - 116} ${cx + 66} ${by - 132} L ${cx + 66} ${by - 156} Z`, { fill: '#2d333b' }),
+    ...poly(
+      [
+        [cx - 124, by - 168],
+        [cx, by - 206],
+        [cx + 124, by - 168],
+        [cx, by - 132],
+      ],
+      { fill: '#2d333b' },
+    ),
+    ...det(
+      line(cx + 70, by - 30, cx + 100, by - 30, { w: 3, color: F.white }),
+      line(cx + 64, by - 70, cx + 94, by - 70, { w: 3, color: F.white }),
+      line(cx + 50, by - 110, cx + 80, by - 110, { w: 3, color: F.white }),
+      line(cx - 84, by - 40, cx - 84, by, { w: 3 }),
+      line(cx - 70, by - 80, cx - 70, by - 40, { w: 3 }),
+      line(cx - 94, by - 120, cx - 94, by - 80, { w: 3 }),
+      path(`M ${cx} ${by - 168} L ${cx + 92} ${by - 160} L ${cx + 94} ${by - 126}`, { w: 5, color: '#f0b400' }),
+      ellipse(cx + 94, by - 118, 16, 22, { fill: F.yellow, w: 3 }),
+    ),
+    ...text(cx, by + 50, 'SCHOOL', { size: 34, color: B, anchor: 'middle' }),
+  ];
+}
+/** a work briefcase with papers and a rupee coin, bottom centre (cx, by) */
+function workDoodle(cx: number, by: number): Item[] {
+  return [
+    ...det(shadow(cx, by, 300)),
+    ...det(
+      rect(cx - 108, by - 182, 62, 52, { fill: F.white, w: 3 }),
+      rect(cx + 48, by - 188, 62, 58, { fill: F.paper, w: 3 }),
+      ...[0, 1].map((k) => line(cx - 98, by - 168 + k * 14, cx - 58, by - 168 + k * 14, { w: 2, color: '#7a8594' })),
+      ...[0, 1].map((k) => line(cx + 58, by - 172 + k * 14, cx + 98, by - 172 + k * 14, { w: 2, color: '#7a8594' })),
+    ),
+    ...path(`M ${cx - 40} ${by - 130} L ${cx - 40} ${by - 160} Q ${cx - 40} ${by - 172} ${cx - 28} ${by - 172} L ${cx + 28} ${by - 172} Q ${cx + 40} ${by - 172} ${cx + 40} ${by - 160} L ${cx + 40} ${by - 130}`, { w: 8 }),
+    ...rect(cx - 120, by - 130, 240, 130, { fill: F.brown }),
+    ...det(
+      line(cx - 120, by - 92, cx + 120, by - 92, { w: 4, color: '#8a5a2b' }),
+      rect(cx - 16, by - 102, 32, 22, { fill: F.yellow, w: 3 }),
+      ellipse(cx + 158, by - 30, 56, 56, { fill: F.yellow, w: 4, color: '#c99a00' }),
+      text(cx + 158, by - 17, '₹', { size: 36, color: '#8a6a00', anchor: 'middle' }),
+    ),
+    ...text(cx, by + 50, 'REAL LIFE', { size: 34, color: R, anchor: 'middle' }),
+  ];
+}
+
 /* =========================================================== WELCOME: the seminar title */
 const welcome = board('welcome', 'Seminar title', 'Welcome', (st) => {
   st(
@@ -52,6 +111,9 @@ const welcome = board('welcome', 'Seminar title', 'Welcome', (st) => {
     text(800, 350, 'in School or College,', { size: 96, anchor: 'middle' }),
     hl(410, 385, 780, 105, F.yellow),
     text(800, 465, 'but Wish I Had.', { size: 96, anchor: 'middle' }),
+    schoolDoodle(215, 430),
+    workDoodle(1370, 430),
+    arrow([[215, 505], [800, 590], [1370, 505]], { color: P, w: 5, dash: true }),
   );
   st(
     'Think for a moment: what did school or college NOT teach you — something you needed later in life?',
@@ -79,11 +141,19 @@ const finale: Board = {
 const cover = board('erp-cover', 'Topic 2: Business Process', 'Topic 2', (st) => {
   st(
     'Topic 2 — lesson two, the RECORDS. Road laws prevent chaos on the street; business documents prevent chaos when money and goods move. Business Process: how FactsERP records every step of buying and selling as papers, called documents.',
-    rect(550, 250, 500, 76, { fill: F.blue, color: B }),
-    text(800, 305, 'TOPIC 2 · RECORDS', { size: 46, color: B, anchor: 'middle' }),
-    hl(800 - 16 * 29 - 36, 380, 16 * 58 + 72, 128),
-    text(800, 478, 'Business Process', { size: 110, anchor: 'middle' }),
-    text(800, 580, 'FactsERP · Book 2 · Documents, the building blocks', { size: 38, color: B, anchor: 'middle' }),
+    rect(550, 70, 500, 76, { fill: F.blue, color: B }),
+    text(800, 125, 'TOPIC 2 · RECORDS', { size: 46, color: B, anchor: 'middle' }),
+    hl(800 - 16 * 29 - 36, 180, 16 * 58 + 72, 128),
+    text(800, 278, 'Business Process', { size: 110, anchor: 'middle' }),
+    text(800, 372, 'FactsERP · Book 2 · Documents, the building blocks', { size: 38, color: B, anchor: 'middle' }),
+    line(120, 812, 1480, 812, { w: 5, color: '#5f6b7a' }),
+    det(...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => line(170 + i * 150, 842, 230 + i * 150, 842, { w: 5, color: '#c8cfd8' }))),
+    house(330, 810, 0.9),
+    shop(1270, 810, 0.9),
+    scooter(800, 810, 1),
+    bag(734, 690, 0.5),
+    arrow([[470, 560], [800, 460], [1120, 590]], { color: P, w: 5, both: true, dash: true }),
+    text(800, 492, 'one bag of rice · ₹350 · 12 papers', { size: 32, color: P, anchor: 'middle' }),
   );
 });
 

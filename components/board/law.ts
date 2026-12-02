@@ -13,6 +13,9 @@ import {
   book,
   bubble,
   cross,
+  det,
+  dot,
+  shadow,
   ellipse,
   gazette,
   hl,
@@ -46,8 +49,14 @@ function helmet(cx: number, by: number, s = 1): Item[] {
   const X = (v: number) => (cx + v * s).toFixed(1);
   const Y = (v: number) => (by + v * s).toFixed(1);
   return [
+    ...det(shadow(cx, by, 110 * s)),
     ...path(`M ${X(-44)} ${Y(0)} L ${X(-44)} ${Y(-14)} Q ${X(-44)} ${Y(-62)} ${X(0)} ${Y(-62)} Q ${X(44)} ${Y(-62)} ${X(44)} ${Y(-14)} L ${X(44)} ${Y(0)} Z`, { fill: F.orange }),
     ...rect(cx - 10 * s, by - 34 * s, 54 * s, 20 * s, { fill: F.sky, w: 4 }),
+    ...det(
+      path(`M ${X(-30)} ${Y(-50)} Q ${X(0)} ${Y(-66)} ${X(30)} ${Y(-50)}`, { w: 6, color: R }),
+      line(cx + 2 * s, by - 28 * s, cx + 14 * s, by - 28 * s, { w: 4, color: F.white }),
+      dot(cx - 26 * s, by - 30 * s, 10 * s, 10 * s, '#ffd29a'),
+    ),
   ];
 }
 /** umbrella, bottom of the handle at (cx, by) */
@@ -184,7 +193,7 @@ const story = board('law-story', 'A story on the road', SRC, (st) => {
     tip(
       'The police officer',
       'The officer checks that people follow the traffic rules. No helmet means the rule is broken.',
-      person(1330, 760, 0.95, F.blue),
+      person(1330, 760, 0.95, F.blue, { style: 'cap', cap: '#1c3d8f' }),
       rect(1296, 520, 68, 18, { fill: '#1b2a4a', w: 3 }),
       bubble(1080, 290, 460, 130, 1320, 505),
       text(1310, 345, 'Where is your helmet?', { size: 34, anchor: 'middle' }),
@@ -230,8 +239,15 @@ function car(cx: number, by: number, s = 1, fill = '#ff8f8f', dir = 1): Item[] {
     ...poly([P(-130, -30), P(-130, -72), P(-82, -78), P(-52, -122), P(58, -122), P(96, -78), P(130, -68), P(130, -30)], { fill }),
     ...poly([P(-42, -112), P(-4, -112), P(-4, -82), P(-64, -82)], { fill: F.sky, w: 4 }),
     ...poly([P(8, -112), P(50, -112), P(76, -82), P(8, -82)], { fill: F.sky, w: 4 }),
-    ...ellipse(cx - 76 * s, by - 26 * s, 54 * s, 54 * s, { fill: F.grey }),
-    ...ellipse(cx + 76 * s, by - 26 * s, 54 * s, 54 * s, { fill: F.grey }),
+    ...ellipse(cx - 76 * s, by - 26 * s, 54 * s, 54 * s, { fill: '#2d333b' }),
+    ...ellipse(cx + 76 * s, by - 26 * s, 54 * s, 54 * s, { fill: '#2d333b' }),
+    ...det(
+      ellipse(cx - 76 * s, by - 26 * s, 22 * s, 22 * s, { fill: F.grey, w: 3 }),
+      ellipse(cx + 76 * s, by - 26 * s, 22 * s, 22 * s, { fill: F.grey, w: 3 }),
+      line(cx + 2 * s * dir, by - 80 * s, cx + 2 * s * dir, by - 34 * s, { w: 3 }),
+      ellipse(cx + 122 * s * dir, by - 56 * s, 14 * s, 12 * s, { fill: F.yellow, w: 3 }),
+      ellipse(cx - 124 * s * dir, by - 56 * s, 10 * s, 12 * s, { fill: '#ff6b6b', w: 3 }),
+    ),
   ];
 }
 const CASE: [string, string, string, string, string, string, string][] = [
