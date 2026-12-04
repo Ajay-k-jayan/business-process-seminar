@@ -264,8 +264,8 @@ const who = board('law-who', 'Who is this?', 'Kerala news', (st) => {
     image(300, 140, 1000, 664, '/kerala-who.png'),
   );
   st(
-    'This is Suhail Sajeev, 19 — the accused driver in a real Kerala road case that was all over the news. The case is still in court. Let us see what happened.',
-    text(800, 858, 'Suhail Sajeev, 19 — the accused driver · case still in court', { size: 40, color: B, anchor: 'middle' }),
+    'This is Suhail Sajeev, 19 years old. He was all over the news in Kerala. Let us see what happened.',
+    text(800, 858, 'Suhail Sajeev, 19 years old', { size: 44, color: B, anchor: 'middle' }),
   );
 });
 

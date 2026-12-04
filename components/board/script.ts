@@ -564,13 +564,12 @@ const FRX = 830;
 const FW = 340;
 const flow = board('flow', 'The complete flow', 'Book p.9', (st) => {
   st(
-    'Now the complete flow, in real order: watch the paper go left to right and back again — home, grocery, home — until the deal is closed.',
+    'Now the complete flow, in real order: the paper goes left to right and back again — home, grocery, home — until the deal is closed. The grocery records ₹350 sold, the home records ₹350 bought: same bill, both books match.',
     title('The complete flow — 12 papers', 'Book p.9'),
     tip('The green line', 'Left of the line: papers written at home (buying). Right: papers written at the grocery (selling).', line(800, 140, 800, 880, { color: G, w: 8 })),
     text(600, 175, 'HOME', { size: 42, color: O, anchor: 'middle' }),
     text(1000, 175, 'GROCERY', { size: 42, color: B, anchor: 'middle' }),
-  );
-  FLOW.forEach(([code, name, side, note, say, full], i) => {
+    ...FLOW.flatMap(([code, name, side, note, say, full], i) => {
     const x = side === 'L' ? FLX : FRX;
     const y = FY(i);
     const prev = FLOW[i - 1];
@@ -596,10 +595,8 @@ const flow = board('flow', 'The complete flow', 'Book p.9', (st) => {
       }
     }
     g.push(text(side === 'L' ? 380 : 1220, y + FH / 2 + 10, note, { size: 28, color: side === 'L' ? O : B, anchor: side === 'L' ? 'end' : 'start' }));
-    st(say, ...g);
-  });
-  st(
-    'The grocery records ₹350 sold. The home records ₹350 bought. Same bill on both sides — both books match!',
+    return g;
+  }),
     tip('Both books match', 'The grocery’s Sales Invoice (₹350) and the home’s Purchase Invoice (₹350) are the same bill seen from two sides.', hl(1200, 712, 350, 92, F.green), text(1375, 750, 'SI ₹350 = PI ₹350', { size: 36, anchor: 'middle' }), text(1375, 792, 'both books match ✓', { size: 32, anchor: 'middle' })),
   );
 });
