@@ -393,7 +393,6 @@ const REASONS: [string, string, string, string, string][] = [
   ['Safety', 'rules keep', 'everyone alive', F.green, 'Reason 1, safety: rules like speed limits keep everyone alive.'],
   ['Fairness', 'the same rule', 'for everyone', F.blue, 'Reason 2, fairness: the same rule is for everyone — rich or poor, young or old.'],
   ['Trust', 'we know what', 'others will do', F.orange, 'Reason 3, trust: at a red light everyone stops, so we know what others will do.'],
-  ['AI cameras', 'they never blink,', 'never forget', F.pink, 'Reason 4, honestly: AI cameras. People didn’t suddenly fall in love with road safety. They fell in love with not paying a ₹500 fine.'],
 ];
 /** spiky crash star centred at (cx, cy) */
 function crash(cx: number, cy: number, r = 44): Item[] {
@@ -408,7 +407,7 @@ function crash(cx: number, cy: number, r = 44): Item[] {
 const obey = board('law-obey', 'Why we obey the rules', SRC, (st) => {
   st('Why do we obey the rules? Rules are not there to trouble us — they protect us.', title('Why do we obey the rules?', SRC));
   REASONS.forEach(([head, l1, l2, fill, say], i) => {
-    const x = 60 + i * 375;
+    const x = 60 + i * 565;
     st(
       say,
       tip(
