@@ -540,10 +540,67 @@ const twins = board('twins', 'Reciprocal papers', 'Book p.6', (st) => {
     ),
     tip('Reciprocal', 'Each home paper has a matching grocery paper for the same event — e.g. PO (home orders) ↔ SO (shop confirms).', hl(705, 440, 210, 60, F.green), text(810, 482, 'reciprocal', { size: 38, anchor: 'middle' })),
   );
+});
+
+/* =========================================================== THE COMPLETE FLOW: the bag zig-zags home ⇄ grocery */
+const FLOW: [string, string, 'L' | 'R', string, string, string][] = [
+  ['PR', 'Need rice', 'L', 'jar is empty!', 'The rice jar is empty, so the home writes a Purchase Requisition.', 'Purchase Requisition'],
+  ['SE', 'Rice?', 'R', '“do you have rice?”', 'Mom asks the grocery: do you have 5 kg rice? That is the Sales Enquiry.', 'Sales Enquiry'],
+  ['SQ', '5 kg = ₹350', 'R', '“₹350”', 'The grocery answers with a Sales Quotation: ₹350.', 'Sales Quotation'],
+  ['PQ', 'Price noted', 'L', 'noted ✓', 'At home that price is noted as the Purchase Quotation.', 'Purchase Quotation'],
+  ['PO', 'Send one bag', 'L', '“yes please!”', 'Mom says yes: the home sends a Purchase Order.', 'Purchase Order'],
+  ['SO', 'Confirmed', 'R', '“OK!”', 'The grocery turns it into its Sales Order.', 'Sales Order'],
+  ['DO', 'Bag leaves', 'R', 'on its way', 'The delivery boy leaves with the bag: the Delivery Order.', 'Delivery Order'],
+  ['GRN', 'Bag arrives', 'L', 'arrived ✓', 'The SAME bag arrives at the door: the Goods Receipt Note.', 'Goods Receipt Note'],
+  ['SI', 'Bill ₹350', 'R', '“₹350 please”', 'The grocery writes its Sales Invoice for ₹350.', 'Sales Invoice'],
+  ['PI', 'Same bill', 'L', 'bill filed ✓', 'At home the same bill is the Purchase Invoice.', 'Purchase Invoice'],
+  ['PV', 'Pay ₹350', 'L', 'paid ✓', 'Mom pays ₹350: the home writes a Payment Voucher.', 'Payment Voucher'],
+  ['RV', 'Cash in', 'R', '“thank you!”', 'The grocery records the money in: the Receipt Voucher. Deal closed.', 'Receipt Voucher'],
+];
+const FY = (i: number) => 200 + i * 56;
+const FH = 46;
+const FLX = 430;
+const FRX = 830;
+const FW = 340;
+const flow = board('flow', 'The complete flow', 'Book p.9', (st) => {
   st(
-    'The same bill is written on BOTH sides: the grocery’s Sales Invoice is the home’s Purchase Invoice — ₹350 on each. Both books match!',
-    hl(250, 770, 1100, 70, F.green),
-    text(800, 820, 'Same bill: SI ₹350 = PI ₹350 — both books match ✓', { size: 42, anchor: 'middle' }),
+    'Now the complete flow, in real order: watch the paper go left to right and back again — home, grocery, home — until the deal is closed.',
+    title('The complete flow — 12 papers', 'Book p.9'),
+    tip('The green line', 'Left of the line: papers written at home (buying). Right: papers written at the grocery (selling).', line(800, 140, 800, 880, { color: G, w: 8 })),
+    text(600, 175, 'HOME', { size: 42, color: O, anchor: 'middle' }),
+    text(1000, 175, 'GROCERY', { size: 42, color: B, anchor: 'middle' }),
+  );
+  FLOW.forEach(([code, name, side, note, say, full], i) => {
+    const x = side === 'L' ? FLX : FRX;
+    const y = FY(i);
+    const prev = FLOW[i - 1];
+    const g: Item[][] = [tip(`${i + 1}. ${code} · ${full}`, say, chip(x, y, FW, FH, `${i + 1}. ${code}`, name, side === 'L' ? F.orange : F.blue, 28))];
+    if (prev) {
+      const py = FY(i - 1) + FH / 2;
+      if (prev[2] !== side) {
+        const a = arrow([prev[2] === 'L' ? [FLX + FW + 2, py] : [FRX - 2, py], side === 'L' ? [FLX + FW + 6, y + FH / 2] : [FRX - 6, y + FH / 2]], { color: code === 'GRN' ? G : K, w: code === 'GRN' ? 7 : 4, dash: code === 'GRN' });
+        g.push(code === 'GRN' ? tip('DO ⇢ GRN · the same bag', 'The bag the grocery sends (Delivery Order) is the bag the home receives (Goods Receipt Note).', a) : a);
+      } else {
+        const ex = side === 'L' ? FLX - 4 : FRX + FW + 4;
+        const bx = side === 'L' ? FLX - 34 : FRX + FW + 34;
+        g.push(
+          arrow(
+            [
+              [ex, py],
+              [bx, (py + y + FH / 2) / 2],
+              [ex, y + FH / 2],
+            ],
+            { w: 4 },
+          ),
+        );
+      }
+    }
+    g.push(text(side === 'L' ? 380 : 1220, y + FH / 2 + 10, note, { size: 28, color: side === 'L' ? O : B, anchor: side === 'L' ? 'end' : 'start' }));
+    st(say, ...g);
+  });
+  st(
+    'The grocery records ₹350 sold. The home records ₹350 bought. Same bill on both sides — both books match!',
+    tip('Both books match', 'The grocery’s Sales Invoice (₹350) and the home’s Purchase Invoice (₹350) are the same bill seen from two sides.', hl(1200, 712, 350, 92, F.green), text(1375, 750, 'SI ₹350 = PI ₹350', { size: 36, anchor: 'middle' }), text(1375, 792, 'both books match ✓', { size: 32, anchor: 'middle' })),
   );
 });
 
@@ -725,7 +782,7 @@ const many = board('many', 'Cardinality M : N (Many-to-Many)', 'Book p.8', (st) 
 });
 
 const { BUY_STORY, SELL_STORY, BUY_CYCLE, SELL_CYCLE } = CYCLE_BOARDS;
-const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, ...SELL_STORY, SELL_CYCLE, twins, chain, tag, one2many, many2one, many].map((x) => ({ ...x, topic: 2 }));
+const ERP_BOARDS: Board[] = [cover, mould, copy, ...BUY_STORY, BUY_CYCLE, ...SELL_STORY, SELL_CYCLE, twins, flow, chain, tag, one2many, many2one, many].map((x) => ({ ...x, topic: 2 }));
 
 /** the two separate topics of the seminar */
 export const TOPICS = [
